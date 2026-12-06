@@ -1,3 +1,8 @@
+github:
+  owner: ontoligent
+  repo: DS5001-cb
+  branch: main
+
 course:
   id: DS5001-2027-01         # used for output filename and localStorage key
   title: "Text as Data"
