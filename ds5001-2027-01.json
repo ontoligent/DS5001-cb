@@ -1,1772 +1,1771 @@
 {
-  "version": 1,
   "cards": {
-    "c005": {
-      "id": "c005",
+    "c001": {
+      "id": "c001",
       "title": "Text into Tidy Data",
       "type": "lab",
+      "module": "M02",
       "description": "Parses novel into Tidy format using Clip, Chunk, and Split pattern.",
       "url": "",
-      "urlLabel": "",
-      "module": "M02"
+      "urlLabel": ""
+    },
+    "c002": {
+      "id": "c002",
+      "title": "Entropy",
+      "type": "lecture",
+      "module": "M03",
+      "description": "Library of Babel; probability; redundancy",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c003": {
+      "id": "c003",
+      "title": "M03 \u00b7 N-gram Models",
+      "type": "lecture",
+      "module": "",
+      "description": "Unigram\u2013trigram models; smoothing; perplexity",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c004": {
+      "id": "c004",
+      "title": "Language Models",
+      "type": "lab",
+      "module": "M03",
+      "description": "Model notebooks; text generation with models.",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c005": {
+      "id": "c005",
+      "title": "NLP Pipelines",
+      "type": "lecture",
+      "module": "M04",
+      "description": "NLTK pipeline; POS tagging",
+      "url": "",
+      "urlLabel": ""
     },
     "c006": {
       "id": "c006",
-      "title": "Entropy",
+      "title": "POS tagging with HMMs",
       "type": "lecture",
-      "description": "Library of Babel; probability; redundancy",
+      "module": "M04",
+      "description": "Hidden Markov models; Viterbi algorithm",
       "url": "",
-      "urlLabel": "",
-      "module": "M03"
+      "urlLabel": ""
     },
     "c007": {
       "id": "c007",
-      "title": "M03 · N-gram Models",
-      "type": "lecture",
-      "description": "Unigram–trigram models; smoothing; perplexity",
+      "title": "Using SpaCy",
+      "type": "lab",
+      "module": "M04",
+      "description": "Introducing SpaCy; named entities; n-gram extraction",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c008": {
       "id": "c008",
-      "title": "Language Models",
-      "type": "lab",
-      "description": "Model notebooks; text generation with models.",
+      "title": "Zipf's Law",
+      "type": "lecture",
+      "module": "M05",
+      "description": "Global term frequency; Zipf's law; Luhn's significant words",
       "url": "",
-      "urlLabel": "",
-      "module": "M03"
+      "urlLabel": ""
     },
     "c009": {
       "id": "c009",
-      "title": "NLP Pipelines",
+      "title": "TF-IDF",
       "type": "lecture",
-      "description": "NLTK pipeline; POS tagging",
+      "module": "M05",
+      "description": "Bag of words; TF-IDF; DTM over time",
       "url": "",
-      "urlLabel": "",
-      "module": "M04"
+      "urlLabel": ""
     },
     "c010": {
       "id": "c010",
-      "title": "POS tagging with HMMs",
-      "type": "lecture",
-      "description": "Hidden Markov models; Viterbi algorithm",
+      "title": "Document Significance",
+      "type": "lab",
+      "module": "M05",
+      "description": "DTM and significance notebooks",
       "url": "",
-      "urlLabel": "",
-      "module": "M04"
+      "urlLabel": ""
     },
     "c011": {
       "id": "c011",
-      "title": "Using SpaCy",
-      "type": "lab",
-      "description": "Introducing SpaCy; named entities; n-gram extraction",
+      "title": "M06 \u00b7 Distance",
+      "type": "lecture",
+      "module": "",
+      "description": "Cosine; Jaccard; Jensen-Shannon distance",
       "url": "",
-      "urlLabel": "",
-      "module": "M04"
+      "urlLabel": ""
     },
     "c012": {
       "id": "c012",
-      "title": "Zipf's Law",
+      "title": "Clustering",
       "type": "lecture",
-      "description": "Global term frequency; Zipf's law; Luhn's significant words",
+      "module": "",
+      "description": "Hierarchical clustering; k-means",
       "url": "",
-      "urlLabel": "",
-      "module": "M05"
+      "urlLabel": ""
     },
     "c013": {
       "id": "c013",
-      "title": "TF-IDF",
-      "type": "lecture",
-      "description": "Bag of words; TF-IDF; DTM over time",
+      "title": "M06 \u00b7 Clustering Lab",
+      "type": "lab",
+      "module": "",
+      "description": "Clustering Austen; wine reviews",
       "url": "",
-      "urlLabel": "",
-      "module": "M05"
+      "urlLabel": ""
     },
     "c014": {
       "id": "c014",
-      "title": "Document Significance",
-      "type": "lab",
-      "description": "DTM and significance notebooks",
+      "title": "M07 \u00b7 PCA & SVD",
+      "type": "lecture",
+      "module": "",
+      "description": "Principal components; singular value decomp",
       "url": "",
-      "urlLabel": "",
-      "module": "M05"
+      "urlLabel": ""
     },
     "c015": {
       "id": "c015",
-      "title": "M06 · Distance",
+      "title": "M07 \u00b7 Loadings",
       "type": "lecture",
-      "description": "Cosine; Jaccard; Jensen-Shannon distance",
+      "module": "",
+      "description": "Component interpretation; loadings",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c016": {
       "id": "c016",
-      "title": "Clustering",
-      "type": "lecture",
-      "description": "Hierarchical clustering; k-means",
+      "title": "M07 \u00b7 Dim. Reduction",
+      "type": "lab",
+      "module": "",
+      "description": "Gothic and detective novel notebooks",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c017": {
       "id": "c017",
-      "title": "M06 · Clustering Lab",
+      "title": "Gibbs LDA",
       "type": "lab",
-      "description": "Clustering Austen; wine reviews",
+      "module": "M08",
+      "description": "LDA by Gibbs sampling; scikit-learn LDA",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c018": {
       "id": "c018",
-      "title": "M07 · PCA & SVD",
-      "type": "lecture",
-      "description": "Principal components; singular value decomp",
+      "title": "M08 \u00b7 pyLDAvis",
+      "type": "lab",
+      "module": "",
+      "description": "Topic similarity; pyLDAvis; relevance",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c019": {
       "id": "c019",
-      "title": "M07 · Loadings",
-      "type": "lecture",
-      "description": "Component interpretation; loadings",
+      "title": "M08 \u00b7 BERTopic",
+      "type": "lab",
+      "module": "",
+      "description": "BERTopic",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c020": {
       "id": "c020",
-      "title": "M07 · Dim. Reduction",
-      "type": "lab",
-      "description": "Gothic and detective novel notebooks",
+      "title": "M08a \u00b7 Topic Models",
+      "type": "lecture",
+      "module": "",
+      "description": "Gensim LDA; MALLET; NMF",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c021": {
       "id": "c021",
-      "title": "Gibbs LDA",
+      "title": "M08a \u00b7 LDA Comparison",
       "type": "lab",
-      "description": "LDA by Gibbs sampling; scikit-learn LDA",
+      "module": "",
+      "description": "Comparing LDA runs; Mazo",
       "url": "",
-      "urlLabel": "",
-      "module": "M08"
+      "urlLabel": ""
     },
     "c022": {
       "id": "c022",
-      "title": "M08 · pyLDAvis",
+      "title": "M08a \u00b7 Coherence",
       "type": "lab",
-      "description": "Topic similarity; pyLDAvis; relevance",
+      "module": "",
+      "description": "NMF; coherence measures",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c023": {
       "id": "c023",
-      "title": "M08 · BERTopic",
+      "title": "M09 \u00b7 GloVe",
       "type": "lab",
-      "description": "BERTopic",
+      "module": "",
+      "description": "GloVe; PMI and SVD; skip-gram",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c024": {
       "id": "c024",
-      "title": "M08a · Topic Models",
-      "type": "lecture",
-      "description": "Gensim LDA; MALLET; NMF",
+      "title": "M09 \u00b7 word2vec",
+      "type": "lab",
+      "module": "",
+      "description": "word2vec on novels and wine reviews",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c025": {
       "id": "c025",
-      "title": "M08a · LDA Comparison",
+      "title": "M09 \u00b7 Embeddings",
       "type": "lab",
-      "description": "Comparing LDA runs; Mazo",
+      "module": "",
+      "description": "fastText; analogies; sentence embeddings",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c026": {
       "id": "c026",
-      "title": "M08a · Coherence",
-      "type": "lab",
-      "description": "NMF; coherence measures",
+      "title": "M10 \u00b7 Lexicons",
+      "type": "lecture",
+      "module": "",
+      "description": "General Inquirer; combining lexicons",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c027": {
       "id": "c027",
-      "title": "M09 · GloVe",
-      "type": "lab",
-      "description": "GloVe; PMI and SVD; skip-gram",
+      "title": "M10 \u00b7 Sentiment",
+      "type": "lecture",
+      "module": "",
+      "description": "Austen vs. Melville; word shift graphs",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c028": {
       "id": "c028",
-      "title": "M09 · word2vec",
+      "title": "M10 \u00b7 Doc2Vec Lab",
       "type": "lab",
-      "description": "word2vec on novels and wine reviews",
+      "module": "",
+      "description": "Doc2Vec; sentiment notebooks",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c029": {
       "id": "c029",
-      "title": "M09 · Embeddings",
-      "type": "lab",
-      "description": "fastText; analogies; sentence embeddings",
+      "title": "M11 \u00b7 Narrative",
+      "type": "lecture",
+      "module": "",
+      "description": "Emotional arcs; narrative shape",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c030": {
       "id": "c030",
-      "title": "M10 · Lexicons",
-      "type": "lecture",
-      "description": "General Inquirer; combining lexicons",
+      "title": "M11 \u00b7 Syuzhet",
+      "type": "lab",
+      "module": "",
+      "description": "Syuzhet in R and Python; TextBlob",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c031": {
       "id": "c031",
-      "title": "M10 · Sentiment",
-      "type": "lecture",
-      "description": "Austen vs. Melville; word shift graphs",
+      "title": "M11 \u00b7 Plot Shapes",
+      "type": "lab",
+      "module": "",
+      "description": "Plot shape over narrative time",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c032": {
       "id": "c032",
-      "title": "M10 · Doc2Vec Lab",
-      "type": "lab",
-      "description": "Doc2Vec; sentiment notebooks",
+      "title": "M12 \u00b7 Bayes & SVM",
+      "type": "lecture",
+      "module": "",
+      "description": "Multinomial naive Bayes; perceptron; SVM",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c033": {
       "id": "c033",
-      "title": "M11 · Narrative",
+      "title": "M12 \u00b7 Logistic Regression",
       "type": "lecture",
-      "description": "Emotional arcs; narrative shape",
+      "module": "",
+      "description": "Logistic regression; mutual information",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c034": {
       "id": "c034",
-      "title": "M11 · Syuzhet",
+      "title": "M12 \u00b7 Classifiers",
       "type": "lab",
-      "description": "Syuzhet in R and Python; TextBlob",
+      "module": "",
+      "description": "Visualizing classifiers; lexical classification",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c035": {
       "id": "c035",
-      "title": "M11 · Plot Shapes",
-      "type": "lab",
-      "description": "Plot shape over narrative time",
+      "title": "M13 \u00b7 Attention",
+      "type": "lecture",
+      "module": "",
+      "description": "Attention by hand; DistilBERT",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c036": {
       "id": "c036",
-      "title": "M12 · Bayes & SVM",
+      "title": "M13 \u00b7 LLMs",
       "type": "lecture",
-      "description": "Multinomial naive Bayes; perceptron; SVM",
+      "module": "",
+      "description": "Docling; semi-symbolic attention",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c037": {
       "id": "c037",
-      "title": "M12 · Logistic Regression",
-      "type": "lecture",
-      "description": "Logistic regression; mutual information",
+      "title": "M13 \u00b7 ChatGPT Lab",
+      "type": "lab",
+      "module": "",
+      "description": "ChatGPT and GPT-4 demos; spaCy-LLM",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c038": {
       "id": "c038",
-      "title": "M12 · Classifiers",
-      "type": "lab",
-      "description": "Visualizing classifiers; lexical classification",
+      "title": "M14 \u00b7 Conclusion",
+      "type": "lecture",
+      "module": "",
+      "description": "Course wrap-up",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c039": {
       "id": "c039",
-      "title": "M13 · Attention",
-      "type": "lecture",
-      "description": "Attention by hand; DistilBERT",
+      "title": "HW M01",
+      "type": "homework",
+      "module": "M01",
+      "description": "Frankenstein: import text, count tokens, compare VOCAB",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c040": {
       "id": "c040",
-      "title": "M13 · LLMs",
-      "type": "lecture",
-      "description": "Docling; semi-symbolic attention",
+      "title": "HW M02",
+      "type": "homework",
+      "module": "M02",
+      "description": "S&S + Persuasion: parse; OHCO; extract VOCAB",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c041": {
       "id": "c041",
-      "title": "M13 · ChatGPT Lab",
-      "type": "lab",
-      "description": "ChatGPT and GPT-4 demos; spaCy-LLM",
+      "title": "HW M03",
+      "type": "homework",
+      "module": "M03",
+      "description": "Frankenstein: n-gram models; perplexity; text generation",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c042": {
       "id": "c042",
-      "title": "M14 · Conclusion",
-      "type": "lecture",
-      "description": "Course wrap-up",
+      "title": "HW M04",
+      "type": "homework",
+      "module": "M04",
+      "description": "George Eliot: NLP pipeline; POS; stems",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c043": {
       "id": "c043",
-      "title": "HW M01",
+      "title": "HW M05",
       "type": "homework",
-      "description": "Frankenstein: import text, count tokens, compare VOCAB",
+      "module": "M05",
+      "description": "Austen & Melville: BOW; TF-IDF; compare authors",
       "url": "",
-      "urlLabel": "",
-      "module": "M01"
+      "urlLabel": ""
     },
     "c044": {
       "id": "c044",
-      "title": "HW M02",
+      "title": "HW M06",
       "type": "homework",
-      "description": "S&S + Persuasion: parse; OHCO; extract VOCAB",
+      "module": "",
+      "description": "Austen: DFIDF; 5 distance measures; dendrograms",
       "url": "",
-      "urlLabel": "",
-      "module": "M02"
+      "urlLabel": ""
     },
     "c045": {
       "id": "c045",
-      "title": "HW M03",
+      "title": "HW M07",
       "type": "homework",
-      "description": "Frankenstein: n-gram models; perplexity; text generation",
+      "module": "",
+      "description": "Gothic & detective: PCA on TF-IDF; components by genre",
       "url": "",
-      "urlLabel": "",
-      "module": "M03"
+      "urlLabel": ""
     },
     "c046": {
       "id": "c046",
-      "title": "HW M04",
+      "title": "HW M08a",
       "type": "homework",
-      "description": "George Eliot: NLP pipeline; POS; stems",
+      "module": "",
+      "description": "Gothic & detective: LDA; topic entropy; genre links",
       "url": "",
-      "urlLabel": "",
-      "module": "M04"
+      "urlLabel": ""
     },
     "c047": {
       "id": "c047",
-      "title": "HW M05",
+      "title": "HW M09",
       "type": "homework",
-      "description": "Austen & Melville: BOW; TF-IDF; compare authors",
+      "module": "",
+      "description": "Austen & Melville: word2vec; t-SNE; analogies",
       "url": "",
-      "urlLabel": "",
-      "module": "M05"
+      "urlLabel": ""
     },
     "c048": {
       "id": "c048",
-      "title": "HW M06",
-      "type": "homework",
-      "description": "Austen: DFIDF; 5 distance measures; dendrograms",
+      "title": "What is ETA?",
+      "type": "lecture",
+      "module": "M01",
+      "description": "General intro to the topic.",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c049": {
       "id": "c049",
-      "title": "HW M07",
-      "type": "homework",
-      "description": "Gothic & detective: PCA on TF-IDF; components by genre",
+      "title": "Situating ETA",
+      "type": "lecture",
+      "module": "M01",
+      "description": "Locates ETA among other fields and practices, such as NLP and digital humanities.",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c050": {
       "id": "c050",
-      "title": "HW M08a",
-      "type": "homework",
-      "description": "Gothic & detective: LDA; topic entropy; genre links",
+      "title": "Domain Knowledge",
+      "type": "lecture",
+      "module": "M01",
+      "description": "Focuses on fields external to data science, such literary criticism, hermeneutics, etc.",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c051": {
       "id": "c051",
-      "title": "HW M09",
-      "type": "homework",
-      "description": "Austen & Melville: word2vec; t-SNE; analogies",
+      "title": "Culturomics",
+      "type": "lecture",
+      "module": "M01",
+      "description": "What do you do with a million books?",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c052": {
       "id": "c052",
-      "title": "What is ETA?",
+      "title": "From Corpus to Text",
       "type": "lecture",
-      "description": "General intro to the topic.",
+      "module": "M01",
+      "description": "Response to culturomics. The importance of the text. Two levels of ETA.",
       "url": "",
-      "urlLabel": "",
-      "module": "M01"
+      "urlLabel": ""
     },
     "c053": {
       "id": "c053",
-      "title": "Situating ETA",
+      "title": "Aside: Text Analysis and Social Science",
       "type": "lecture",
-      "description": "Locates ETA among other fields and practices, such as NLP and digital humanities.",
+      "module": "M01",
+      "description": "General theory of how text and society are related.",
       "url": "",
-      "urlLabel": "",
-      "module": "M01"
+      "urlLabel": ""
     },
     "c054": {
       "id": "c054",
-      "title": "Domain Knowledge",
+      "title": "From Discourse to Text",
       "type": "lecture",
-      "description": "Focuses on fields external to data science, such literary criticism, hermeneutics, etc.",
+      "module": "M02",
+      "description": "Text as fixed and distantiated discourse.",
       "url": "",
-      "urlLabel": "",
-      "module": "M01"
+      "urlLabel": ""
     },
     "c055": {
       "id": "c055",
-      "title": "Culturomics",
+      "title": "Discourse",
       "type": "lecture",
-      "description": "What do you do with a million books?",
+      "module": "M02",
+      "description": "Linguistics as langue and parole. Concept of discourse.",
       "url": "",
-      "urlLabel": "",
-      "module": "M01"
+      "urlLabel": ""
+    },
+    "c056": {
+      "id": "c056",
+      "title": "Text as OHCO",
+      "type": "lecture",
+      "module": "M02",
+      "description": "Introduce OHCO model of text.",
+      "url": "",
+      "urlLabel": ""
     },
     "c057": {
       "id": "c057",
-      "title": "From Corpus to Text",
+      "title": "Common Container Graphs",
       "type": "lecture",
-      "description": "Response to culturomics. The importance of the text. Two levels of ETA.",
+      "module": "M02",
+      "description": "Introduce idea of extracting a graph from a text.",
       "url": "",
-      "urlLabel": "",
-      "module": "M01"
+      "urlLabel": ""
     },
     "c058": {
       "id": "c058",
-      "title": "Aside: Text Analysis and Social Science",
+      "title": "Vocabulary",
       "type": "lecture",
-      "description": "General theory of how text and society are related.",
+      "module": "",
+      "description": "Was M02",
       "url": "",
-      "urlLabel": "",
-      "module": "M01"
+      "urlLabel": ""
     },
     "c059": {
       "id": "c059",
-      "title": "From Discourse to Text",
+      "title": "Symbol, Sequence, Structure",
       "type": "lecture",
-      "description": "Text as fixed and distantiated discourse.",
+      "module": "M03",
+      "description": "Introduce model of text as symbol, sequence, and structure.",
       "url": "",
-      "urlLabel": "",
-      "module": "M02"
+      "urlLabel": ""
     },
     "c060": {
       "id": "c060",
-      "title": "Discourse",
+      "title": "Character Encoding",
       "type": "lecture",
-      "description": "Linguistics as langue and parole. Concept of discourse.",
+      "module": "M03",
+      "description": "Brief discussion of character encoding. Use as entree into text as symbol sequence.",
       "url": "",
-      "urlLabel": "",
-      "module": "M02"
+      "urlLabel": ""
     },
     "c061": {
       "id": "c061",
-      "title": "Text as OHCO",
+      "title": "The Library of Babel",
       "type": "lecture",
-      "description": "Introduce OHCO model of text.",
+      "module": "M03",
+      "description": "Motivate concept of information with Borges' story.",
       "url": "",
-      "urlLabel": "",
-      "module": "M02"
+      "urlLabel": ""
     },
     "c062": {
       "id": "c062",
-      "title": "Common Container Graphs",
+      "title": "Information Theory",
       "type": "lecture",
-      "description": "Introduce idea of extracting a graph from a text.",
+      "module": "M03",
+      "description": "Introduce Shannon's Mathematical Model of Communication. Show how langue and parole map onto model and message.",
       "url": "",
-      "urlLabel": "",
-      "module": "M02"
+      "urlLabel": ""
     },
     "c063": {
       "id": "c063",
-      "title": "Vocabulary",
+      "title": "Entropy and Perplexity",
       "type": "lecture",
-      "description": "Was M02",
+      "module": "M03",
+      "description": "",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c064": {
       "id": "c064",
-      "title": "Symbol, Sequence, Structure",
+      "title": "Data Model and Process",
       "type": "lecture",
-      "description": "Introduce model of text as symbol, sequence, and structure.",
+      "module": "M04",
+      "description": "Describe the data model.",
       "url": "",
-      "urlLabel": "",
-      "module": "M03"
+      "urlLabel": ""
     },
     "c065": {
       "id": "c065",
-      "title": "Character Encoding",
+      "title": "Forms of Text Data",
       "type": "lecture",
-      "description": "Brief discussion of character encoding. Use as entree into text as symbol sequence.",
+      "module": "M04",
+      "description": "Describe forms of text data from F0 to F3 and beyond.",
       "url": "",
-      "urlLabel": "",
-      "module": "M03"
+      "urlLabel": ""
     },
     "c066": {
       "id": "c066",
-      "title": "The Library of Babel",
+      "title": "NLP Tools",
       "type": "lecture",
-      "description": "Motivate concept of information with Borges' story.",
+      "module": "",
+      "description": "M04",
       "url": "",
-      "urlLabel": "",
-      "module": "M03"
+      "urlLabel": ""
     },
     "c067": {
       "id": "c067",
-      "title": "Information Theory",
+      "title": "Linguistic Annotation",
       "type": "lecture",
-      "description": "Introduce Shannon's Mathematical Model of Communication. Show how langue and parole map onto model and message.",
+      "module": "",
+      "description": "M04",
       "url": "",
-      "urlLabel": "",
-      "module": "M03"
+      "urlLabel": ""
+    },
+    "c068": {
+      "id": "c068",
+      "title": "Part of Speech Tagging",
+      "type": "lecture",
+      "module": "",
+      "description": "M04",
+      "url": "",
+      "urlLabel": ""
     },
     "c069": {
       "id": "c069",
-      "title": "Entropy and Perplexity",
+      "title": "Hidden Markov Models for POS Prediction",
       "type": "lecture",
-      "description": "",
+      "module": "",
+      "description": "M04",
       "url": "",
-      "urlLabel": "",
-      "module": "M03"
+      "urlLabel": ""
     },
     "c070": {
       "id": "c070",
-      "title": "Data Model and Process",
+      "title": "Conditional Probability",
       "type": "lecture",
-      "description": "Describe the data model.",
+      "module": "",
+      "description": "M04",
       "url": "",
-      "urlLabel": "",
-      "module": "M04"
+      "urlLabel": ""
     },
     "c071": {
       "id": "c071",
-      "title": "Forms of Text Data",
+      "title": "The Meaning of Meaning",
       "type": "lecture",
-      "description": "Describe forms of text data from F0 to F3 and beyond.",
+      "module": "M05",
+      "description": "Motivate problem of meaning. How to get at meaning when reference is gone?",
       "url": "",
-      "urlLabel": "",
-      "module": "M04"
+      "urlLabel": ""
     },
     "c072": {
       "id": "c072",
-      "title": "NLP Tools",
+      "title": "Luhn's Conjecture",
       "type": "lecture",
-      "description": "M04",
+      "module": "M05",
+      "description": "Luhn's significance function.",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c073": {
       "id": "c073",
-      "title": "Linguistic Annotation",
+      "title": "Bags of Words",
       "type": "lecture",
-      "description": "M04",
+      "module": "M05",
+      "description": "The BOW representation of text.",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c074": {
       "id": "c074",
-      "title": "Part of Speech Tagging",
+      "title": "Co-occurrence Networks",
       "type": "lecture",
-      "description": "M04",
+      "module": "",
+      "description": "M05",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c075": {
       "id": "c075",
-      "title": "Hidden Markov Models for POS Prediction",
+      "title": "Vector Space Models of Text",
       "type": "lecture",
-      "description": "M04",
+      "module": "M05",
+      "description": "",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c076": {
       "id": "c076",
-      "title": "Conditional Probability",
+      "title": "Clustering",
       "type": "lecture",
-      "description": "M04",
+      "module": "",
+      "description": "M06",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c077": {
       "id": "c077",
-      "title": "The Meaning of Meaning",
+      "title": "Clustering Wine Reviews",
       "type": "lecture",
-      "description": "Motivate problem of meaning. How to get at meaning when reference is gone?",
+      "module": "",
+      "description": "M06",
       "url": "",
-      "urlLabel": "",
-      "module": "M05"
+      "urlLabel": ""
     },
     "c078": {
       "id": "c078",
-      "title": "Luhn's Conjecture",
+      "title": "Similarity and Distance",
       "type": "lecture",
-      "description": "Luhn's significance function.",
+      "module": "",
+      "description": "M06",
       "url": "",
-      "urlLabel": "",
-      "module": "M05"
+      "urlLabel": ""
+    },
+    "c079": {
+      "id": "c079",
+      "title": "Chinese History and Genre Studies (Vierthaler)",
+      "type": "lecture",
+      "module": "",
+      "description": "M07",
+      "url": "",
+      "urlLabel": ""
     },
     "c080": {
       "id": "c080",
-      "title": "Bags of Words",
+      "title": "Latent Semantics",
       "type": "lecture",
-      "description": "The BOW representation of text.",
+      "module": "",
+      "description": "M07",
       "url": "",
-      "urlLabel": "",
-      "module": "M05"
+      "urlLabel": ""
     },
     "c081": {
       "id": "c081",
-      "title": "Co-occurrence Networks",
+      "title": "Gibbs Sampling",
       "type": "lecture",
-      "description": "M05",
+      "module": "",
+      "description": "M08",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
+    },
+    "c082": {
+      "id": "c082",
+      "title": "Exploring Heteroglossia with Topic Models",
+      "type": "lecture",
+      "module": "",
+      "description": "M08",
+      "url": "",
+      "urlLabel": ""
     },
     "c083": {
       "id": "c083",
-      "title": "Vector Space Models of Text",
+      "title": "Introducing Topic Models",
       "type": "lecture",
-      "description": "",
+      "module": "",
+      "description": "M08",
       "url": "",
-      "urlLabel": "",
-      "module": "M05"
+      "urlLabel": ""
+    },
+    "c084": {
+      "id": "c084",
+      "title": "Topic Models in Social Science",
+      "type": "lecture",
+      "module": "",
+      "description": "M08",
+      "url": "",
+      "urlLabel": ""
     },
     "c085": {
       "id": "c085",
-      "title": "Clustering",
+      "title": "Visualizing Topic Models",
       "type": "lecture",
-      "description": "M06",
+      "module": "M08",
+      "description": "Review various topic modeling apps",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c086": {
       "id": "c086",
-      "title": "Clustering Wine Reviews",
+      "title": "Word Embedding",
       "type": "lecture",
-      "description": "M06",
+      "module": "",
+      "description": "M09",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c087": {
       "id": "c087",
-      "title": "Similarity and Distance",
+      "title": "Word Embedding Addenda",
       "type": "lecture",
-      "description": "M06",
+      "module": "",
+      "description": "M09",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c088": {
       "id": "c088",
-      "title": "Chinese History and Genre Studies (Vierthaler)",
+      "title": "Introducing Sentiment Analysis",
       "type": "lecture",
-      "description": "M07",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c089": {
       "id": "c089",
-      "title": "Latent Semantics",
+      "title": "Sentiment Analysis",
       "type": "lecture",
-      "description": "M07",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c090": {
       "id": "c090",
-      "title": "Gibbs Sampling",
+      "title": "Sentiment Analysis: Examples",
       "type": "lecture",
-      "description": "M08",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c091": {
       "id": "c091",
-      "title": "Exploring Heteroglossia with Topic Models",
+      "title": "The General Inquirer and Content Analysis",
       "type": "lecture",
-      "description": "M08",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c092": {
       "id": "c092",
-      "title": "Introducing Topic Models",
+      "title": "VADER",
       "type": "lecture",
-      "description": "M08",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c093": {
       "id": "c093",
-      "title": "Topic Models in Social Science",
+      "title": "Word Shift Graphs",
       "type": "lecture",
-      "description": "M08",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c094": {
       "id": "c094",
-      "title": "Visualizing Topic Models",
+      "title": "Modeling Mayan Texts",
       "type": "lecture",
-      "description": "Review various topic modeling apps",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": "M08"
+      "urlLabel": ""
     },
     "c095": {
       "id": "c095",
-      "title": "Word Embedding",
+      "title": "How to Create an R Kernel for Jupyter Lab",
       "type": "lecture",
-      "description": "M09",
+      "module": "",
+      "description": "M11",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c096": {
       "id": "c096",
-      "title": "Word Embedding Addenda",
+      "title": "Jockers' Syuzhet",
       "type": "lecture",
-      "description": "M09",
+      "module": "",
+      "description": "M11",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c097": {
       "id": "c097",
-      "title": "Introducing Sentiment Analysis",
+      "title": "On Narrative",
       "type": "lecture",
-      "description": "M10",
+      "module": "",
+      "description": "M11",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c098": {
       "id": "c098",
-      "title": "Sentiment Analysis",
+      "title": "Swafford's Critique of Syuzhet",
       "type": "lecture",
-      "description": "M10",
+      "module": "",
+      "description": "M11",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c099": {
       "id": "c099",
-      "title": "Sentiment Analysis: Examples",
+      "title": "Classification of Text Data",
       "type": "lecture",
-      "description": "M10",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c100": {
       "id": "c100",
-      "title": "The General Inquirer and Content Analysis",
+      "title": "Examples of Classification in Digital Humanities",
       "type": "lecture",
-      "description": "M10",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c101": {
       "id": "c101",
-      "title": "VADER",
+      "title": "Evaluating Model Performance",
       "type": "lecture",
-      "description": "M10",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c102": {
       "id": "c102",
-      "title": "Word Shift Graphs",
+      "title": "Naive Bayes",
       "type": "lecture",
-      "description": "M10",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c103": {
       "id": "c103",
-      "title": "Modeling Mayan Texts",
+      "title": "LLMs and Knowledge",
       "type": "lecture",
-      "description": "M10",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c104": {
       "id": "c104",
-      "title": "How to Create an R Kernel for Jupyter Lab",
+      "title": "Final Project Notes",
       "type": "lecture",
-      "description": "M11",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c105": {
       "id": "c105",
-      "title": "Jockers' Syuzhet",
+      "title": "LLM Design",
       "type": "lecture",
-      "description": "M11",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c106": {
       "id": "c106",
-      "title": "On Narrative",
+      "title": "Overview of LLMs",
       "type": "lecture",
-      "description": "M11",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c107": {
       "id": "c107",
-      "title": "Swafford's Critique of Syuzhet",
+      "title": "Terminology for Understanding LLMs",
       "type": "lecture",
-      "description": "M11",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c108": {
       "id": "c108",
-      "title": "Classification of Text Data",
+      "title": "The LLM Stack",
       "type": "lecture",
-      "description": "M12",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c109": {
       "id": "c109",
-      "title": "Examples of Classification in Digital Humanities",
+      "title": "From LMs to LLMs",
       "type": "lecture",
-      "description": "M12",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c110": {
       "id": "c110",
-      "title": "Evaluating Model Performance",
+      "title": "Introducing LLMs",
       "type": "lecture",
-      "description": "M12",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c111": {
       "id": "c111",
-      "title": "Naive Bayes",
+      "title": "Final Exam",
       "type": "lecture",
-      "description": "M12",
+      "module": "",
+      "description": "M14",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c112": {
       "id": "c112",
-      "title": "LLMs and Knowledge",
+      "title": "Conclusion: The Foundations and Future of Exploratory Text Analytics",
       "type": "lecture",
-      "description": "M13",
+      "module": "",
+      "description": "M14",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c113": {
       "id": "c113",
-      "title": "Final Project Notes",
-      "type": "lecture",
-      "description": "M13",
+      "title": "First Foray",
+      "type": "lab",
+      "module": "M01",
+      "description": "Parse a text using basic techniques.",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c114": {
       "id": "c114",
-      "title": "LLM Design",
-      "type": "lecture",
-      "description": "M13",
+      "title": "Setting Things Up",
+      "type": "lab",
+      "module": "M01",
+      "description": "Set up the user environment. Create Python environment, set up Git repo, and introduce Jupyter notebooks via Jupyter Lab and VS Code.",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c115": {
       "id": "c115",
-      "title": "Overview of LLMs",
-      "type": "lecture",
-      "description": "M13",
+      "title": "Further Exploration",
+      "type": "lab",
+      "module": "M01",
+      "description": "Imports the results of the first notebook and looks at words over narrative time.",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c116": {
       "id": "c116",
-      "title": "Terminology for Understanding LLMs",
-      "type": "lecture",
-      "description": "M13",
-      "url": "",
-      "urlLabel": "",
-      "module": ""
+      "title": "Ngram Exercise",
+      "type": "lab",
+      "module": "M01",
+      "description": "Students explore the n-gram viewer and write responses. Use this opportunity to define ngrams.",
+      "url": "http://localhost:8888/lab/tree/lessons/M01_Intro/notebooks/M01_04_CulturomicsLab.ipynb",
+      "urlLabel": ""
     },
     "c117": {
       "id": "c117",
-      "title": "The LLM Stack",
-      "type": "lecture",
-      "description": "M13",
+      "title": "M02 Text into Data",
+      "type": "lab",
+      "module": "",
+      "description": "M02",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c118": {
       "id": "c118",
-      "title": "From LMs to LLMs",
-      "type": "lecture",
-      "description": "M13",
+      "title": "M02 Challenge",
+      "type": "lab",
+      "module": "",
+      "description": "M02",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c119": {
       "id": "c119",
-      "title": "Introducing LLMs",
-      "type": "lecture",
-      "description": "M13",
+      "title": "M03 Baby Babel",
+      "type": "lab",
+      "module": "",
+      "description": "M03",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c120": {
       "id": "c120",
-      "title": "Final Exam",
-      "type": "lecture",
-      "description": "M14",
+      "title": "Entropy Examples",
+      "type": "lab",
+      "module": "",
+      "description": "M03",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c121": {
       "id": "c121",
-      "title": "Conclusion: The Foundations and Future of Exploratory Text Analytics",
-      "type": "lecture",
-      "description": "M14",
+      "title": "Textbook Language Model",
+      "type": "lab",
+      "module": "",
+      "description": "M03",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c122": {
       "id": "c122",
-      "title": "First Foray",
+      "title": "Create Corpus",
       "type": "lab",
-      "description": "Parse a text using basic techniques.",
+      "module": "",
+      "description": "M03",
       "url": "",
-      "urlLabel": "",
-      "module": "M01"
+      "urlLabel": ""
     },
     "c123": {
       "id": "c123",
-      "title": "Setting Things Up",
+      "title": "A Simple Language Model",
       "type": "lab",
-      "description": "Set up the user environment. Create Python environment, set up Git repo, and introduce Jupyter notebooks via Jupyter Lab and VS Code.",
+      "module": "",
+      "description": "M03",
       "url": "",
-      "urlLabel": "",
-      "module": "M01"
+      "urlLabel": ""
     },
     "c124": {
       "id": "c124",
-      "title": "Further Exploration",
+      "title": "How to Create an N-Gram Model from Scratch",
       "type": "lab",
-      "description": "Imports the results of the first notebook and looks at words over narrative time.",
+      "module": "",
+      "description": "M03",
       "url": "",
-      "urlLabel": "",
-      "module": "M01"
+      "urlLabel": ""
     },
     "c125": {
       "id": "c125",
-      "title": "Ngram Exercise",
+      "title": "spaCy Demo",
       "type": "lab",
-      "description": "Students explore the n-gram viewer and write responses. Use this opportunity to define ngrams.",
-      "url": "http://localhost:8888/lab/tree/lessons/M01_Intro/notebooks/M01_04_CulturomicsLab.ipynb",
-      "urlLabel": "",
-      "module": "M01"
+      "module": "",
+      "description": "M04",
+      "url": "",
+      "urlLabel": ""
     },
     "c126": {
       "id": "c126",
-      "title": "M02 Text into Data",
+      "title": "NLTK Parsers",
       "type": "lab",
-      "description": "M02",
+      "module": "",
+      "description": "M04",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c127": {
       "id": "c127",
-      "title": "M02 Challenge",
+      "title": "NLP and the Pipeline",
       "type": "lab",
-      "description": "M02",
+      "module": "",
+      "description": "M04",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c128": {
       "id": "c128",
-      "title": "M03 Baby Babel",
+      "title": "Predict POS with an HMM -- EXP",
       "type": "lab",
-      "description": "M03",
+      "module": "",
+      "description": "M04",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c129": {
       "id": "c129",
-      "title": "Entropy Examples",
+      "title": "Predict POS with an HMM",
       "type": "lab",
-      "description": "M03",
+      "module": "",
+      "description": "M04",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c130": {
       "id": "c130",
-      "title": "Textbook Language Model",
+      "title": "Using NLTK for NGram Models",
       "type": "lab",
-      "description": "M03",
+      "module": "",
+      "description": "M04",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c131": {
       "id": "c131",
-      "title": "Create Corpus",
+      "title": "Zipf's Law",
       "type": "lab",
-      "description": "M03",
+      "module": "",
+      "description": "M05",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c132": {
       "id": "c132",
-      "title": "A Simple Language Model",
+      "title": "BOW and TFIDF",
       "type": "lab",
-      "description": "M03",
+      "module": "",
+      "description": "M05",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c133": {
       "id": "c133",
-      "title": "How to Create an N-Gram Model from Scratch",
+      "title": "Aggregate TFIDF",
       "type": "lab",
-      "description": "M03",
+      "module": "",
+      "description": "M05",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c134": {
       "id": "c134",
-      "title": "spaCy Demo",
+      "title": "Time-Token Matrices",
       "type": "lab",
-      "description": "M04",
+      "module": "",
+      "description": "M05",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c135": {
       "id": "c135",
-      "title": "NLTK Parsers",
+      "title": "Document Significance",
       "type": "lab",
-      "description": "M04",
+      "module": "",
+      "description": "M05",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c136": {
       "id": "c136",
-      "title": "NLP and the Pipeline",
+      "title": "Vectorization with SciKit Learn AUSTEN",
       "type": "lab",
-      "description": "M04",
+      "module": "",
+      "description": "M06",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c137": {
       "id": "c137",
-      "title": "Predict POS with an HMM -- EXP",
+      "title": "Vectorization with SciKit Learn",
       "type": "lab",
-      "description": "M04",
+      "module": "",
+      "description": "M06",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c138": {
       "id": "c138",
-      "title": "Predict POS with an HMM",
+      "title": "Similarity and Distance Measures",
       "type": "lab",
-      "description": "M04",
+      "module": "",
+      "description": "M06",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c139": {
       "id": "c139",
-      "title": "Using NLTK for NGram Models",
+      "title": "KMeans from Scratch",
       "type": "lab",
-      "description": "M04",
+      "module": "",
+      "description": "M06",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c140": {
       "id": "c140",
-      "title": "Zipf's Law",
+      "title": "Correlation vs Similarity",
       "type": "lab",
-      "description": "M05",
+      "module": "",
+      "description": "M06",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c141": {
       "id": "c141",
-      "title": "BOW and TFIDF",
+      "title": "PCA from Scratch",
       "type": "lab",
-      "description": "M05",
+      "module": "",
+      "description": "M07",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c142": {
       "id": "c142",
-      "title": "Aggregate TFIDF",
+      "title": "PCA with SciKit Learn",
       "type": "lab",
-      "description": "M05",
+      "module": "",
+      "description": "M07",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c143": {
       "id": "c143",
-      "title": "Time-Token Matrices",
+      "title": "SVD with SciKit Learn",
       "type": "lab",
-      "description": "M05",
+      "module": "",
+      "description": "M07",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c144": {
       "id": "c144",
-      "title": "Document Significance",
+      "title": "PCA with AUSTEN",
       "type": "lab",
-      "description": "M05",
+      "module": "",
+      "description": "M07",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c145": {
       "id": "c145",
-      "title": "Vectorization with SciKit Learn AUSTEN",
+      "title": "Gibbs Sampler",
       "type": "lab",
-      "description": "M06",
+      "module": "",
+      "description": "M08",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c146": {
       "id": "c146",
-      "title": "Vectorization with SciKit Learn",
+      "title": "M08 LDA with SciKit Learn",
       "type": "lab",
-      "description": "M06",
+      "module": "",
+      "description": "M08",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c147": {
       "id": "c147",
-      "title": "Similarity and Distance Measures",
+      "title": "Topic Similarity",
       "type": "lab",
-      "description": "M06",
+      "module": "",
+      "description": "M08",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c148": {
       "id": "c148",
-      "title": "KMeans from Scratch",
+      "title": "Topic Contiguity",
       "type": "lab",
-      "description": "M06",
+      "module": "",
+      "description": "M08",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c149": {
       "id": "c149",
-      "title": "Correlation vs Similarity",
+      "title": "PyLDAVis",
       "type": "lab",
-      "description": "M06",
+      "module": "",
+      "description": "M08",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c150": {
       "id": "c150",
-      "title": "PCA from Scratch",
+      "title": "Topic Term Significance",
       "type": "lab",
-      "description": "M07",
+      "module": "",
+      "description": "M08",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c151": {
       "id": "c151",
-      "title": "PCA with SciKit Learn",
+      "title": "Topic Modeling with BERT",
       "type": "lab",
-      "description": "M07",
+      "module": "",
+      "description": "M08",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c152": {
       "id": "c152",
-      "title": "SVD with SciKit Learn",
+      "title": "Other Tools: Gensim",
       "type": "lab",
-      "description": "M07",
+      "module": "",
+      "description": "M08a",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c153": {
       "id": "c153",
-      "title": "PCA with AUSTEN",
+      "title": "LDA with Gensim",
       "type": "lab",
-      "description": "M07",
+      "module": "",
+      "description": "M08a",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c154": {
       "id": "c154",
-      "title": "Gibbs Sampler",
+      "title": "How to Compare Topic Models (Gensim)",
       "type": "lab",
-      "description": "M08",
+      "module": "",
+      "description": "M08a",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c155": {
       "id": "c155",
-      "title": "M08 LDA with SciKit Learn",
+      "title": "Using MALLET",
       "type": "lab",
-      "description": "M08",
+      "module": "",
+      "description": "M08a",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c156": {
       "id": "c156",
-      "title": "Topic Similarity",
+      "title": "Using Mazo",
       "type": "lab",
-      "description": "M08",
+      "module": "",
+      "description": "M08a",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c157": {
       "id": "c157",
-      "title": "Topic Contiguity",
+      "title": "Exploring NMF",
       "type": "lab",
-      "description": "M08",
+      "module": "",
+      "description": "M08a",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c158": {
       "id": "c158",
-      "title": "PyLDAVis",
+      "title": "IntroducingGensim",
       "type": "lab",
-      "description": "M08",
+      "module": "",
+      "description": "M09",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c159": {
       "id": "c159",
-      "title": "Topic Term Significance",
+      "title": "Using GloVe",
       "type": "lab",
-      "description": "M08",
+      "module": "",
+      "description": "M09",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c160": {
       "id": "c160",
-      "title": "Topic Modeling with BERT",
+      "title": "PPMI",
       "type": "lab",
-      "description": "M08",
+      "module": "",
+      "description": "M09",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c161": {
       "id": "c161",
-      "title": "Other Tools: Gensim",
+      "title": "M09 CBOW Vector Spaces",
       "type": "lab",
-      "description": "M08a",
+      "module": "",
+      "description": "M09",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c162": {
       "id": "c162",
-      "title": "LDA with Gensim",
+      "title": "M09 Word2Vec and tSNE",
       "type": "lab",
-      "description": "M08a",
+      "module": "",
+      "description": "M09",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c163": {
       "id": "c163",
-      "title": "How to Compare Topic Models (Gensim)",
+      "title": "Word2Vec on Novels Corpus",
       "type": "lab",
-      "description": "M08a",
+      "module": "",
+      "description": "M09",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c164": {
       "id": "c164",
-      "title": "Using MALLET",
+      "title": "Fasttext",
       "type": "lab",
-      "description": "M08a",
+      "module": "",
+      "description": "M09",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c165": {
       "id": "c165",
-      "title": "Using Mazo",
+      "title": "The General Inquirer Lexicon",
       "type": "lab",
-      "description": "M08a",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c166": {
       "id": "c166",
-      "title": "Exploring NMF",
+      "title": "Combine Lexicons",
       "type": "lab",
-      "description": "M08a",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c167": {
       "id": "c167",
-      "title": "IntroducingGensim",
+      "title": "M10: Sentiment Analysis of Novels",
       "type": "lab",
-      "description": "M09",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c168": {
       "id": "c168",
-      "title": "Using GloVe",
+      "title": "Sentiment Analysis of Austen and Melville",
       "type": "lab",
-      "description": "M09",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c169": {
       "id": "c169",
-      "title": "PPMI",
+      "title": "M10: Doc2Vec",
       "type": "lab",
-      "description": "M09",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c170": {
       "id": "c170",
-      "title": "M09 CBOW Vector Spaces",
+      "title": "Transformers",
       "type": "lab",
-      "description": "M09",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c171": {
       "id": "c171",
-      "title": "M09 Word2Vec and tSNE",
+      "title": "M10 SA with TextBlob",
       "type": "lab",
-      "description": "M09",
+      "module": "",
+      "description": "M10",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c172": {
       "id": "c172",
-      "title": "Word2Vec on Novels Corpus",
+      "title": "Save Novels with Emotions",
       "type": "lab",
-      "description": "M09",
+      "module": "",
+      "description": "M11",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c173": {
       "id": "c173",
-      "title": "Fasttext",
+      "title": "Running the Syuzhet Package in R",
       "type": "lab",
-      "description": "M09",
+      "module": "",
+      "description": "M11",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c174": {
       "id": "c174",
-      "title": "The General Inquirer Lexicon",
+      "title": "Sentiment and Plot in Novels",
       "type": "lab",
-      "description": "M10",
+      "module": "",
+      "description": "M11",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c175": {
       "id": "c175",
-      "title": "Combine Lexicons",
+      "title": "TextBlob",
       "type": "lab",
-      "description": "M10",
+      "module": "",
+      "description": "M11",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c176": {
       "id": "c176",
-      "title": "M10: Sentiment Analysis of Novels",
+      "title": "Document Classification with Naive Bayes from Scratch",
       "type": "lab",
-      "description": "M10",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c177": {
       "id": "c177",
-      "title": "Sentiment Analysis of Austen and Melville",
+      "title": "Implementing Naive Bayes in SciKit Learn",
       "type": "lab",
-      "description": "M10",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c178": {
       "id": "c178",
-      "title": "M10: Doc2Vec",
+      "title": "M12 Classification with Perceptron",
       "type": "lab",
-      "description": "M10",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c179": {
       "id": "c179",
-      "title": "Transformers",
+      "title": "Classification with SVM",
       "type": "lab",
-      "description": "M10",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c180": {
       "id": "c180",
-      "title": "M10 SA with TextBlob",
+      "title": "Classification with Logistic Regression",
       "type": "lab",
-      "description": "M10",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c181": {
       "id": "c181",
-      "title": "Save Novels with Emotions",
+      "title": "Metadata",
       "type": "lab",
-      "description": "M11",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c182": {
       "id": "c182",
-      "title": "Running the Syuzhet Package in R",
+      "title": "Compare Models",
       "type": "lab",
-      "description": "M11",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c183": {
       "id": "c183",
-      "title": "Sentiment and Plot in Novels",
+      "title": "Classification by Lexicon",
       "type": "lab",
-      "description": "M11",
+      "module": "",
+      "description": "M12",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c184": {
       "id": "c184",
-      "title": "TextBlob",
+      "title": "Topic Modeling with BERTopic",
       "type": "lab",
-      "description": "M11",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c185": {
       "id": "c185",
-      "title": "Document Classification with Naive Bayes from Scratch",
+      "title": "M13 Attention Mechanism Demo",
       "type": "lab",
-      "description": "M12",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c186": {
       "id": "c186",
-      "title": "Implementing Naive Bayes in SciKit Learn",
+      "title": "Embeddings and Similarity with DistilBERT",
       "type": "lab",
-      "description": "M12",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c187": {
       "id": "c187",
-      "title": "M12 Classification with Perceptron",
+      "title": "M13 Docling Demo",
       "type": "lab",
-      "description": "M12",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c188": {
       "id": "c188",
-      "title": "Classification with SVM",
+      "title": "M13 Semi-Symbolic Attention System",
       "type": "lab",
-      "description": "M12",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c189": {
       "id": "c189",
-      "title": "Classification with Logistic Regression",
+      "title": "M13 Understanding Attention from the Inside",
       "type": "lab",
-      "description": "M12",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c190": {
       "id": "c190",
-      "title": "Metadata",
+      "title": "How to Use BERTopic for Literary Topic Modeling",
       "type": "lab",
-      "description": "M12",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c191": {
       "id": "c191",
-      "title": "Compare Models",
+      "title": "M13 Local NLP with Ollama",
       "type": "lab",
-      "description": "M12",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c192": {
       "id": "c192",
-      "title": "Classification by Lexicon",
+      "title": "Semi-Symbolic Attention Mechanism",
       "type": "lab",
-      "description": "M12",
+      "module": "",
+      "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c193": {
       "id": "c193",
-      "title": "Topic Modeling with BERTopic",
+      "title": "M13: Understanding Attention from the Inside",
       "type": "lab",
+      "module": "",
       "description": "M13",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c194": {
       "id": "c194",
-      "title": "M13 Attention Mechanism Demo",
-      "type": "lab",
-      "description": "M13",
+      "title": "HW M08",
+      "type": "homework",
+      "module": "",
+      "description": "M08",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c195": {
       "id": "c195",
-      "title": "Embeddings and Similarity with DistilBERT",
-      "type": "lab",
-      "description": "M13",
+      "title": "CF, TF, and DF",
+      "type": "lecture",
+      "module": "",
+      "description": "",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c196": {
       "id": "c196",
-      "title": "M13 Docling Demo",
-      "type": "lab",
-      "description": "M13",
+      "title": "Types and Tokens",
+      "type": "lecture",
+      "module": "",
+      "description": "",
       "url": "",
-      "urlLabel": "",
-      "module": ""
+      "urlLabel": ""
     },
     "c197": {
       "id": "c197",
-      "title": "M13 Semi-Symbolic Attention System",
-      "type": "lab",
-      "description": "M13",
-      "url": "",
-      "urlLabel": "",
-      "module": ""
-    },
-    "c198": {
-      "id": "c198",
-      "title": "M13 Understanding Attention from the Inside",
-      "type": "lab",
-      "description": "M13",
-      "url": "",
-      "urlLabel": "",
-      "module": ""
-    },
-    "c199": {
-      "id": "c199",
-      "title": "How to Use BERTopic for Literary Topic Modeling",
-      "type": "lab",
-      "description": "M13",
-      "url": "",
-      "urlLabel": "",
-      "module": ""
-    },
-    "c200": {
-      "id": "c200",
-      "title": "M13 Local NLP with Ollama",
-      "type": "lab",
-      "description": "M13",
-      "url": "",
-      "urlLabel": "",
-      "module": ""
-    },
-    "c201": {
-      "id": "c201",
-      "title": "Semi-Symbolic Attention Mechanism",
-      "type": "lab",
-      "description": "M13",
-      "url": "",
-      "urlLabel": "",
-      "module": ""
-    },
-    "c202": {
-      "id": "c202",
-      "title": "M13: Understanding Attention from the Inside",
-      "type": "lab",
-      "description": "M13",
-      "url": "",
-      "urlLabel": "",
-      "module": ""
-    },
-    "c203": {
-      "id": "c203",
-      "title": "HW M08",
-      "type": "homework",
-      "description": "M08",
-      "url": "",
-      "urlLabel": "",
-      "module": ""
-    },
-    "c204": {
-      "id": "c204",
-      "title": "CF, TF, and DF",
-      "type": "lecture",
-      "description": "",
-      "url": "",
-      "urlLabel": "",
-      "module": ""
-    },
-    "c205": {
-      "id": "c205",
-      "title": "Types and Tokens",
-      "type": "lecture",
-      "description": "",
-      "url": "",
-      "urlLabel": "",
-      "module": ""
-    },
-    "c209": {
-      "id": "c209",
       "title": "Document Models",
       "type": "note",
       "module": "M02",
@@ -1774,8 +1773,8 @@
       "url": "",
       "urlLabel": ""
     },
-    "c211": {
-      "id": "c211",
+    "c198": {
+      "id": "c198",
       "title": "Discuss CF, TF, and DF",
       "type": "note",
       "module": "",
@@ -1783,8 +1782,8 @@
       "url": "",
       "urlLabel": ""
     },
-    "c212": {
-      "id": "c212",
+    "c199": {
+      "id": "c199",
       "title": "Type and Token",
       "type": "note",
       "module": "",
@@ -1792,8 +1791,8 @@
       "url": "",
       "urlLabel": ""
     },
-    "c213": {
-      "id": "c213",
+    "c200": {
+      "id": "c200",
       "title": "Topic Model Hypermeters",
       "type": "lecture",
       "module": "",
@@ -1801,8 +1800,8 @@
       "url": "",
       "urlLabel": ""
     },
-    "c214": {
-      "id": "c214",
+    "c201": {
+      "id": "c201",
       "title": "NMF",
       "type": "lecture",
       "module": "",
@@ -1813,8 +1812,17 @@
   },
   "containers": {
     "palette": [
-      "c058",
-      "c081",
+      "c053",
+      "c074",
+      "c094",
+      "c095",
+      "c096",
+      "c097",
+      "c098",
+      "c099",
+      "c100",
+      "c101",
+      "c102",
       "c103",
       "c104",
       "c105",
@@ -1825,15 +1833,15 @@
       "c110",
       "c111",
       "c112",
-      "c113",
-      "c114",
-      "c115",
-      "c116",
       "c117",
       "c118",
       "c119",
       "c120",
       "c121",
+      "c122",
+      "c123",
+      "c124",
+      "c125",
       "c126",
       "c127",
       "c128",
@@ -1902,204 +1910,195 @@
       "c191",
       "c192",
       "c193",
-      "c194",
       "c195",
-      "c196",
-      "c197",
-      "c198",
-      "c199",
-      "c200",
-      "c201",
-      "c202",
-      "c204",
-      "c205"
+      "c196"
     ],
     "bin": [],
     "w01-mon": [],
     "w01-wed": [
+      "c048",
+      "c049",
+      "c050",
+      "c051",
       "c052",
-      "c053",
-      "c054",
-      "c055",
-      "c057",
-      "c125"
+      "c116"
     ],
     "w01-fri": [
-      "c123",
-      "c122",
-      "c124",
-      "c043"
-    ],
-    "w02-mon": [
-      "c063",
-      "c212",
-      "c060",
-      "c059"
-    ],
-    "w02-wed": [
-      "c209",
-      "c061",
-      "c062"
-    ],
-    "w02-fri": [
-      "c005",
-      "c044"
-    ],
-    "w03-mon": [
-      "c065",
-      "c066",
-      "c067",
-      "c006",
-      "c069",
-      "c064"
-    ],
-    "w03-wed": [
-      "c007"
-    ],
-    "w03-fri": [
-      "c008",
-      "c045"
-    ],
-    "w04-mon": [
-      "c070",
-      "c071",
-      "c073",
-      "c072",
-      "c009"
-    ],
-    "w04-wed": [
-      "c074",
-      "c075",
-      "c076",
-      "c010"
-    ],
-    "w04-fri": [
-      "c011",
-      "c046"
-    ],
-    "w05-mon": [
-      "c077",
-      "c078",
-      "c012",
-      "c211"
-    ],
-    "w05-wed": [
-      "c083",
-      "c080",
-      "c013"
-    ],
-    "w05-fri": [
-      "c014",
-      "c047"
-    ],
-    "w06-mon": [
-      "c087",
-      "c015"
-    ],
-    "w06-wed": [
-      "c085",
-      "c086",
-      "c016"
-    ],
-    "w06-fri": [
-      "c017",
-      "c048"
-    ],
-    "w07-mon": [
-      "c089",
-      "c018",
-      "c088"
-    ],
-    "w07-wed": [
-      "c019"
-    ],
-    "w07-fri": [
-      "c020",
-      "c049"
-    ],
-    "w09-mon": [
-      "c092",
-      "c093",
-      "c090",
-      "c021",
-      "c091"
-    ],
-    "w09-wed": [
-      "c022",
-      "c213",
-      "c214"
-    ],
-    "w09-fri": [
-      "c023",
-      "c203"
-    ],
-    "w10-mon": [
-      "c094",
-      "c024"
-    ],
-    "w10-wed": [
-      "c025"
-    ],
-    "w10-fri": [
-      "c026",
-      "c050"
-    ],
-    "w11-mon": [
-      "c095",
-      "c096",
-      "c027"
-    ],
-    "w11-wed": [
-      "c028"
-    ],
-    "w11-fri": [
-      "c029",
-      "c051"
-    ],
-    "w12-mon": [
-      "c098",
-      "c097",
-      "c099",
-      "c100",
-      "c030",
-      "c101"
-    ],
-    "w12-wed": [
-      "c031",
-      "c102"
-    ],
-    "w12-fri": [
-      "c032"
-    ],
-    "w13-mon": [
-      "c033"
-    ],
-    "w13-wed": [
-      "c034"
-    ],
-    "w13-fri": [
-      "c035"
-    ],
-    "w14-mon": [
-      "c036"
-    ],
-    "w14-wed": [
-      "c037"
-    ],
-    "w14-fri": [
-      "c038"
-    ],
-    "w15-mon": [
+      "c114",
+      "c113",
+      "c115",
       "c039"
     ],
-    "w15-wed": [
+    "w02-mon": [
+      "c058",
+      "c199",
+      "c055",
+      "c054"
+    ],
+    "w02-wed": [
+      "c197",
+      "c056",
+      "c057"
+    ],
+    "w02-fri": [
+      "c001",
       "c040"
     ],
-    "w15-fri": [
+    "w03-mon": [
+      "c060",
+      "c061",
+      "c062",
+      "c002",
+      "c063",
+      "c059"
+    ],
+    "w03-wed": [
+      "c003"
+    ],
+    "w03-fri": [
+      "c004",
       "c041"
     ],
-    "w16-mon": [
+    "w04-mon": [
+      "c064",
+      "c065",
+      "c067",
+      "c066",
+      "c005"
+    ],
+    "w04-wed": [
+      "c068",
+      "c069",
+      "c070",
+      "c006"
+    ],
+    "w04-fri": [
+      "c007",
       "c042"
+    ],
+    "w05-mon": [
+      "c071",
+      "c072",
+      "c008",
+      "c198"
+    ],
+    "w05-wed": [
+      "c075",
+      "c073",
+      "c009"
+    ],
+    "w05-fri": [
+      "c010",
+      "c043"
+    ],
+    "w06-mon": [
+      "c078",
+      "c011"
+    ],
+    "w06-wed": [
+      "c076",
+      "c077",
+      "c012"
+    ],
+    "w06-fri": [
+      "c013",
+      "c044"
+    ],
+    "w07-mon": [
+      "c080",
+      "c014",
+      "c079"
+    ],
+    "w07-wed": [
+      "c015"
+    ],
+    "w07-fri": [
+      "c016",
+      "c045"
+    ],
+    "w09-mon": [
+      "c083",
+      "c084",
+      "c081",
+      "c017",
+      "c082"
+    ],
+    "w09-wed": [
+      "c018",
+      "c200",
+      "c201"
+    ],
+    "w09-fri": [
+      "c019",
+      "c194"
+    ],
+    "w10-mon": [
+      "c085",
+      "c020"
+    ],
+    "w10-wed": [
+      "c021"
+    ],
+    "w10-fri": [
+      "c022",
+      "c046"
+    ],
+    "w11-mon": [
+      "c086",
+      "c087",
+      "c023"
+    ],
+    "w11-wed": [
+      "c024"
+    ],
+    "w11-fri": [
+      "c025",
+      "c047"
+    ],
+    "w12-mon": [
+      "c089",
+      "c088",
+      "c090",
+      "c091",
+      "c026",
+      "c092"
+    ],
+    "w12-wed": [
+      "c027",
+      "c093"
+    ],
+    "w12-fri": [
+      "c028"
+    ],
+    "w13-mon": [
+      "c029"
+    ],
+    "w13-wed": [
+      "c030"
+    ],
+    "w13-fri": [
+      "c031"
+    ],
+    "w14-mon": [
+      "c032"
+    ],
+    "w14-wed": [
+      "c033"
+    ],
+    "w14-fri": [
+      "c034"
+    ],
+    "w15-mon": [
+      "c035"
+    ],
+    "w15-wed": [
+      "c036"
+    ],
+    "w15-fri": [
+      "c037"
+    ],
+    "w16-mon": [
+      "c038"
     ],
     "w16-wed": [],
     "w16-fri": []
@@ -2112,7 +2111,6 @@
     "w02-fri": "Lab: Text into Tidy Data",
     "w03-mon": "Language Models",
     "w04-mon": "Forms of Data",
-    "w05-mon": "",
     "w04-wed": "Annotation",
     "w04-fri": "Lab",
     "w03-fri": "Lab: NGram Models",
@@ -2125,7 +2123,6 @@
     "w02-wed": "Introduce concept of textual embodiment and hierarchical document structure.",
     "w02-fri": "Students convert a text into Tidy form.",
     "w03-mon": "Introduce information theory as analytical framework.",
-    "w05-fri": "",
     "w03-wed": "Focus on unigram, bigram, and trigram models."
   },
   "weekNotes": {
@@ -2138,22 +2135,5 @@
     "w07": "Components",
     "w09": "Topic Models"
   },
-  "modules": [
-    "M01",
-    "M02",
-    "M03",
-    "M04",
-    "M05",
-    "M06",
-    "M07",
-    "M08",
-    "M08a",
-    "M09",
-    "M10",
-    "M11",
-    "M12",
-    "M13",
-    "M14"
-  ],
-  "nextId": 215
+  "nextId": 202
 }
