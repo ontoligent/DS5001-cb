@@ -1756,15 +1756,6 @@
       "url": "",
       "urlLabel": ""
     },
-    "c196": {
-      "id": "c196",
-      "title": "Types and Tokens",
-      "type": "lecture",
-      "module": "",
-      "description": "",
-      "url": "",
-      "urlLabel": ""
-    },
     "c197": {
       "id": "c197",
       "title": "Document Models",
@@ -1835,15 +1826,6 @@
       "module": "m02",
       "description": "",
       "url": "https://www.jstor.org/stable/40970936",
-      "urlLabel": ""
-    },
-    "c207": {
-      "id": "c207",
-      "title": "Thought: Do Culturomics lab here?",
-      "type": "note",
-      "module": "m01",
-      "description": "",
-      "url": "",
       "urlLabel": ""
     },
     "c208": {
@@ -1974,12 +1956,9 @@
       "c190",
       "c191",
       "c192",
-      "c193",
-      "c196"
+      "c193"
     ],
-    "bin": [
-      "c207"
-    ],
+    "bin": [],
     "w01-mon": [],
     "w01-wed": [
       "c208",
@@ -2263,5 +2242,5 @@
     }
   ],
   "nextId": 211,
-  "_v": 41
+  "_v": 43
 }
