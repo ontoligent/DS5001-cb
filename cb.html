@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>Course Builder — DS 5001 Spring 2027</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAENklEQVRYR8WXb0yVVRzHP78L3IQraPyxFBTawin4glaBgBnzhc3a2hwXDOdalq/KNIWa1Wy11taS3rh6k9Ta+nsRctayf5Zbm7RASputjCKWiBokeJE/crmcdu65z+lyvRCW7H7e3HO+5z7n+T6/8zu/8zzCDFn3tkpLSeIegTUIRaLIU8J8PSaKASV0oTiu4KvhAB9/skn8zrXTIbY1BZVNKl+C7BLhPiDFDkzPsFK8rxJ4sdkrHVaNwZQGqhpVslI8L7ANIckOXA2KgIK9IuzeXy0jVo8gpoGqRnUzigMIK6z4f1CcRFi/v1p+tVqYKwxUvqducSXwGZBlxWtD70SQu5pr5HurRBsIPTm0zMLNHXqBsshIWAN6zVG0XrOwT4VZjmInJ6wBr0/Vi1Dr9GcTpXi5aYPU6XbIgN5qriA//udsv1oUgYkECvUWDRnw+tTrIjzojEfiToBlmZCdCslJMDoO5y7BqT4YCpj/LE2H1OtMO5KxIJwfgj+HrGRRijeaNshDoivcXDdno4tMogvWL4O7l4LbBV0DMByAzBRYlApBBY9/DmcGoWYFrM6FjBRz0596zfV588Hjhs4LsLcVegbt9JrhS2MslEqfqnEJ71oZmJMIT66C5VnwbTfsawf/mB2mIhceLoZnjsDPfUa7MxceKYazg7D9U6PpeXaVQ8EC6OqHJw4b3WFCsVG8PrVPhC1WBbbeDqvzoOMv2H0k9MdJ6Ikb7oX6Fjh+zmilObCjFM74YYeuImGKs6GuzLTvP2CW0EEpGsTbqNoEbnPExWlQvxZEYM9RaOtxRiZTkAXdfvBfNn3nRlrbGWGgJBtqy2DwMmz5UOffPyg4JlU+1YuQ6YjeAqguDLlj80Gz7jMhlgFnKfMz4JVWaDltdIuiT0cgIJDoaNtLoHyJSaZNHzjqv+MYGBmHk+chwQX56SZZG9qhNUYkFYxfYWBnKazMgeAEbGyeHLLpcAxcHIWDp8AlcKMHVi4GTxJ8022iMD5hLzEGopdgcxGsyzftRw+ZfTwTYi2BJiMZ9qyFuW545wdjzhJegklJWLwI6spN+60T8NEvph3NDR5TmHR90ExlQLOtBFYtgWM98NJRK5skjN6GOnR6F+SkmXDqYjMQzvRInrrDjL/aZvrONuzxw2NRBmpLoSQHDnfCa+1WNtswViHSW/HZClNeT180a/d7+Ek1ujQ/VwEN38EXnUZzCpEuu1sPGU1TmGXM6lry9JfwR8SbYqgQTVWKF3jggSK4daHp69D2DcP1yZA7z+TGC1+b38rlsOYmyPKY5NVmRwKQnmzKtj433jwBnf1mrjCmFOvWdIeRrv36KfTkiQIDo9BxAX6LmEyPz5tjuyF0HdGHlY5g/6iVLfYw0p24H8eauL6QaOL+ShY2Eb+XUoe4vpY7xPXDJMJE/D7NIonbx2k0s/V5/jcHjN1KotezjAAAABBkZUJHRjcxMzJFMjkzRjRFM0Y3QlMwGbUAAAAASUVORK5CYII=">
 <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -168,6 +169,33 @@ body {
 }
 .mod-save   { background: #2B7EC1; color: white; }
 .mod-cancel { background: #e0e3e8; color: #444; }
+
+/* ── Palette filter ── */
+#palette-filter {
+  padding: 6px 8px 7px; border-bottom: 1px solid #e8eaed; flex-shrink: 0;
+  display: flex; flex-direction: column; gap: 5px;
+}
+#filter-search-row { display: flex; align-items: center; gap: 4px; }
+#filter-search {
+  flex: 1; padding: 4px 7px; border: 1px solid #ccc; border-radius: 3px;
+  font-size: 12px; font-family: inherit;
+}
+#filter-search:focus { outline: none; border-color: #2B7EC1; }
+#filter-clear {
+  background: none; border: none; color: #aaa; cursor: pointer;
+  font-size: 15px; padding: 1px 4px; line-height: 1; display: none; border-radius: 3px;
+}
+#filter-clear.visible { display: block; }
+#filter-clear:hover { color: #555; background: #f0f2f5; }
+#filter-selects { display: flex; gap: 5px; }
+#filter-module, #filter-type {
+  flex: 1; min-width: 0; padding: 3px 4px;
+  border: 1px solid #ccc; border-radius: 3px;
+  font-size: 11px; font-family: inherit;
+}
+#filter-module:focus, #filter-type:focus { outline: none; border-color: #2B7EC1; }
+#palette-filter.active #filter-search { border-color: #2B7EC1; background: #f0f6ff; }
+#filter-no-results { text-align: center; color: #bbb; font-size: 11px; padding: 14px 0; display: none; }
 
 /* ── Palette card list ── */
 #palette-cards { flex: 1; overflow-y: auto; padding: 7px; min-height: 40px; }
@@ -566,6 +594,29 @@ table#schedule th {
       </div>
     </div>
 
+    <div id="palette-filter">
+      <div id="filter-search-row">
+        <input id="filter-search" type="text" placeholder="Search cards…" oninput="filterPalette()">
+        <button id="filter-clear" onclick="clearPaletteFilter()" title="Clear filters">×</button>
+      </div>
+      <div id="filter-selects">
+        <select id="filter-module" onchange="filterPalette()">
+          <option value="">All modules</option>
+        </select>
+        <select id="filter-type" onchange="filterPalette()">
+          <option value="">All types</option>
+          <option value="lecture">Lecture</option>
+          <option value="lab">Lab</option>
+          <option value="activity">Activity</option>
+          <option value="homework">Homework</option>
+          <option value="quiz">Quiz</option>
+          <option value="project">Project</option>
+          <option value="reading">Reading</option>
+          <option value="note">Note</option>
+        </select>
+      </div>
+    </div>
+
     <div id="palette-cards"
       data-container="palette"
       ondragover="onDragOver(event)"
@@ -788,21 +839,59 @@ function showSaveStatus(msg) {
   el._t = setTimeout(() => { el.style.opacity = '0'; }, 2000);
 }
 
+function _showConflictBanner() {
+  if (document.getElementById('conflict-banner')) return;
+  const b = document.createElement('div');
+  b.id = 'conflict-banner';
+  b.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:9999;background:#c0392b;color:#fff;'
+    + 'padding:10px 16px;display:flex;align-items:center;gap:12px;font-size:13px;font-family:sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.4);';
+  b.innerHTML =
+    '<span style="flex:1">⚠ <strong>Another tab saved newer changes.</strong> Auto-save paused on this tab to protect your data.</span>'
+    + '<button onclick="location.reload()" style="background:#fff;color:#c0392b;border:none;padding:5px 12px;border-radius:3px;cursor:pointer;font-weight:600;white-space:nowrap;">Reload (safe)</button>'
+    + '<button onclick="_forceServerSave()" style="background:#922b21;color:#fff;border:1px solid rgba(255,255,255,.5);padding:5px 12px;border-radius:3px;cursor:pointer;white-space:nowrap;">Overwrite with this tab</button>';
+  document.body.prepend(b);
+}
+
+async function _forceServerSave() {
+  try {
+    const r = await fetch('/state');
+    if (!r.ok) { showSaveStatus('⚠ Save error'); return; }
+    const data = await r.json();
+    _stateVersion = data._v !== undefined ? data._v : 0;
+    _conflictPaused = false;
+    document.getElementById('conflict-banner')?.remove();
+    saveState();
+  } catch { showSaveStatus('⚠ Save error'); }
+}
+
 let _ghSaveTimer     = null;
 let _serverSaveTimer = null;
+let _stateVersion    = 0;   // tracks server's generation counter
+let _conflictPaused  = false;
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(getState()));
   if (SERVED) {
+    if (_conflictPaused) return;
     clearTimeout(_serverSaveTimer);
     _serverSaveTimer = setTimeout(async () => {
       try {
         const r = await fetch('/state', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(getState()),
+          body: JSON.stringify({ ...getState(), _v: _stateVersion }),
         });
-        showSaveStatus(r.ok ? '✓ Saved' : '⚠ Save error');
+        if (r.ok) {
+          const result = await r.json();
+          _stateVersion = result.version;
+          showSaveStatus('✓ Saved');
+        } else if (r.status === 409) {
+          _conflictPaused = true;
+          showSaveStatus('⚠ Conflict');
+          _showConflictBanner();
+        } else {
+          showSaveStatus('⚠ Save error');
+        }
       } catch { showSaveStatus('⚠ Save error'); }
     }, 500);
   } else if (GH_ENABLED && ghToken()) {
@@ -957,25 +1046,29 @@ function resetState() {
 
 // ── Migration & module selects ────────────────────────────────────────────────
 
+function _remapCardModule(card, labelToId, modulesList) {
+  if (!card.module || typeof card.module !== 'string') return;
+  if (labelToId[card.module]) { card.module = labelToId[card.module]; return; }
+  // Prefix match: 'M01' matches 'M01: Intro', 'M01 Foo' etc.
+  const prefix = card.module + ':';
+  const prefixSp = card.module + ' ';
+  const m = modulesList.find(m => m.label.startsWith(prefix) || m.label.startsWith(prefixSp));
+  if (m) card.module = m.id;
+}
+
 function migrateCards() {
   // Normalize modules: string[] → {id,label}[]
   if (modules.length && typeof modules[0] === 'string') {
     const oldLabels = modules.slice();
     modules = oldLabels.map((label, i) => ({ id: 'm' + String(i + 1).padStart(2, '0'), label }));
     const labelToId = Object.fromEntries(modules.map(m => [m.label, m.id]));
-    for (const card of Object.values(cards)) {
-      if (card.module && typeof card.module === 'string' && labelToId[card.module])
-        card.module = labelToId[card.module];
-    }
+    for (const card of Object.values(cards)) _remapCardModule(card, labelToId, modules);
   } else if (!modules.length) {
     const labels = [...new Set(Object.values(cards).map(c => c.module).filter(Boolean))].sort();
     if (labels.length) {
       modules = labels.map((label, i) => ({ id: 'm' + String(i + 1).padStart(2, '0'), label }));
       const labelToId = Object.fromEntries(modules.map(m => [m.label, m.id]));
-      for (const card of Object.values(cards)) {
-        if (card.module && typeof card.module === 'string')
-          card.module = labelToId[card.module] || card.module;
-      }
+      for (const card of Object.values(cards)) _remapCardModule(card, labelToId, modules);
     }
   }
   for (const card of Object.values(cards)) {
@@ -994,6 +1087,13 @@ function populateModuleSelects() {
     const el = document.getElementById(id);
     if (el) el.innerHTML = opts;
   });
+  const fm = document.getElementById('filter-module');
+  if (fm) {
+    const prev = fm.value;
+    fm.innerHTML = '<option value="">All modules</option>' +
+      modules.map(m => `<option value="${m.id}">${m.label}</option>`).join('');
+    if (prev) fm.value = prev;
+  }
   renderModuleChips();
 }
 
@@ -1017,17 +1117,18 @@ function cancelEditModules() {
 function saveModules() {
   const newLabels = document.getElementById('modules-ta').value
     .split('\n').map(s => s.trim()).filter(Boolean);
-  // Build a label→id map from existing modules so renaming preserves IDs
-  const existingByLabel = Object.fromEntries(modules.map(m => [m.label, m.id]));
+  // Match by position: line i keeps modules[i].id, so renames propagate to cards
   let nextMid = modules.length ? Math.max(0, ...modules.map(m => parseInt(m.id.slice(1)) || 0)) + 1 : 1;
-  modules = newLabels.map(label => {
-    if (existingByLabel[label]) return { id: existingByLabel[label], label };
-    const id = 'm' + String(nextMid++).padStart(2, '0');
-    return { id, label };
+  modules = newLabels.map((label, i) => {
+    if (i < modules.length) return { id: modules[i].id, label };
+    return { id: 'm' + String(nextMid++).padStart(2, '0'), label };
   });
   populateModuleSelects();
   if (modalCardId) document.getElementById('m-module').value = cards[modalCardId].module || '';
   saveState();
+  renderMatrix();
+  renderContainer('palette');
+  renderContainer('bin');
   cancelEditModules();
 }
 
@@ -1042,6 +1143,8 @@ async function initApp() {
       const r = await fetch('/state');
       if (r.ok) {
         const data = await r.json();
+        _stateVersion = data._v !== undefined ? data._v : 0;
+        delete data._v;
         if (data.cards && data.containers) {
           cards      = data.cards;
           containers = data.containers;
@@ -1123,6 +1226,44 @@ function renderContainer(id) {
   if (!el) return;
   el.innerHTML = '';
   for (const cid of containers[id] || []) el.appendChild(cardEl(cid));
+  if (id === 'palette') filterPalette();
+}
+
+function filterPalette() {
+  const q    = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
+  const mod  = document.getElementById('filter-module')?.value || '';
+  const type = document.getElementById('filter-type')?.value   || '';
+  const active = q || mod || type;
+  document.getElementById('palette-filter')?.classList.toggle('active', !!active);
+  document.getElementById('filter-clear')?.classList.toggle('visible', !!active);
+
+  const container = document.getElementById('palette-cards');
+  if (!container) return;
+  let visible = 0;
+  for (const el of container.querySelectorAll('.card')) {
+    const c = cards[el.dataset.cardId];
+    if (!c) continue;
+    const show = (!q   || c.title.toLowerCase().includes(q) || (c.description || '').toLowerCase().includes(q))
+              && (!mod  || c.module === mod)
+              && (!type || c.type   === type);
+    el.style.display = show ? '' : 'none';
+    if (show) visible++;
+  }
+  let msg = container.querySelector('#filter-no-results');
+  if (!msg) {
+    msg = document.createElement('div');
+    msg.id = 'filter-no-results';
+    container.appendChild(msg);
+  }
+  msg.style.display = (active && visible === 0) ? 'block' : 'none';
+  msg.textContent = 'No matching cards';
+}
+
+function clearPaletteFilter() {
+  document.getElementById('filter-search').value = '';
+  document.getElementById('filter-module').value = '';
+  document.getElementById('filter-type').value   = '';
+  filterPalette();
 }
 
 // ── Render: Matrix ────────────────────────────────────────────────────────────

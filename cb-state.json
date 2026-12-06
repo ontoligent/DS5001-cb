@@ -5,7 +5,7 @@
       "id": "c001",
       "title": "Text into Tidy Data",
       "type": "lab",
-      "module": "M02",
+      "module": "m02",
       "description": "Parses novel into Tidy format using Clip, Chunk, and Split pattern.",
       "url": "",
       "urlLabel": ""
@@ -14,7 +14,7 @@
       "id": "c002",
       "title": "Entropy",
       "type": "lecture",
-      "module": "M03",
+      "module": "m03",
       "description": "Library of Babel; probability; redundancy",
       "url": "",
       "urlLabel": ""
@@ -23,7 +23,7 @@
       "id": "c003",
       "title": "M03 · N-gram Models",
       "type": "lecture",
-      "module": "",
+      "module": "m03",
       "description": "Unigram–trigram models; smoothing; perplexity",
       "url": "",
       "urlLabel": ""
@@ -32,7 +32,7 @@
       "id": "c004",
       "title": "Language Models",
       "type": "lab",
-      "module": "M03",
+      "module": "m03",
       "description": "Model notebooks; text generation with models.",
       "url": "",
       "urlLabel": ""
@@ -41,7 +41,7 @@
       "id": "c005",
       "title": "NLP Pipelines",
       "type": "lecture",
-      "module": "M04",
+      "module": "m04",
       "description": "NLTK pipeline; POS tagging",
       "url": "",
       "urlLabel": ""
@@ -50,7 +50,7 @@
       "id": "c006",
       "title": "POS tagging with HMMs",
       "type": "lecture",
-      "module": "M04",
+      "module": "m04",
       "description": "Hidden Markov models; Viterbi algorithm",
       "url": "",
       "urlLabel": ""
@@ -59,7 +59,7 @@
       "id": "c007",
       "title": "Using SpaCy",
       "type": "lab",
-      "module": "M04",
+      "module": "m04",
       "description": "Introducing SpaCy; named entities; n-gram extraction",
       "url": "",
       "urlLabel": ""
@@ -68,7 +68,7 @@
       "id": "c008",
       "title": "Zipf's Law",
       "type": "lecture",
-      "module": "M05",
+      "module": "m05",
       "description": "Global term frequency; Zipf's law; Luhn's significant words",
       "url": "",
       "urlLabel": ""
@@ -77,7 +77,7 @@
       "id": "c009",
       "title": "TF-IDF",
       "type": "lecture",
-      "module": "M05",
+      "module": "m05",
       "description": "Bag of words; TF-IDF; DTM over time",
       "url": "",
       "urlLabel": ""
@@ -86,7 +86,7 @@
       "id": "c010",
       "title": "Document Significance",
       "type": "lab",
-      "module": "M05",
+      "module": "m05",
       "description": "DTM and significance notebooks",
       "url": "",
       "urlLabel": ""
@@ -149,7 +149,7 @@
       "id": "c017",
       "title": "Gibbs LDA",
       "type": "lab",
-      "module": "M08",
+      "module": "m08",
       "description": "LDA by Gibbs sampling; scikit-learn LDA",
       "url": "",
       "urlLabel": ""
@@ -347,7 +347,7 @@
       "id": "c039",
       "title": "HW M01",
       "type": "homework",
-      "module": "M01: Intro",
+      "module": "m01",
       "description": "Frankenstein: import text, count tokens, compare VOCAB",
       "url": "",
       "urlLabel": ""
@@ -356,7 +356,7 @@
       "id": "c040",
       "title": "HW M02",
       "type": "homework",
-      "module": "M02",
+      "module": "m02",
       "description": "S&S + Persuasion: parse; OHCO; extract VOCAB",
       "url": "",
       "urlLabel": ""
@@ -365,7 +365,7 @@
       "id": "c041",
       "title": "HW M03",
       "type": "homework",
-      "module": "M03",
+      "module": "m03",
       "description": "Frankenstein: n-gram models; perplexity; text generation",
       "url": "",
       "urlLabel": ""
@@ -374,7 +374,7 @@
       "id": "c042",
       "title": "HW M04",
       "type": "homework",
-      "module": "M04",
+      "module": "m04",
       "description": "George Eliot: NLP pipeline; POS; stems",
       "url": "",
       "urlLabel": ""
@@ -383,7 +383,7 @@
       "id": "c043",
       "title": "HW M05",
       "type": "homework",
-      "module": "M05",
+      "module": "m05",
       "description": "Austen & Melville: BOW; TF-IDF; compare authors",
       "url": "",
       "urlLabel": ""
@@ -428,7 +428,7 @@
       "id": "c048",
       "title": "What is ETA?",
       "type": "lecture",
-      "module": "M01: Intro",
+      "module": "m01",
       "description": "General intro to the topic.",
       "url": "",
       "urlLabel": ""
@@ -437,8 +437,8 @@
       "id": "c049",
       "title": "Situating ETA",
       "type": "lecture",
-      "module": "M01: Intro",
-      "description": "Locates ETA among other fields and practices, such as NLP and digital humanities.",
+      "module": "m01",
+      "description": "Locates ETA among other data science adjacent fields and practices, such as NLP and digital humanities.",
       "url": "",
       "urlLabel": ""
     },
@@ -446,8 +446,8 @@
       "id": "c050",
       "title": "Domain Knowledge",
       "type": "lecture",
-      "module": "M01: Intro",
-      "description": "Focuses on fields external to data science, such literary criticism, hermeneutics, etc.",
+      "module": "m01",
+      "description": "Focuses on fields external to data science, such literary criticism, hermeneutics, etc. DH is here, too.",
       "url": "",
       "urlLabel": ""
     },
@@ -455,7 +455,7 @@
       "id": "c051",
       "title": "Culturomics",
       "type": "lecture",
-      "module": "M01: Intro",
+      "module": "m01",
       "description": "Motivate the field with an approach to it. Begin with Crane's \"What do you do with a million books?\"\n\nhttps://www.science.org/doi/10.1126/science.1199644",
       "url": "",
       "urlLabel": ""
@@ -464,7 +464,7 @@
       "id": "c052",
       "title": "From Corpus to Text",
       "type": "lecture",
-      "module": "M01: Intro",
+      "module": "m01",
       "description": "Response to culturomics. The importance of the text. Two levels of ETA.",
       "url": "",
       "urlLabel": ""
@@ -473,7 +473,7 @@
       "id": "c053",
       "title": "Aside: Text Analysis and Social Science",
       "type": "lecture",
-      "module": "M01",
+      "module": "m01",
       "description": "General theory of how text and society are related.",
       "url": "",
       "urlLabel": ""
@@ -482,7 +482,7 @@
       "id": "c054",
       "title": "From Discourse to Text",
       "type": "lecture",
-      "module": "M02: Text Models",
+      "module": "m02",
       "description": "Text as fixed and distantiated discourse.",
       "url": "",
       "urlLabel": ""
@@ -491,7 +491,7 @@
       "id": "c055",
       "title": "The Linguistics of Discourse",
       "type": "lecture",
-      "module": "M02: Text Models",
+      "module": "m02",
       "description": "Linguistics as langue and parole. Concept of discourse.",
       "url": "",
       "urlLabel": ""
@@ -500,7 +500,7 @@
       "id": "c056",
       "title": "Text as OHCO",
       "type": "lecture",
-      "module": "M02",
+      "module": "m02",
       "description": "Introduce OHCO model of text.",
       "url": "",
       "urlLabel": ""
@@ -509,7 +509,7 @@
       "id": "c057",
       "title": "Common Container Graphs",
       "type": "lecture",
-      "module": "M02",
+      "module": "m02",
       "description": "Introduce idea of extracting a graph from a text.",
       "url": "",
       "urlLabel": ""
@@ -518,7 +518,7 @@
       "id": "c058",
       "title": "Vocabulary",
       "type": "lecture",
-      "module": "M02: Text Models",
+      "module": "m02",
       "description": "Review some of terms introduced so far, e.g. type and token.",
       "url": "https://docs.google.com/presentation/d/1c3lzAfSq5scHdOUHbBctxIxmtkdWWfzJsAnU-nS3s5E/edit?usp=sharing",
       "urlLabel": ""
@@ -527,7 +527,7 @@
       "id": "c059",
       "title": "Symbol, Sequence, Structure",
       "type": "lecture",
-      "module": "M03",
+      "module": "m03",
       "description": "Introduce model of text as symbol, sequence, and structure.",
       "url": "",
       "urlLabel": ""
@@ -536,7 +536,7 @@
       "id": "c060",
       "title": "Character Encoding",
       "type": "lecture",
-      "module": "M03",
+      "module": "m03",
       "description": "Brief discussion of character encoding. Use as entree into text as symbol sequence.",
       "url": "",
       "urlLabel": ""
@@ -545,7 +545,7 @@
       "id": "c061",
       "title": "The Library of Babel",
       "type": "lecture",
-      "module": "M03",
+      "module": "m03",
       "description": "Motivate concept of information with Borges' story.",
       "url": "",
       "urlLabel": ""
@@ -554,7 +554,7 @@
       "id": "c062",
       "title": "Information Theory",
       "type": "lecture",
-      "module": "M03",
+      "module": "m03",
       "description": "Introduce Shannon's Mathematical Model of Communication. Show how langue and parole map onto model and message.",
       "url": "",
       "urlLabel": ""
@@ -563,7 +563,7 @@
       "id": "c063",
       "title": "Entropy and Perplexity",
       "type": "lecture",
-      "module": "M03",
+      "module": "m03",
       "description": "",
       "url": "",
       "urlLabel": ""
@@ -572,7 +572,7 @@
       "id": "c064",
       "title": "Data Model and Process",
       "type": "lecture",
-      "module": "M04",
+      "module": "m04",
       "description": "Describe the data model.",
       "url": "",
       "urlLabel": ""
@@ -581,7 +581,7 @@
       "id": "c065",
       "title": "Forms of Text Data",
       "type": "lecture",
-      "module": "M04",
+      "module": "m04",
       "description": "Describe forms of text data from F0 to F3 and beyond.",
       "url": "",
       "urlLabel": ""
@@ -590,7 +590,7 @@
       "id": "c066",
       "title": "NLP Tools",
       "type": "lecture",
-      "module": "",
+      "module": "m04",
       "description": "M04",
       "url": "",
       "urlLabel": ""
@@ -599,7 +599,7 @@
       "id": "c067",
       "title": "Linguistic Annotation",
       "type": "lecture",
-      "module": "",
+      "module": "m04",
       "description": "M04",
       "url": "",
       "urlLabel": ""
@@ -635,7 +635,7 @@
       "id": "c071",
       "title": "The Meaning of Meaning",
       "type": "lecture",
-      "module": "M05",
+      "module": "m05",
       "description": "Motivate problem of meaning. How to get at meaning when reference is gone?",
       "url": "",
       "urlLabel": ""
@@ -644,7 +644,7 @@
       "id": "c072",
       "title": "Luhn's Conjecture",
       "type": "lecture",
-      "module": "M05",
+      "module": "m05",
       "description": "Luhn's significance function.",
       "url": "",
       "urlLabel": ""
@@ -653,7 +653,7 @@
       "id": "c073",
       "title": "Bags of Words",
       "type": "lecture",
-      "module": "M05",
+      "module": "m05",
       "description": "The BOW representation of text.",
       "url": "",
       "urlLabel": ""
@@ -671,7 +671,7 @@
       "id": "c075",
       "title": "Vector Space Models of Text",
       "type": "lecture",
-      "module": "M05",
+      "module": "m05",
       "description": "",
       "url": "",
       "urlLabel": ""
@@ -761,7 +761,7 @@
       "id": "c085",
       "title": "Visualizing Topic Models",
       "type": "lecture",
-      "module": "M08",
+      "module": "m08",
       "description": "Review various topic modeling apps",
       "url": "",
       "urlLabel": ""
@@ -1013,7 +1013,7 @@
       "id": "c113",
       "title": "First Foray",
       "type": "lab",
-      "module": "M01: Intro",
+      "module": "m01",
       "description": "Parse a text using basic techniques.",
       "url": "",
       "urlLabel": ""
@@ -1022,7 +1022,7 @@
       "id": "c114",
       "title": "Setting Things Up",
       "type": "lab",
-      "module": "M01: Intro",
+      "module": "m01",
       "description": "Set up the user environment. Create Python environment, set up Git repo, and introduce Jupyter notebooks via Jupyter Lab and VS Code.",
       "url": "",
       "urlLabel": ""
@@ -1031,7 +1031,7 @@
       "id": "c115",
       "title": "Further Exploration",
       "type": "lab",
-      "module": "M01: Intro",
+      "module": "m01",
       "description": "Imports the results of the first notebook and looks at words over narrative time.",
       "url": "",
       "urlLabel": ""
@@ -1040,7 +1040,7 @@
       "id": "c116",
       "title": "Ngram Exercise",
       "type": "lab",
-      "module": "M01: Intro",
+      "module": "m01",
       "description": "Students explore the n-gram viewer and write responses. Use this opportunity to define ngrams.",
       "url": "http://localhost:8888/lab/tree/lessons/M01_Intro/notebooks/M01_04_CulturomicsLab.ipynb",
       "urlLabel": ""
@@ -1769,7 +1769,7 @@
       "id": "c197",
       "title": "Document Models",
       "type": "note",
-      "module": "M02",
+      "module": "m02",
       "description": "Introduce concept of a document and document types.",
       "url": "",
       "urlLabel": ""
@@ -1805,8 +1805,8 @@
       "id": "c203",
       "title": "Crane, 2006, \"What Do You Do with a Million Books?\"",
       "type": "reading",
-      "module": "M01: Intro",
-      "description": "",
+      "module": "m01",
+      "description": "Crane's original text on where we might be going in the age of massive etext collections.",
       "url": "https://www.dlib.org/dlib/march06/crane/03crane.html",
       "urlLabel": ""
     },
@@ -1814,7 +1814,7 @@
       "id": "c204",
       "title": "Google Books Ngram Viewer",
       "type": "reading",
-      "module": "M01: Intro",
+      "module": "m01",
       "description": "",
       "url": "https://books.google.com/ngrams/",
       "urlLabel": ""
@@ -1823,7 +1823,7 @@
       "id": "c205",
       "title": "Michel et al, 2010, \"Quantitative Analysis of Culture Using Millions of Digitized Books\"",
       "type": "reading",
-      "module": "M01: Intro",
+      "module": "m01",
       "description": "",
       "url": "https://www.science.org/doi/10.1126/science.1199644",
       "urlLabel": ""
@@ -1832,9 +1832,45 @@
       "id": "c206",
       "title": "Ricoeur, 1971, \"The Model of the Text\"",
       "type": "reading",
-      "module": "M02: Text Models",
+      "module": "m02",
       "description": "",
       "url": "https://www.jstor.org/stable/40970936",
+      "urlLabel": ""
+    },
+    "c207": {
+      "id": "c207",
+      "title": "Thought: Do Culturomics lab here?",
+      "type": "note",
+      "module": "m01",
+      "description": "",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c208": {
+      "id": "c208",
+      "title": "Course Policies",
+      "type": "lecture",
+      "module": "m01",
+      "description": "Discuss attendance and syllabus.",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c209": {
+      "id": "c209",
+      "title": "Hermeneutics",
+      "type": "lecture",
+      "module": "m02",
+      "description": "Discusses hermeneutics as domain expertise and then goes into Ricoeur and German Philosophy. Consider replacing.",
+      "url": "https://docs.google.com/presentation/d/1pcKLQhMdhRogZA_docG9s2uaMo-qC0DTGRV_B3BMoQ0/edit?usp=sharing",
+      "urlLabel": ""
+    },
+    "c210": {
+      "id": "c210",
+      "title": "SEP, \"Hermeneutics\"",
+      "type": "reading",
+      "module": "m02",
+      "description": "The Stanford Encyclopedia of Philosophy article on the topic of hermeneutics.",
+      "url": "https://plato.stanford.edu/entries/hermeneutics/",
       "urlLabel": ""
     }
   },
@@ -1849,6 +1885,7 @@
       "c098",
       "c099",
       "c100",
+      "c210",
       "c101",
       "c102",
       "c103",
@@ -1938,19 +1975,21 @@
       "c191",
       "c192",
       "c193",
-      "c195",
       "c196"
     ],
-    "bin": [],
+    "bin": [
+      "c207"
+    ],
     "w01-mon": [],
     "w01-wed": [
+      "c208",
       "c048",
       "c049",
       "c050",
+      "c051",
       "c203",
       "c205",
       "c204",
-      "c051",
       "c116"
     ],
     "w01-fri": [
@@ -1961,8 +2000,9 @@
       "c039"
     ],
     "w02-mon": [
-      "c058",
       "c206",
+      "c058",
+      "c209",
       "c055",
       "c054"
     ],
@@ -1980,8 +2020,8 @@
       "c061",
       "c062",
       "c002",
-      "c063",
-      "c059"
+      "c059",
+      "c063"
     ],
     "w03-wed": [
       "c003"
@@ -2011,6 +2051,7 @@
       "c071",
       "c072",
       "c008",
+      "c195",
       "c198"
     ],
     "w05-wed": [
@@ -2168,19 +2209,59 @@
     "w09": "Topic Models"
   },
   "modules": [
-    "M01: Intro",
-    "M02: Text Models",
-    "M03: Language Models",
-    "M04",
-    "M05",
-    "M06",
-    "M07",
-    "M08",
-    "M09",
-    "M10",
-    "M11",
-    "M12",
-    "M13"
+    {
+      "id": "m01",
+      "label": "M01: Intro"
+    },
+    {
+      "id": "m02",
+      "label": "M02: Text Models"
+    },
+    {
+      "id": "m03",
+      "label": "M03: Language Models"
+    },
+    {
+      "id": "m04",
+      "label": "M04: NLP"
+    },
+    {
+      "id": "m05",
+      "label": "M05"
+    },
+    {
+      "id": "m06",
+      "label": "M06"
+    },
+    {
+      "id": "m07",
+      "label": "M07"
+    },
+    {
+      "id": "m08",
+      "label": "M08"
+    },
+    {
+      "id": "m09",
+      "label": "M09"
+    },
+    {
+      "id": "m10",
+      "label": "M10"
+    },
+    {
+      "id": "m11",
+      "label": "M11"
+    },
+    {
+      "id": "m12",
+      "label": "M12"
+    },
+    {
+      "id": "m13",
+      "label": "M13"
+    }
   ],
-  "nextId": 207
+  "nextId": 211,
+  "_v": 41
 }
