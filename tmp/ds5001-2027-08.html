@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Course Builder — DS 5001 Fall 2027</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  background: #eef0f3;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+#header {
+  background: #1a3a5c;
+  color: white;
+  padding: 9px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+#header-title { display: flex; flex-direction: column; min-width: 0; flex-shrink: 1; overflow: hidden; }
+#header h1 { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#header .sub { font-size: 11px; opacity: 0.6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#header .spacer { flex: 1; min-width: 8px; }
+#header button {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white; padding: 5px 11px; border-radius: 4px;
+  cursor: pointer; font-size: 11px; flex-shrink: 0; white-space: nowrap;
+}
+#header button:hover { background: rgba(255,255,255,0.28); }
+#actions-wrap { position: relative; flex-shrink: 0; }
+#actions-btn { font-size: 15px; padding: 3px 10px; letter-spacing: 1px; }
+#actions-dropdown {
+  display: none; position: absolute; top: calc(100% + 7px); right: 0;
+  background: white; border: 1px solid #d0d4da; border-radius: 6px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.14); min-width: 160px; z-index: 100;
+  overflow: hidden;
+}
+#actions-dropdown.open { display: block; }
+#actions-dropdown button {
+  display: block; width: 100%; text-align: left;
+  background: none; border: none; border-radius: 0;
+  color: #222; padding: 8px 14px; font-size: 12px;
+  cursor: pointer; white-space: nowrap;
+}
+#actions-dropdown button:hover { background: #f0f4f8; color: #111; }
+#actions-dropdown .menu-sep { height: 1px; background: #e8eaed; margin: 3px 0; }
+#actions-dropdown .menu-danger { color: #c0392b; }
+#actions-dropdown .menu-danger:hover { background: #fff0ee; }
+#save-status {
+  font-size: 10px; color: #90e0a0;
+  opacity: 0; transition: opacity 0.4s;
+}
+#header .sep { width: 1px; height: 16px; background: rgba(255,255,255,0.2); }
+
+/* ── Body layout ── */
+#body { display: flex; flex: 1; overflow: hidden; }
+
+/* ── Palette ── */
+#palette {
+  width: 255px;
+  flex-shrink: 0;
+  background: white;
+  border-right: 1px solid #d0d4da;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: width 0.18s ease;
+}
+#palette.collapsed { width: 40px; }
+#palette.collapsed > *:not(#palette-top) { display: none; }
+#palette.collapsed #palette-top { padding: 8px 6px; justify-content: center; }
+#palette.collapsed #palette-top > *:not(#palette-toggle-btn) { display: none; }
+#palette-toggle-btn {
+  background: none; border: 1px solid transparent; color: #aaa;
+  padding: 3px; border-radius: 4px; cursor: pointer; flex-shrink: 0; line-height: 0;
+}
+#palette-toggle-btn:hover { background: #f0f2f5; border-color: #d0d4da; color: #555; }
+#palette-top {
+  padding: 8px 10px;
+  border-bottom: 1px solid #e8eaed;
+  flex-shrink: 0;
+  display: flex; align-items: center; gap: 7px;
+}
+#palette-top h2 {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.9px;
+  color: #888; flex: 1;
+}
+#new-card-btn {
+  width: 100%; background: #2B7EC1; color: white;
+  border: none; padding: 6px 10px; border-radius: 4px;
+  cursor: pointer; font-size: 12px; font-weight: 500;
+}
+#new-card-btn:hover { background: #2369a4; }
+
+/* ── New card form ── */
+#new-card-form {
+  padding: 9px 11px;
+  border-bottom: 1px solid #e8eaed;
+  background: #f8f9fa;
+  display: none;
+}
+#new-card-form input,
+#new-card-form select,
+#new-card-form textarea {
+  width: 100%; padding: 5px 7px;
+  border: 1px solid #ccc; border-radius: 3px;
+  font-size: 12px; font-family: inherit; margin-bottom: 5px;
+}
+#new-card-form textarea { resize: none; }
+#new-card-form .form-row { display: flex; gap: 5px; }
+#new-card-form .form-row button {
+  flex: 1; padding: 5px; border-radius: 3px;
+  border: none; font-size: 12px; cursor: pointer;
+}
+#form-add { background: #2B7EC1; color: white; }
+#form-cancel { background: #e0e3e8; color: #444; }
+
+/* ── Legend ── */
+#legend {
+  padding: 7px 11px; border-bottom: 1px solid #e8eaed;
+  display: flex; flex-wrap: wrap; gap: 5px 10px; flex-shrink: 0;
+}
+.legend-item { display: flex; align-items: center; gap: 4px; font-size: 10px; color: #666; }
+.legend-swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+
+/* ── Modules section ── */
+#modules-section {
+  padding: 6px 11px 7px; border-bottom: 1px solid #e8eaed; flex-shrink: 0;
+}
+#modules-view { display: flex; align-items: flex-start; gap: 6px; }
+#modules-chips { display: flex; flex-wrap: wrap; gap: 4px; flex: 1; }
+.mod-chip {
+  font-size: 9px; font-weight: 600; color: #777;
+  background: #f0f0f0; padding: 2px 5px; border-radius: 2px;
+}
+#modules-edit-btn {
+  font-size: 10px; color: #2B7EC1; background: none; border: none;
+  cursor: pointer; padding: 1px 3px; flex-shrink: 0; line-height: 1.4;
+}
+#modules-edit-btn:hover { text-decoration: underline; }
+#modules-ta {
+  width: 100%; height: 110px; font-size: 11px; font-family: inherit;
+  border: 1px solid #ccc; border-radius: 3px; padding: 5px; resize: none;
+}
+.mod-save   { background: #2B7EC1; color: white; }
+.mod-cancel { background: #e0e3e8; color: #444; }
+
+/* ── Palette card list ── */
+#palette-cards { flex: 1; overflow-y: auto; padding: 7px; min-height: 40px; }
+#palette-cards.drag-over { background: #f0f6ff; }
+
+/* ── Matrix ── */
+#matrix-wrap { flex: 1; overflow: auto; padding: 12px; }
+table#schedule { border-collapse: collapse; min-width: 640px; width: 100%; table-layout: fixed; }
+table#schedule th:first-child { width: 92px; }
+table#schedule th:not(:first-child) { width: calc((100% - 92px) / 3); }
+table#schedule th {
+  background: #1a3a5c; color: white;
+  padding: 7px 10px; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
+}
+.week-label {
+  background: #f0f2f5; padding: 6px 10px;
+  font-size: 11px; font-weight: 600; color: #555;
+  white-space: nowrap; vertical-align: top;
+  border: 1px solid #d0d4da; width: 92px;
+}
+.week-code {
+  font-size: 12px; font-weight: 700; color: #444;
+  letter-spacing: 0.03em; margin-bottom: 2px;
+}
+.week-note {
+  font-size: 10px; color: #888; font-weight: 400;
+  margin-top: 4px; line-height: 1.3; cursor: pointer;
+  white-space: normal;
+}
+.week-note:empty::after { content: '…'; color: #ddd; }
+.week-note:hover:empty::after { color: #bbb; }
+.week-note-input {
+  width: 100%; font-size: 10px; border: 1px solid #aaa;
+  border-radius: 2px; padding: 2px; resize: vertical;
+  font-family: inherit; line-height: 1.3; min-height: 36px;
+  box-sizing: border-box; white-space: normal;
+}
+.cell {
+  border: 1px solid #d0d4da; vertical-align: top;
+  padding: 4px; min-height: 58px;
+  background: white; transition: background 0.12s, border-color 0.12s;
+}
+.cell.drag-over { background: #e8f4ff; border: 1px dashed #2B7EC1; }
+.cell.no-class { background: #f7f8fa; }
+.cell-header {
+  display: flex; align-items: baseline; gap: 5px;
+  margin-bottom: 4px; min-height: 16px;
+}
+.cell-date { font-size: 9px; color: #bbb; font-weight: 500; flex-shrink: 0; }
+.cell-pipe { font-size: 9px; color: #ddd; flex-shrink: 0; }
+.cell-label {
+  font-size: 11px; font-weight: 600; color: #444;
+  cursor: text; flex: 1; min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cell-label:empty::after { content: '—'; color: #ccc; font-weight: 400; }
+.cell-label:hover { color: #1a3a5c; }
+.cell-cards { min-height: 20px; }
+.cell-label-input {
+  font-size: 11px; font-weight: 600; font-family: inherit;
+  color: #1a3a5c; border: none;
+  border-bottom: 1px solid #2B7EC1; outline: none;
+  padding: 0; background: transparent; flex: 1; min-width: 0;
+}
+.recess-cell {
+  background: #fffbf0; text-align: center; padding: 10px;
+  font-size: 11px; font-style: italic; color: #aaa;
+  border: 1px solid #d0d4da;
+}
+
+/* ── Cards ── */
+.card {
+  background: white; border-left: 4px solid #ccc;
+  border-radius: 3px; padding: 5px 7px; margin-bottom: 4px;
+  cursor: grab; box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  user-select: none; transition: box-shadow 0.12s, opacity 0.15s;
+}
+.card:last-child { margin-bottom: 0; }
+.card:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.14); }
+.card.dragging { opacity: 0.35; cursor: grabbing; }
+.card.drop-before { box-shadow: 0 -3px 0 0 #2B7EC1, 0 1px 2px rgba(0,0,0,0.08); }
+.card.drop-after  { box-shadow: 0  3px 0 0 #2B7EC1, 0 1px 2px rgba(0,0,0,0.08); }
+.cell-add-btn {
+  display: block; width: 100%; margin-top: 3px;
+  background: none; border: 1px dashed #ddd; border-radius: 3px;
+  color: #ccc; font-size: 11px; padding: 3px 0;
+  cursor: pointer; text-align: center; line-height: 1;
+}
+.cell-add-btn:hover { border-color: #aaa; color: #777; background: #f8f9fa; }
+#matrix-wrap.synopsis .cell-add-btn { display: none; }
+
+/* ── Cell annotation ── */
+.cell-annotation {
+  font-size: 11px; color: #555; line-height: 1.45;
+  margin-bottom: 4px; cursor: text; min-height: 4px;
+}
+.cell-annotation:empty::after { content: 'Add overview…'; color: #e0e0e0; font-style: italic; }
+.cell-annotation:hover:empty::after { color: #bbb; }
+.cell-annotation-input {
+  display: block; width: 100%; font-size: 11px; font-family: inherit;
+  color: #333; border: none; border-bottom: 1px solid #2B7EC1;
+  outline: none; padding: 0; background: transparent; resize: none;
+  line-height: 1.45; overflow: hidden;
+}
+
+/* ── Density modes ── */
+#matrix-wrap.condensed .card-desc   { display: none; }
+#matrix-wrap.condensed .card-module { display: none; }
+#matrix-wrap.condensed .card-url    { display: none; }
+#matrix-wrap.condensed .card        { padding: 3px 6px; }
+#matrix-wrap.synopsis .cell-cards   { display: none; }
+#matrix-wrap.synopsis .cell-annotation { font-size: 12px; color: #333; min-height: 48px; }
+.card-header { display: flex; align-items: baseline; gap: 5px; }
+.card-badge {
+  font-size: 9px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.4px;
+  padding: 1px 4px; border-radius: 2px;
+  color: white; flex-shrink: 0;
+}
+.card-title { font-size: 12px; font-weight: 600; color: #1a1a1a; line-height: 1.3; flex: 1; min-width: 0; }
+.card-module {
+  font-size: 9px; font-weight: 600; color: #999;
+  background: #f0f0f0; padding: 1px 4px; border-radius: 2px;
+  flex-shrink: 0; margin-left: auto;
+}
+.card-desc {
+  font-size: 11px; color: #666; margin-top: 2px; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card-url {
+  font-size: 10px; color: #2B7EC1; margin-top: 3px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.card[data-type="lecture"]  { border-left-color: #2B7EC1; }
+.card[data-type="lab"]      { border-left-color: #3A9B5C; }
+.card[data-type="activity"] { border-left-color: #D4921A; }
+.card[data-type="homework"] { border-left-color: #D45B4A; }
+.card[data-type="quiz"]     { border-left-color: #7B52AE; }
+.card[data-type="project"]  { border-left-color: #0F9B9B; }
+.card[data-type="reading"]  { border-left-color: #9B6240; }
+.card[data-type="note"]     { border-left-color: #888ea8; }
+
+.bg-lecture  { background: #2B7EC1; }
+.bg-lab      { background: #3A9B5C; }
+.bg-activity { background: #D4921A; }
+.bg-homework { background: #D45B4A; }
+.bg-quiz     { background: #7B52AE; }
+.bg-project  { background: #0F9B9B; }
+.bg-reading  { background: #9B6240; }
+.bg-note     { background: #888ea8; }
+
+/* ── Bin ── */
+#bin {
+  flex-shrink: 0; background: white; border-top: 2px solid #e0dbd6;
+  padding: 7px 12px; display: flex; align-items: center; gap: 9px; min-height: 50px;
+}
+#bin-label {
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.7px; color: #aaa; flex-shrink: 0;
+}
+#bin-drop {
+  flex: 1; min-height: 34px; border: 2px dashed #ddd; border-radius: 4px;
+  display: flex; align-items: center; padding: 3px 7px; gap: 5px; overflow-x: auto;
+  transition: background 0.12s, border-color 0.12s;
+}
+#bin-drop.drag-over { background: #fff0ee; border-color: #D45B4A; }
+#bin-drop:empty::after {
+  content: 'Drop cards here to remove them';
+  color: #ccc; font-size: 11px; font-style: italic; white-space: nowrap;
+}
+#empty-bin-btn {
+  background: #D45B4A; color: white; border: none;
+  padding: 5px 10px; border-radius: 3px; font-size: 11px; cursor: pointer; flex-shrink: 0;
+}
+#empty-bin-btn:hover { background: #bf4030; }
+
+/* ── Help modal ── */
+#help-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45); z-index: 300;
+  align-items: center; justify-content: center;
+}
+#help-overlay.open { display: flex; }
+#help-box {
+  background: white; border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+  width: 520px; max-width: 95vw; max-height: 85vh;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+#help-box h2 {
+  font-size: 14px; font-weight: 700; padding: 14px 18px 12px;
+  border-bottom: 1px solid #e8eaed; display: flex;
+  align-items: center; justify-content: space-between;
+}
+#help-close {
+  background: none; border: none; font-size: 16px;
+  color: #999; cursor: pointer; padding: 2px 6px; border-radius: 3px;
+}
+#help-close:hover { background: #f0f0f0; color: #333; }
+#help-body { padding: 14px 18px; overflow-y: auto; font-size: 12px; line-height: 1.6; color: #333; }
+#help-body h3 { font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.7px; color: #888; margin: 14px 0 5px; }
+#help-body h3:first-child { margin-top: 0; }
+#help-body ul { margin: 0 0 4px 16px; padding: 0; }
+#help-body li { margin-bottom: 3px; }
+#help-body code {
+  font-family: monospace; font-size: 11px;
+  background: #f0f0f0; padding: 1px 4px; border-radius: 2px;
+}
+
+/* ── Modal ── */
+#modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+}
+#modal-overlay.open { display: flex; }
+#modal {
+  background: white; border-radius: 6px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.22);
+  width: 480px; max-width: 95vw;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+#modal-header {
+  padding: 13px 16px 11px;
+  border-bottom: 1px solid #e8eaed;
+  display: flex; align-items: center; gap: 8px;
+}
+#modal-header-badge { flex-shrink: 0; }
+#modal-header-title { font-size: 14px; font-weight: 600; flex: 1; color: #111; }
+#modal-close {
+  background: none; border: none; font-size: 16px; color: #999;
+  cursor: pointer; padding: 2px 6px; border-radius: 3px; line-height: 1;
+}
+#modal-close:hover { background: #f0f0f0; color: #333; }
+#modal-body { padding: 14px 16px; overflow-y: auto; }
+#modal-body label {
+  display: block; font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.7px;
+  color: #888; margin-bottom: 4px; margin-top: 11px;
+}
+#modal-body label:first-child { margin-top: 0; }
+#modal-body input[type="text"],
+#modal-body input[type="url"],
+#modal-body select,
+#modal-body textarea {
+  width: 100%; padding: 6px 8px;
+  border: 1px solid #d0d4da; border-radius: 4px;
+  font-size: 13px; font-family: inherit;
+}
+#modal-body input:focus,
+#modal-body select:focus,
+#modal-body textarea:focus { outline: none; border-color: #2B7EC1; box-shadow: 0 0 0 2px rgba(43,126,193,0.15); }
+#modal-body textarea { resize: vertical; }
+#m-notes    { height: 56px; }
+#m-desc     { height: 90px; }
+#m-desc-preview {
+  display: none; margin-top: 6px; padding: 7px 9px;
+  background: #f8f9fa; border: 1px solid #e8eaed; border-radius: 4px;
+  font-size: 12px; color: #333; line-height: 1.5;
+}
+#m-desc-preview:not(:empty) { display: block; }
+#m-desc-preview p  { margin: 0 0 5px; }
+#m-desc-preview p:last-child { margin-bottom: 0; }
+#m-desc-preview h1,#m-desc-preview h2,#m-desc-preview h3 {
+  font-size: 12px; font-weight: 700; margin: 6px 0 2px;
+}
+#m-desc-preview ul { margin: 2px 0 5px 16px; padding: 0; }
+#m-desc-preview li { margin-bottom: 2px; }
+#m-desc-preview strong { font-weight: 700; }
+#m-desc-preview em { font-style: italic; }
+#m-desc-preview code {
+  font-family: monospace; font-size: 11px;
+  background: #eee; padding: 1px 3px; border-radius: 2px;
+}
+#m-desc-preview a { color: #2B7EC1; }
+.url-row { display: flex; gap: 7px; align-items: center; }
+.url-row input { flex: 1; }
+#m-url-open {
+  font-size: 11px; color: #2B7EC1; text-decoration: none;
+  white-space: nowrap; padding: 5px 7px;
+  border: 1px solid #d0d4da; border-radius: 4px;
+  display: none;
+}
+#m-url-open:hover { background: #f0f6ff; }
+#modal-footer {
+  padding: 10px 16px; border-top: 1px solid #e8eaed;
+  display: flex; justify-content: flex-end; gap: 7px;
+}
+#modal-save {
+  background: #2B7EC1; color: white; border: none;
+  padding: 6px 16px; border-radius: 4px; font-size: 13px; cursor: pointer;
+}
+#modal-save:hover { background: #2369a4; }
+#modal-cancel {
+  background: #e8eaed; color: #444; border: none;
+  padding: 6px 14px; border-radius: 4px; font-size: 13px; cursor: pointer;
+}
+#modal-cancel:hover { background: #dde0e4; }
+#modal-save-new {
+  background: #e8f1f9; color: #2B7EC1; border: 1px solid #c0d8ef;
+  padding: 6px 14px; border-radius: 4px; font-size: 13px; cursor: pointer;
+}
+#modal-save-new:hover { background: #d0e6f7; }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <div id="header-title">
+    <h1>Course Builder</h1>
+    <span class="sub">DS 5001 · Text as Data · Fall 2027</span>
+  </div>
+  <div class="spacer"></div>
+  <span id="save-status">✓ Saved</span>
+  <button id="density-btn" onclick="cycleDensity()" title="Cycle view density">Expanded</button>
+  <button onclick="openHelp()" title="Help" style="font-weight:700; padding:5px 9px;">?</button>
+  <div id="actions-wrap">
+    <button id="actions-btn" onclick="toggleActionsMenu()" title="Actions">⋯</button>
+    <div id="actions-dropdown">
+      <button onclick="exportHTML();   closeActionsMenu()">Export HTML</button>
+      <button onclick="exportJSON();   closeActionsMenu()">Save JSON</button>
+      <button onclick="triggerLoad();  closeActionsMenu()">Load JSON</button>
+      <button onclick="triggerImportCSV(); closeActionsMenu()">Import Cards (CSV)</button>
+      <div class="menu-sep"></div>
+      <button class="menu-danger" onclick="resetState()">Reset</button>
+    </div>
+  </div>
+  <input type="file" id="import-csv-input" accept=".csv,.txt" style="display:none" onchange="importFromCSV(event)">
+  <input type="file" id="load-file-input" accept=".json" style="display:none" onchange="loadFromFile(event)">
+</div>
+
+<div id="body">
+  <div id="palette">
+    <div id="palette-top">
+      <button id="palette-toggle-btn" onclick="togglePalette()" title="Toggle panel"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="1.5" y="1.5" width="13" height="13" rx="2.5" stroke="currentColor" stroke-width="1.5"/><line x1="5.5" y1="1.5" x2="5.5" y2="14.5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <h2>Card Library</h2>
+      <button id="new-card-btn" onclick="toggleForm()">+ New Card</button>
+    </div>
+
+    <div id="new-card-form">
+      <input id="f-title" type="text" placeholder="Title" />
+      <select id="f-type">
+        <option value="lecture">Lecture</option>
+        <option value="lab">Lab</option>
+        <option value="activity">Activity</option>
+        <option value="homework">Homework</option>
+        <option value="quiz">Quiz</option>
+        <option value="project">Project</option>
+        <option value="reading">Reading</option>
+        <option value="note">Note</option>
+      </select>
+      <select id="f-module"><option value="">— module —</option></select>
+      <textarea id="f-desc" placeholder="Description — shown on card, markdown OK" style="height:52px;"></textarea>
+      <input id="f-url" type="url" placeholder="URL (optional)" />
+      <input id="f-url-label" type="text" placeholder="Link text (optional)" />
+      <div class="form-row">
+        <button id="form-add" onclick="addCard()">Add</button>
+        <button id="form-cancel" onclick="toggleForm()">Cancel</button>
+      </div>
+    </div>
+
+    <div id="legend"></div>
+
+    <div id="modules-section">
+      <div id="modules-view">
+        <div id="modules-chips"></div>
+        <button id="modules-edit-btn" onclick="startEditModules()">Edit</button>
+      </div>
+      <div id="modules-edit" style="display:none">
+        <textarea id="modules-ta" placeholder="One module per line"></textarea>
+        <div class="form-row" style="margin-top:5px">
+          <button class="mod-save" onclick="saveModules()">Save</button>
+          <button class="mod-cancel" onclick="cancelEditModules()">Cancel</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="palette-cards"
+      data-container="palette"
+      ondragover="onDragOver(event)"
+      ondrop="onDrop(event)"
+      ondragenter="onContainerEnter(event)"
+      ondragleave="onContainerLeave(event)">
+    </div>
+  </div>
+
+  <div id="matrix-wrap">
+    <table id="schedule">
+      <thead>
+        <tr>
+          <th>Week</th>
+          <th>Monday</th><th>Wednesday</th><th>Friday</th>
+        </tr>
+      </thead>
+      <tbody id="sched-body"></tbody>
+    </table>
+  </div>
+</div>
+
+<div id="bin">
+  <span id="bin-label">Holding Bin</span>
+  <div id="bin-drop"
+    data-container="bin"
+    ondragover="onDragOver(event)"
+    ondrop="onDrop(event)"
+    ondragenter="onContainerEnter(event)"
+    ondragleave="onContainerLeave(event)">
+  </div>
+  <button id="empty-bin-btn" onclick="emptyBin()">Empty Bin</button>
+</div>
+
+<!-- Help modal -->
+<div id="help-overlay" onclick="helpOverlayClick(event)">
+  <div id="help-box">
+    <h2>Course Builder — How to Use <button id="help-close" onclick="closeHelp()">✕</button></h2>
+    <div id="help-body">
+      <h3>Cards</h3>
+      <ul>
+        <li><strong>Drag</strong> a card from the palette onto any day cell to schedule it.</li>
+        <li><strong>Drag</strong> between cells to reschedule; drag within a cell to reorder.</li>
+        <li><strong>Double-click</strong> a card to edit its title, type, module, description, and URL.</li>
+        <li>The description field supports basic markdown (<code>**bold**</code>, <code>*italic*</code>, <code>- lists</code>).</li>
+        <li>Drag a card to the <strong>Holding Bin</strong> to remove it; use <em>Empty Bin</em> to delete permanently.</li>
+      </ul>
+      <h3>Day Cells</h3>
+      <ul>
+        <li><strong>Click the topic label</strong> (next to the date) to name the day's theme.</li>
+        <li><strong>Click the annotation area</strong> below the label to add a longer overview. Press Escape to cancel.</li>
+      </ul>
+      <h3>Views</h3>
+      <ul>
+        <li><strong>Expanded</strong> — full card detail (default).</li>
+        <li><strong>Condensed</strong> — type badge and title only.</li>
+        <li><strong>Synopsis</strong> — annotations only; cards hidden. Good for reviewing the course narrative.</li>
+        <li>Click the <strong>Expanded / Condensed / Synopsis</strong> button in the header to cycle.</li>
+        <li>Collapse the left panel with the <strong>sidebar icon</strong> in the Card Library header.</li>
+      </ul>
+      <h3>Saving &amp; Importing</h3>
+      <ul>
+        <li>State auto-saves to <strong>localStorage</strong> after every change — reloading the tab restores your work.</li>
+        <li>Use <strong>Save JSON</strong> for a portable backup file; <strong>Load JSON</strong> to restore it.</li>
+        <li><strong>Import Cards (CSV)</strong> adds cards to the palette. Expected columns: <code>title, type, module, description, url, url_label</code>. Duplicates are skipped.</li>
+        <li><strong>Export HTML</strong> saves the schedule as a standalone HTML table.</li>
+      </ul>
+      <h3>Modules</h3>
+      <ul>
+        <li>The module list in the palette is editable — click <strong>Edit</strong> to add, remove, or rename modules.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- Card detail modal -->
+<div id="modal-overlay" onclick="overlayClick(event)">
+  <div id="modal">
+    <div id="modal-header">
+      <span id="modal-header-badge" class="card-badge"></span>
+      <span id="modal-header-title"></span>
+      <button id="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body">
+      <label>Title</label>
+      <input id="m-title" type="text" />
+      <label>Type</label>
+      <select id="m-type">
+        <option value="lecture">Lecture</option>
+        <option value="lab">Lab</option>
+        <option value="activity">Activity</option>
+        <option value="homework">Homework</option>
+        <option value="quiz">Quiz</option>
+        <option value="project">Project</option>
+        <option value="reading">Reading</option>
+        <option value="note">Note</option>
+      </select>
+      <label>Module</label>
+      <select id="m-module"><option value="">— no module —</option></select>
+      <label>Description <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#bbb;">— shown on card · markdown OK</span></label>
+      <textarea id="m-desc" oninput="updateDescPreview()"></textarea>
+      <div id="m-desc-preview"></div>
+      <label>URL</label>
+      <div class="url-row">
+        <input id="m-url" type="url" placeholder="https://" oninput="syncUrlLink()" />
+        <a id="m-url-open" href="#" target="_blank">Open ↗</a>
+      </div>
+      <label>Link text <span style="font-weight:400;text-transform:none;letter-spacing:0;color:#bbb;">(anchor name shown on card)</span></label>
+      <input id="m-url-label" type="text" placeholder="e.g. Slides, Notebook, Assignment" />
+    </div>
+    <div id="modal-footer">
+      <button id="modal-cancel" onclick="closeModal()">Cancel</button>
+      <button id="modal-save-new" onclick="saveModalAndNew()">Save & New</button>
+      <button id="modal-save" onclick="saveModal()">Save</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Config ────────────────────────────────────────────────────────────────────
+
+const TYPES = {
+  lecture:  { short: 'Lec',  bg: 'bg-lecture',  color: '#2B7EC1' },
+  lab:      { short: 'Lab',  bg: 'bg-lab',      color: '#3A9B5C' },
+  activity: { short: 'Act',  bg: 'bg-activity', color: '#D4921A' },
+  homework: { short: 'HW',   bg: 'bg-homework', color: '#D45B4A' },
+  quiz:     { short: 'Quiz', bg: 'bg-quiz',     color: '#7B52AE' },
+  project:  { short: 'Proj', bg: 'bg-project',  color: '#0F9B9B' },
+  reading:  { short: 'Read', bg: 'bg-reading',  color: '#9B6240' },
+  note:     { short: 'Note', bg: 'bg-note',     color: '#888ea8' },
+};
+
+const DAY_LABELS = {
+  mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday'
+};
+
+const STORAGE_KEY = 'cb-DS5001-2027-08-v1';
+
+const MODULES = [];
+
+const MEETING_DAYS = ["mon", "wed", "fri"];
+
+const WEEKS = [{"id": "w01", "label": "Aug 25\u201327", "mon": null, "wed": "Aug 25", "fri": "Aug 27"}, {"id": "w02", "label": "Aug 30\u2013Sep 3", "mon": "Aug 30", "wed": null, "fri": "Sep 3"}, {"id": "w03", "label": "Sep 6\u201310", "mon": "Sep 6", "wed": "Sep 8", "fri": "Sep 10"}, {"id": "w04", "label": "Sep 13\u201317", "mon": "Sep 13", "wed": "Sep 15", "fri": "Sep 17"}, {"id": "w05", "label": "Sep 20\u201324", "mon": "Sep 20", "wed": "Sep 22", "fri": "Sep 24"}, {"id": "w06", "label": "Sep 27\u2013Oct 1", "mon": "Sep 27", "wed": "Sep 29", "fri": "Oct 1"}, {"id": "w07", "label": "Oct 4\u20138", "mon": "Oct 4", "wed": "Oct 6", "fri": "Oct 8"}, {"id": "w08", "label": "Oct 11\u201315", "mon": "Oct 11", "wed": "Oct 13", "fri": "Oct 15"}, {"id": "w09", "label": "Oct 18\u201322", "mon": "Oct 18", "wed": "Oct 20", "fri": "Oct 22"}, {"id": "w10", "label": "Oct 25\u201329", "mon": "Oct 25", "wed": "Oct 27", "fri": "Oct 29"}, {"id": "w11", "label": "Nov 1\u20135", "mon": "Nov 1", "wed": "Nov 3", "fri": "Nov 5"}, {"id": "w12", "label": "Nov 8\u201312", "mon": "Nov 8", "wed": "Nov 10", "fri": "Nov 12"}, {"id": "w13", "label": "Nov 15\u201319", "mon": "Nov 15", "wed": "Nov 17", "fri": "Nov 19"}, {"id": "w14", "label": "Nov 22", "mon": "Nov 22", "wed": null, "fri": null}, {"id": "w15", "label": "Nov 29\u2013Dec 3", "mon": "Nov 29", "wed": "Dec 1", "fri": "Dec 3"}];
+
+// ── State ─────────────────────────────────────────────────────────────────────
+
+let cards = {};
+let nextId = 1;
+let containers = { palette: [], bin: [] };
+let cellLabels = {};
+let cellNotes = {};
+let weekNotes = {};
+let modules = [...MODULES];
+let modalCardId = null;
+
+for (const w of WEEKS) {
+  if (!w.recess) {
+    for (const day of MEETING_DAYS) {
+      containers[w.id + '-' + day] = [];
+    }
+  }
+}
+
+let dragId = null;
+let dragSrc = null;
+let dragOverCard = null;
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function mk(title, type, module, desc, url, urlLabel) {
+  const id = 'c' + String(nextId++).padStart(3, '0');
+  cards[id] = { id, title, type, module: module || '', description: desc || '', url: url || '', urlLabel: urlLabel || '' };
+  return id;
+}
+
+function descPlain(text) {
+  if (!text) return '';
+  return text
+    .replace(/\*\*(.+?)\*\*/g, '$1').replace(/\*(.+?)\*/g, '$1')
+    .replace(/`(.+?)`/g, '$1').replace(/\[(.+?)\]\(.+?\)/g, '$1')
+    .replace(/^#{1,3}\s+/gm, '').replace(/^\s*[-*]\s+/gm, '')
+    .replace(/\n+/g, ' ').trim();
+}
+
+function put(id, container) { containers[container].push(id); }
+
+function findContainer(cardId) {
+  for (const [cid, ids] of Object.entries(containers)) {
+    if (ids.includes(cardId)) return cid;
+  }
+  return null;
+}
+
+// ── Persistence ───────────────────────────────────────────────────────────────
+
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify({ version: 1, cards, containers, cellLabels, cellNotes, weekNotes, modules, nextId }));
+  const el = document.getElementById('save-status');
+  if (el) {
+    el.style.opacity = '0.9';
+    clearTimeout(el._t);
+    el._t = setTimeout(() => { el.style.opacity = '0'; }, 2000);
+  }
+}
+
+function loadState() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) return false;
+  try {
+    const s = JSON.parse(raw);
+    if (!s.cards || !s.containers) return false;
+    cards = s.cards;
+    containers = s.containers;
+    cellLabels = s.cellLabels || {};
+    cellNotes  = s.cellNotes  || {};
+    weekNotes  = s.weekNotes  || {};
+    modules = s.modules || [...MODULES];
+    nextId = s.nextId || 1;
+    migrateCards();
+    return true;
+  } catch(e) { return false; }
+}
+
+function applyState(data) {
+  if (!data.cards || !data.containers) { alert('Unrecognised file format.'); return; }
+  cards = data.cards;
+  containers = data.containers;
+  cellLabels = data.cellLabels || {};
+  cellNotes  = data.cellNotes  || {};
+  weekNotes  = data.weekNotes  || {};
+  modules = data.modules || [...MODULES];
+  migrateCards();
+  const nums = Object.keys(data.cards).map(k => parseInt(k.replace(/\D/g,'')) || 0);
+  nextId = data.nextId || (nums.length ? Math.max(...nums) + 1 : 1);
+  saveState();
+  renderMatrix();
+  renderContainer('palette');
+  renderContainer('bin');
+}
+
+function triggerLoad() { document.getElementById('load-file-input').click(); }
+
+function loadFromFile(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    try { applyState(JSON.parse(evt.target.result)); }
+    catch(err) { alert('Could not parse file — make sure it is a JSON state file.'); }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function resetState() {
+  if (confirm('Reset to the default schedule? All changes will be lost.')) {
+    localStorage.removeItem(STORAGE_KEY);
+    location.reload();
+  }
+}
+
+// ── Migration & module selects ────────────────────────────────────────────────
+
+function migrateCards() {
+  for (const card of Object.values(cards)) {
+    if ('notes' in card) {
+      if (!card.description && card.notes) card.description = card.notes;
+      delete card.notes;
+    }
+    if (!('module' in card)) card.module = '';
+  }
+}
+
+function populateModuleSelects() {
+  const opts = '<option value="">— no module —</option>' +
+    modules.map(m => `<option value="${m}">${m}</option>`).join('');
+  ['m-module', 'f-module'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = opts;
+  });
+  renderModuleChips();
+}
+
+function renderModuleChips() {
+  document.getElementById('modules-chips').innerHTML =
+    modules.map(m => `<span class="mod-chip">${m}</span>`).join('');
+}
+
+function startEditModules() {
+  document.getElementById('modules-ta').value = modules.join('\n');
+  document.getElementById('modules-view').style.display = 'none';
+  document.getElementById('modules-edit').style.display = 'block';
+  document.getElementById('modules-ta').focus();
+}
+
+function cancelEditModules() {
+  document.getElementById('modules-view').style.display = 'flex';
+  document.getElementById('modules-edit').style.display = 'none';
+}
+
+function saveModules() {
+  modules = document.getElementById('modules-ta').value
+    .split('\n').map(s => s.trim()).filter(Boolean);
+  populateModuleSelects();
+  if (modalCardId) document.getElementById('m-module').value = cards[modalCardId].module || '';
+  saveState();
+  cancelEditModules();
+}
+
+// ── Initial data ──────────────────────────────────────────────────────────────
+
+if (!loadState()) {
+  const _seed = {"cards": {"c001": {"id": "c001", "title": "Text into Tidy Data", "type": "lab", "module": "M02", "description": "Parses novel into Tidy format using Clip, Chunk, and Split pattern.", "url": "", "urlLabel": ""}, "c002": {"id": "c002", "title": "Entropy", "type": "lecture", "module": "M03", "description": "Library of Babel; probability; redundancy", "url": "", "urlLabel": ""}, "c003": {"id": "c003", "title": "M03 \u00b7 N-gram Models", "type": "lecture", "module": "", "description": "Unigram\u2013trigram models; smoothing; perplexity", "url": "", "urlLabel": ""}, "c004": {"id": "c004", "title": "Language Models", "type": "lab", "module": "M03", "description": "Model notebooks; text generation with models.", "url": "", "urlLabel": ""}, "c005": {"id": "c005", "title": "NLP Pipelines", "type": "lecture", "module": "M04", "description": "NLTK pipeline; POS tagging", "url": "", "urlLabel": ""}, "c006": {"id": "c006", "title": "POS tagging with HMMs", "type": "lecture", "module": "M04", "description": "Hidden Markov models; Viterbi algorithm", "url": "", "urlLabel": ""}, "c007": {"id": "c007", "title": "Using SpaCy", "type": "lab", "module": "M04", "description": "Introducing SpaCy; named entities; n-gram extraction", "url": "", "urlLabel": ""}, "c008": {"id": "c008", "title": "Zipf's Law", "type": "lecture", "module": "M05", "description": "Global term frequency; Zipf's law; Luhn's significant words", "url": "", "urlLabel": ""}, "c009": {"id": "c009", "title": "TF-IDF", "type": "lecture", "module": "M05", "description": "Bag of words; TF-IDF; DTM over time", "url": "", "urlLabel": ""}, "c010": {"id": "c010", "title": "Document Significance", "type": "lab", "module": "M05", "description": "DTM and significance notebooks", "url": "", "urlLabel": ""}, "c011": {"id": "c011", "title": "M06 \u00b7 Distance", "type": "lecture", "module": "", "description": "Cosine; Jaccard; Jensen-Shannon distance", "url": "", "urlLabel": ""}, "c012": {"id": "c012", "title": "Clustering", "type": "lecture", "module": "", "description": "Hierarchical clustering; k-means", "url": "", "urlLabel": ""}, "c013": {"id": "c013", "title": "M06 \u00b7 Clustering Lab", "type": "lab", "module": "", "description": "Clustering Austen; wine reviews", "url": "", "urlLabel": ""}, "c014": {"id": "c014", "title": "M07 \u00b7 PCA & SVD", "type": "lecture", "module": "", "description": "Principal components; singular value decomp", "url": "", "urlLabel": ""}, "c015": {"id": "c015", "title": "M07 \u00b7 Loadings", "type": "lecture", "module": "", "description": "Component interpretation; loadings", "url": "", "urlLabel": ""}, "c016": {"id": "c016", "title": "M07 \u00b7 Dim. Reduction", "type": "lab", "module": "", "description": "Gothic and detective novel notebooks", "url": "", "urlLabel": ""}, "c017": {"id": "c017", "title": "Gibbs LDA", "type": "lab", "module": "M08", "description": "LDA by Gibbs sampling; scikit-learn LDA", "url": "", "urlLabel": ""}, "c018": {"id": "c018", "title": "M08 \u00b7 pyLDAvis", "type": "lab", "module": "", "description": "Topic similarity; pyLDAvis; relevance", "url": "", "urlLabel": ""}, "c019": {"id": "c019", "title": "M08 \u00b7 BERTopic", "type": "lab", "module": "", "description": "BERTopic", "url": "", "urlLabel": ""}, "c020": {"id": "c020", "title": "M08a \u00b7 Topic Models", "type": "lecture", "module": "", "description": "Gensim LDA; MALLET; NMF", "url": "", "urlLabel": ""}, "c021": {"id": "c021", "title": "M08a \u00b7 LDA Comparison", "type": "lab", "module": "", "description": "Comparing LDA runs; Mazo", "url": "", "urlLabel": ""}, "c022": {"id": "c022", "title": "M08a \u00b7 Coherence", "type": "lab", "module": "", "description": "NMF; coherence measures", "url": "", "urlLabel": ""}, "c023": {"id": "c023", "title": "M09 \u00b7 GloVe", "type": "lab", "module": "", "description": "GloVe; PMI and SVD; skip-gram", "url": "", "urlLabel": ""}, "c024": {"id": "c024", "title": "M09 \u00b7 word2vec", "type": "lab", "module": "", "description": "word2vec on novels and wine reviews", "url": "", "urlLabel": ""}, "c025": {"id": "c025", "title": "M09 \u00b7 Embeddings", "type": "lab", "module": "", "description": "fastText; analogies; sentence embeddings", "url": "", "urlLabel": ""}, "c026": {"id": "c026", "title": "M10 \u00b7 Lexicons", "type": "lecture", "module": "", "description": "General Inquirer; combining lexicons", "url": "", "urlLabel": ""}, "c027": {"id": "c027", "title": "M10 \u00b7 Sentiment", "type": "lecture", "module": "", "description": "Austen vs. Melville; word shift graphs", "url": "", "urlLabel": ""}, "c028": {"id": "c028", "title": "M10 \u00b7 Doc2Vec Lab", "type": "lab", "module": "", "description": "Doc2Vec; sentiment notebooks", "url": "", "urlLabel": ""}, "c029": {"id": "c029", "title": "M11 \u00b7 Narrative", "type": "lecture", "module": "", "description": "Emotional arcs; narrative shape", "url": "", "urlLabel": ""}, "c030": {"id": "c030", "title": "M11 \u00b7 Syuzhet", "type": "lab", "module": "", "description": "Syuzhet in R and Python; TextBlob", "url": "", "urlLabel": ""}, "c031": {"id": "c031", "title": "M11 \u00b7 Plot Shapes", "type": "lab", "module": "", "description": "Plot shape over narrative time", "url": "", "urlLabel": ""}, "c032": {"id": "c032", "title": "M12 \u00b7 Bayes & SVM", "type": "lecture", "module": "", "description": "Multinomial naive Bayes; perceptron; SVM", "url": "", "urlLabel": ""}, "c033": {"id": "c033", "title": "M12 \u00b7 Logistic Regression", "type": "lecture", "module": "", "description": "Logistic regression; mutual information", "url": "", "urlLabel": ""}, "c034": {"id": "c034", "title": "M12 \u00b7 Classifiers", "type": "lab", "module": "", "description": "Visualizing classifiers; lexical classification", "url": "", "urlLabel": ""}, "c035": {"id": "c035", "title": "M13 \u00b7 Attention", "type": "lecture", "module": "", "description": "Attention by hand; DistilBERT", "url": "", "urlLabel": ""}, "c036": {"id": "c036", "title": "M13 \u00b7 LLMs", "type": "lecture", "module": "", "description": "Docling; semi-symbolic attention", "url": "", "urlLabel": ""}, "c037": {"id": "c037", "title": "M13 \u00b7 ChatGPT Lab", "type": "lab", "module": "", "description": "ChatGPT and GPT-4 demos; spaCy-LLM", "url": "", "urlLabel": ""}, "c038": {"id": "c038", "title": "M14 \u00b7 Conclusion", "type": "lecture", "module": "", "description": "Course wrap-up", "url": "", "urlLabel": ""}, "c039": {"id": "c039", "title": "HW M01", "type": "homework", "module": "M01", "description": "Frankenstein: import text, count tokens, compare VOCAB", "url": "", "urlLabel": ""}, "c040": {"id": "c040", "title": "HW M02", "type": "homework", "module": "M02", "description": "S&S + Persuasion: parse; OHCO; extract VOCAB", "url": "", "urlLabel": ""}, "c041": {"id": "c041", "title": "HW M03", "type": "homework", "module": "M03", "description": "Frankenstein: n-gram models; perplexity; text generation", "url": "", "urlLabel": ""}, "c042": {"id": "c042", "title": "HW M04", "type": "homework", "module": "M04", "description": "George Eliot: NLP pipeline; POS; stems", "url": "", "urlLabel": ""}, "c043": {"id": "c043", "title": "HW M05", "type": "homework", "module": "M05", "description": "Austen & Melville: BOW; TF-IDF; compare authors", "url": "", "urlLabel": ""}, "c044": {"id": "c044", "title": "HW M06", "type": "homework", "module": "", "description": "Austen: DFIDF; 5 distance measures; dendrograms", "url": "", "urlLabel": ""}, "c045": {"id": "c045", "title": "HW M07", "type": "homework", "module": "", "description": "Gothic & detective: PCA on TF-IDF; components by genre", "url": "", "urlLabel": ""}, "c046": {"id": "c046", "title": "HW M08a", "type": "homework", "module": "", "description": "Gothic & detective: LDA; topic entropy; genre links", "url": "", "urlLabel": ""}, "c047": {"id": "c047", "title": "HW M09", "type": "homework", "module": "", "description": "Austen & Melville: word2vec; t-SNE; analogies", "url": "", "urlLabel": ""}, "c048": {"id": "c048", "title": "What is ETA?", "type": "lecture", "module": "M01", "description": "General intro to the topic.", "url": "", "urlLabel": ""}, "c049": {"id": "c049", "title": "Situating ETA", "type": "lecture", "module": "M01", "description": "Locates ETA among other fields and practices, such as NLP and digital humanities.", "url": "", "urlLabel": ""}, "c050": {"id": "c050", "title": "Domain Knowledge", "type": "lecture", "module": "M01", "description": "Focuses on fields external to data science, such literary criticism, hermeneutics, etc.", "url": "", "urlLabel": ""}, "c051": {"id": "c051", "title": "Culturomics", "type": "lecture", "module": "M01", "description": "What do you do with a million books?", "url": "", "urlLabel": ""}, "c052": {"id": "c052", "title": "From Corpus to Text", "type": "lecture", "module": "M01", "description": "Response to culturomics. The importance of the text. Two levels of ETA.", "url": "", "urlLabel": ""}, "c053": {"id": "c053", "title": "Aside: Text Analysis and Social Science", "type": "lecture", "module": "M01", "description": "General theory of how text and society are related.", "url": "", "urlLabel": ""}, "c054": {"id": "c054", "title": "From Discourse to Text", "type": "lecture", "module": "M02", "description": "Text as fixed and distantiated discourse.", "url": "", "urlLabel": ""}, "c055": {"id": "c055", "title": "Discourse", "type": "lecture", "module": "M02", "description": "Linguistics as langue and parole. Concept of discourse.", "url": "", "urlLabel": ""}, "c056": {"id": "c056", "title": "Text as OHCO", "type": "lecture", "module": "M02", "description": "Introduce OHCO model of text.", "url": "", "urlLabel": ""}, "c057": {"id": "c057", "title": "Common Container Graphs", "type": "lecture", "module": "M02", "description": "Introduce idea of extracting a graph from a text.", "url": "", "urlLabel": ""}, "c058": {"id": "c058", "title": "Vocabulary", "type": "lecture", "module": "", "description": "Was M02", "url": "", "urlLabel": ""}, "c059": {"id": "c059", "title": "Symbol, Sequence, Structure", "type": "lecture", "module": "M03", "description": "Introduce model of text as symbol, sequence, and structure.", "url": "", "urlLabel": ""}, "c060": {"id": "c060", "title": "Character Encoding", "type": "lecture", "module": "M03", "description": "Brief discussion of character encoding. Use as entree into text as symbol sequence.", "url": "", "urlLabel": ""}, "c061": {"id": "c061", "title": "The Library of Babel", "type": "lecture", "module": "M03", "description": "Motivate concept of information with Borges' story.", "url": "", "urlLabel": ""}, "c062": {"id": "c062", "title": "Information Theory", "type": "lecture", "module": "M03", "description": "Introduce Shannon's Mathematical Model of Communication. Show how langue and parole map onto model and message.", "url": "", "urlLabel": ""}, "c063": {"id": "c063", "title": "Entropy and Perplexity", "type": "lecture", "module": "M03", "description": "", "url": "", "urlLabel": ""}, "c064": {"id": "c064", "title": "Data Model and Process", "type": "lecture", "module": "M04", "description": "Describe the data model.", "url": "", "urlLabel": ""}, "c065": {"id": "c065", "title": "Forms of Text Data", "type": "lecture", "module": "M04", "description": "Describe forms of text data from F0 to F3 and beyond.", "url": "", "urlLabel": ""}, "c066": {"id": "c066", "title": "NLP Tools", "type": "lecture", "module": "", "description": "M04", "url": "", "urlLabel": ""}, "c067": {"id": "c067", "title": "Linguistic Annotation", "type": "lecture", "module": "", "description": "M04", "url": "", "urlLabel": ""}, "c068": {"id": "c068", "title": "Part of Speech Tagging", "type": "lecture", "module": "", "description": "M04", "url": "", "urlLabel": ""}, "c069": {"id": "c069", "title": "Hidden Markov Models for POS Prediction", "type": "lecture", "module": "", "description": "M04", "url": "", "urlLabel": ""}, "c070": {"id": "c070", "title": "Conditional Probability", "type": "lecture", "module": "", "description": "M04", "url": "", "urlLabel": ""}, "c071": {"id": "c071", "title": "The Meaning of Meaning", "type": "lecture", "module": "M05", "description": "Motivate problem of meaning. How to get at meaning when reference is gone?", "url": "", "urlLabel": ""}, "c072": {"id": "c072", "title": "Luhn's Conjecture", "type": "lecture", "module": "M05", "description": "Luhn's significance function.", "url": "", "urlLabel": ""}, "c073": {"id": "c073", "title": "Bags of Words", "type": "lecture", "module": "M05", "description": "The BOW representation of text.", "url": "", "urlLabel": ""}, "c074": {"id": "c074", "title": "Co-occurrence Networks", "type": "lecture", "module": "", "description": "M05", "url": "", "urlLabel": ""}, "c075": {"id": "c075", "title": "Vector Space Models of Text", "type": "lecture", "module": "M05", "description": "", "url": "", "urlLabel": ""}, "c076": {"id": "c076", "title": "Clustering", "type": "lecture", "module": "", "description": "M06", "url": "", "urlLabel": ""}, "c077": {"id": "c077", "title": "Clustering Wine Reviews", "type": "lecture", "module": "", "description": "M06", "url": "", "urlLabel": ""}, "c078": {"id": "c078", "title": "Similarity and Distance", "type": "lecture", "module": "", "description": "M06", "url": "", "urlLabel": ""}, "c079": {"id": "c079", "title": "Chinese History and Genre Studies (Vierthaler)", "type": "lecture", "module": "", "description": "M07", "url": "", "urlLabel": ""}, "c080": {"id": "c080", "title": "Latent Semantics", "type": "lecture", "module": "", "description": "M07", "url": "", "urlLabel": ""}, "c081": {"id": "c081", "title": "Gibbs Sampling", "type": "lecture", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c082": {"id": "c082", "title": "Exploring Heteroglossia with Topic Models", "type": "lecture", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c083": {"id": "c083", "title": "Introducing Topic Models", "type": "lecture", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c084": {"id": "c084", "title": "Topic Models in Social Science", "type": "lecture", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c085": {"id": "c085", "title": "Visualizing Topic Models", "type": "lecture", "module": "M08", "description": "Review various topic modeling apps", "url": "", "urlLabel": ""}, "c086": {"id": "c086", "title": "Word Embedding", "type": "lecture", "module": "", "description": "M09", "url": "", "urlLabel": ""}, "c087": {"id": "c087", "title": "Word Embedding Addenda", "type": "lecture", "module": "", "description": "M09", "url": "", "urlLabel": ""}, "c088": {"id": "c088", "title": "Introducing Sentiment Analysis", "type": "lecture", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c089": {"id": "c089", "title": "Sentiment Analysis", "type": "lecture", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c090": {"id": "c090", "title": "Sentiment Analysis: Examples", "type": "lecture", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c091": {"id": "c091", "title": "The General Inquirer and Content Analysis", "type": "lecture", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c092": {"id": "c092", "title": "VADER", "type": "lecture", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c093": {"id": "c093", "title": "Word Shift Graphs", "type": "lecture", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c094": {"id": "c094", "title": "Modeling Mayan Texts", "type": "lecture", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c095": {"id": "c095", "title": "How to Create an R Kernel for Jupyter Lab", "type": "lecture", "module": "", "description": "M11", "url": "", "urlLabel": ""}, "c096": {"id": "c096", "title": "Jockers' Syuzhet", "type": "lecture", "module": "", "description": "M11", "url": "", "urlLabel": ""}, "c097": {"id": "c097", "title": "On Narrative", "type": "lecture", "module": "", "description": "M11", "url": "", "urlLabel": ""}, "c098": {"id": "c098", "title": "Swafford's Critique of Syuzhet", "type": "lecture", "module": "", "description": "M11", "url": "", "urlLabel": ""}, "c099": {"id": "c099", "title": "Classification of Text Data", "type": "lecture", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c100": {"id": "c100", "title": "Examples of Classification in Digital Humanities", "type": "lecture", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c101": {"id": "c101", "title": "Evaluating Model Performance", "type": "lecture", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c102": {"id": "c102", "title": "Naive Bayes", "type": "lecture", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c103": {"id": "c103", "title": "LLMs and Knowledge", "type": "lecture", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c104": {"id": "c104", "title": "Final Project Notes", "type": "lecture", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c105": {"id": "c105", "title": "LLM Design", "type": "lecture", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c106": {"id": "c106", "title": "Overview of LLMs", "type": "lecture", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c107": {"id": "c107", "title": "Terminology for Understanding LLMs", "type": "lecture", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c108": {"id": "c108", "title": "The LLM Stack", "type": "lecture", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c109": {"id": "c109", "title": "From LMs to LLMs", "type": "lecture", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c110": {"id": "c110", "title": "Introducing LLMs", "type": "lecture", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c111": {"id": "c111", "title": "Final Exam", "type": "lecture", "module": "", "description": "M14", "url": "", "urlLabel": ""}, "c112": {"id": "c112", "title": "Conclusion: The Foundations and Future of Exploratory Text Analytics", "type": "lecture", "module": "", "description": "M14", "url": "", "urlLabel": ""}, "c113": {"id": "c113", "title": "First Foray", "type": "lab", "module": "M01", "description": "Parse a text using basic techniques.", "url": "", "urlLabel": ""}, "c114": {"id": "c114", "title": "Setting Things Up", "type": "lab", "module": "M01", "description": "Set up the user environment. Create Python environment, set up Git repo, and introduce Jupyter notebooks via Jupyter Lab and VS Code.", "url": "", "urlLabel": ""}, "c115": {"id": "c115", "title": "Further Exploration", "type": "lab", "module": "M01", "description": "Imports the results of the first notebook and looks at words over narrative time.", "url": "", "urlLabel": ""}, "c116": {"id": "c116", "title": "Ngram Exercise", "type": "lab", "module": "M01", "description": "Students explore the n-gram viewer and write responses. Use this opportunity to define ngrams.", "url": "http://localhost:8888/lab/tree/lessons/M01_Intro/notebooks/M01_04_CulturomicsLab.ipynb", "urlLabel": ""}, "c117": {"id": "c117", "title": "M02 Text into Data", "type": "lab", "module": "", "description": "M02", "url": "", "urlLabel": ""}, "c118": {"id": "c118", "title": "M02 Challenge", "type": "lab", "module": "", "description": "M02", "url": "", "urlLabel": ""}, "c119": {"id": "c119", "title": "M03 Baby Babel", "type": "lab", "module": "", "description": "M03", "url": "", "urlLabel": ""}, "c120": {"id": "c120", "title": "Entropy Examples", "type": "lab", "module": "", "description": "M03", "url": "", "urlLabel": ""}, "c121": {"id": "c121", "title": "Textbook Language Model", "type": "lab", "module": "", "description": "M03", "url": "", "urlLabel": ""}, "c122": {"id": "c122", "title": "Create Corpus", "type": "lab", "module": "", "description": "M03", "url": "", "urlLabel": ""}, "c123": {"id": "c123", "title": "A Simple Language Model", "type": "lab", "module": "", "description": "M03", "url": "", "urlLabel": ""}, "c124": {"id": "c124", "title": "How to Create an N-Gram Model from Scratch", "type": "lab", "module": "", "description": "M03", "url": "", "urlLabel": ""}, "c125": {"id": "c125", "title": "spaCy Demo", "type": "lab", "module": "", "description": "M04", "url": "", "urlLabel": ""}, "c126": {"id": "c126", "title": "NLTK Parsers", "type": "lab", "module": "", "description": "M04", "url": "", "urlLabel": ""}, "c127": {"id": "c127", "title": "NLP and the Pipeline", "type": "lab", "module": "", "description": "M04", "url": "", "urlLabel": ""}, "c128": {"id": "c128", "title": "Predict POS with an HMM -- EXP", "type": "lab", "module": "", "description": "M04", "url": "", "urlLabel": ""}, "c129": {"id": "c129", "title": "Predict POS with an HMM", "type": "lab", "module": "", "description": "M04", "url": "", "urlLabel": ""}, "c130": {"id": "c130", "title": "Using NLTK for NGram Models", "type": "lab", "module": "", "description": "M04", "url": "", "urlLabel": ""}, "c131": {"id": "c131", "title": "Zipf's Law", "type": "lab", "module": "", "description": "M05", "url": "", "urlLabel": ""}, "c132": {"id": "c132", "title": "BOW and TFIDF", "type": "lab", "module": "", "description": "M05", "url": "", "urlLabel": ""}, "c133": {"id": "c133", "title": "Aggregate TFIDF", "type": "lab", "module": "", "description": "M05", "url": "", "urlLabel": ""}, "c134": {"id": "c134", "title": "Time-Token Matrices", "type": "lab", "module": "", "description": "M05", "url": "", "urlLabel": ""}, "c135": {"id": "c135", "title": "Document Significance", "type": "lab", "module": "", "description": "M05", "url": "", "urlLabel": ""}, "c136": {"id": "c136", "title": "Vectorization with SciKit Learn AUSTEN", "type": "lab", "module": "", "description": "M06", "url": "", "urlLabel": ""}, "c137": {"id": "c137", "title": "Vectorization with SciKit Learn", "type": "lab", "module": "", "description": "M06", "url": "", "urlLabel": ""}, "c138": {"id": "c138", "title": "Similarity and Distance Measures", "type": "lab", "module": "", "description": "M06", "url": "", "urlLabel": ""}, "c139": {"id": "c139", "title": "KMeans from Scratch", "type": "lab", "module": "", "description": "M06", "url": "", "urlLabel": ""}, "c140": {"id": "c140", "title": "Correlation vs Similarity", "type": "lab", "module": "", "description": "M06", "url": "", "urlLabel": ""}, "c141": {"id": "c141", "title": "PCA from Scratch", "type": "lab", "module": "", "description": "M07", "url": "", "urlLabel": ""}, "c142": {"id": "c142", "title": "PCA with SciKit Learn", "type": "lab", "module": "", "description": "M07", "url": "", "urlLabel": ""}, "c143": {"id": "c143", "title": "SVD with SciKit Learn", "type": "lab", "module": "", "description": "M07", "url": "", "urlLabel": ""}, "c144": {"id": "c144", "title": "PCA with AUSTEN", "type": "lab", "module": "", "description": "M07", "url": "", "urlLabel": ""}, "c145": {"id": "c145", "title": "Gibbs Sampler", "type": "lab", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c146": {"id": "c146", "title": "M08 LDA with SciKit Learn", "type": "lab", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c147": {"id": "c147", "title": "Topic Similarity", "type": "lab", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c148": {"id": "c148", "title": "Topic Contiguity", "type": "lab", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c149": {"id": "c149", "title": "PyLDAVis", "type": "lab", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c150": {"id": "c150", "title": "Topic Term Significance", "type": "lab", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c151": {"id": "c151", "title": "Topic Modeling with BERT", "type": "lab", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c152": {"id": "c152", "title": "Other Tools: Gensim", "type": "lab", "module": "", "description": "M08a", "url": "", "urlLabel": ""}, "c153": {"id": "c153", "title": "LDA with Gensim", "type": "lab", "module": "", "description": "M08a", "url": "", "urlLabel": ""}, "c154": {"id": "c154", "title": "How to Compare Topic Models (Gensim)", "type": "lab", "module": "", "description": "M08a", "url": "", "urlLabel": ""}, "c155": {"id": "c155", "title": "Using MALLET", "type": "lab", "module": "", "description": "M08a", "url": "", "urlLabel": ""}, "c156": {"id": "c156", "title": "Using Mazo", "type": "lab", "module": "", "description": "M08a", "url": "", "urlLabel": ""}, "c157": {"id": "c157", "title": "Exploring NMF", "type": "lab", "module": "", "description": "M08a", "url": "", "urlLabel": ""}, "c158": {"id": "c158", "title": "IntroducingGensim", "type": "lab", "module": "", "description": "M09", "url": "", "urlLabel": ""}, "c159": {"id": "c159", "title": "Using GloVe", "type": "lab", "module": "", "description": "M09", "url": "", "urlLabel": ""}, "c160": {"id": "c160", "title": "PPMI", "type": "lab", "module": "", "description": "M09", "url": "", "urlLabel": ""}, "c161": {"id": "c161", "title": "M09 CBOW Vector Spaces", "type": "lab", "module": "", "description": "M09", "url": "", "urlLabel": ""}, "c162": {"id": "c162", "title": "M09 Word2Vec and tSNE", "type": "lab", "module": "", "description": "M09", "url": "", "urlLabel": ""}, "c163": {"id": "c163", "title": "Word2Vec on Novels Corpus", "type": "lab", "module": "", "description": "M09", "url": "", "urlLabel": ""}, "c164": {"id": "c164", "title": "Fasttext", "type": "lab", "module": "", "description": "M09", "url": "", "urlLabel": ""}, "c165": {"id": "c165", "title": "The General Inquirer Lexicon", "type": "lab", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c166": {"id": "c166", "title": "Combine Lexicons", "type": "lab", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c167": {"id": "c167", "title": "M10: Sentiment Analysis of Novels", "type": "lab", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c168": {"id": "c168", "title": "Sentiment Analysis of Austen and Melville", "type": "lab", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c169": {"id": "c169", "title": "M10: Doc2Vec", "type": "lab", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c170": {"id": "c170", "title": "Transformers", "type": "lab", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c171": {"id": "c171", "title": "M10 SA with TextBlob", "type": "lab", "module": "", "description": "M10", "url": "", "urlLabel": ""}, "c172": {"id": "c172", "title": "Save Novels with Emotions", "type": "lab", "module": "", "description": "M11", "url": "", "urlLabel": ""}, "c173": {"id": "c173", "title": "Running the Syuzhet Package in R", "type": "lab", "module": "", "description": "M11", "url": "", "urlLabel": ""}, "c174": {"id": "c174", "title": "Sentiment and Plot in Novels", "type": "lab", "module": "", "description": "M11", "url": "", "urlLabel": ""}, "c175": {"id": "c175", "title": "TextBlob", "type": "lab", "module": "", "description": "M11", "url": "", "urlLabel": ""}, "c176": {"id": "c176", "title": "Document Classification with Naive Bayes from Scratch", "type": "lab", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c177": {"id": "c177", "title": "Implementing Naive Bayes in SciKit Learn", "type": "lab", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c178": {"id": "c178", "title": "M12 Classification with Perceptron", "type": "lab", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c179": {"id": "c179", "title": "Classification with SVM", "type": "lab", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c180": {"id": "c180", "title": "Classification with Logistic Regression", "type": "lab", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c181": {"id": "c181", "title": "Metadata", "type": "lab", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c182": {"id": "c182", "title": "Compare Models", "type": "lab", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c183": {"id": "c183", "title": "Classification by Lexicon", "type": "lab", "module": "", "description": "M12", "url": "", "urlLabel": ""}, "c184": {"id": "c184", "title": "Topic Modeling with BERTopic", "type": "lab", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c185": {"id": "c185", "title": "M13 Attention Mechanism Demo", "type": "lab", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c186": {"id": "c186", "title": "Embeddings and Similarity with DistilBERT", "type": "lab", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c187": {"id": "c187", "title": "M13 Docling Demo", "type": "lab", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c188": {"id": "c188", "title": "M13 Semi-Symbolic Attention System", "type": "lab", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c189": {"id": "c189", "title": "M13 Understanding Attention from the Inside", "type": "lab", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c190": {"id": "c190", "title": "How to Use BERTopic for Literary Topic Modeling", "type": "lab", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c191": {"id": "c191", "title": "M13 Local NLP with Ollama", "type": "lab", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c192": {"id": "c192", "title": "Semi-Symbolic Attention Mechanism", "type": "lab", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c193": {"id": "c193", "title": "M13: Understanding Attention from the Inside", "type": "lab", "module": "", "description": "M13", "url": "", "urlLabel": ""}, "c194": {"id": "c194", "title": "HW M08", "type": "homework", "module": "", "description": "M08", "url": "", "urlLabel": ""}, "c195": {"id": "c195", "title": "CF, TF, and DF", "type": "lecture", "module": "", "description": "", "url": "", "urlLabel": ""}, "c196": {"id": "c196", "title": "Types and Tokens", "type": "lecture", "module": "", "description": "", "url": "", "urlLabel": ""}, "c197": {"id": "c197", "title": "Document Models", "type": "note", "module": "M02", "description": "Introduce concept of a document and document types.", "url": "", "urlLabel": ""}, "c198": {"id": "c198", "title": "Discuss CF, TF, and DF", "type": "note", "module": "", "description": "Note the heavy lifting done by DF.", "url": "", "urlLabel": ""}, "c199": {"id": "c199", "title": "Type and Token", "type": "note", "module": "", "description": "Is this the right place to introduce type and token?", "url": "", "urlLabel": ""}, "c200": {"id": "c200", "title": "Topic Model Hypermeters", "type": "lecture", "module": "", "description": "Go over optimum number of topics and different ways to optimize word distributions in topics.", "url": "", "urlLabel": ""}, "c201": {"id": "c201", "title": "NMF", "type": "lecture", "module": "", "description": "", "url": "", "urlLabel": ""}}, "containers": {"palette": ["c053", "c074", "c094", "c095", "c096", "c097", "c098", "c099", "c100", "c101", "c102", "c103", "c104", "c105", "c106", "c107", "c108", "c109", "c110", "c111", "c112", "c117", "c118", "c119", "c120", "c121", "c122", "c123", "c124", "c125", "c126", "c127", "c128", "c129", "c130", "c131", "c132", "c133", "c134", "c135", "c136", "c137", "c138", "c139", "c140", "c141", "c142", "c143", "c144", "c145", "c146", "c147", "c148", "c149", "c150", "c151", "c152", "c153", "c154", "c155", "c156", "c157", "c158", "c159", "c160", "c161", "c162", "c163", "c164", "c165", "c166", "c167", "c168", "c169", "c170", "c171", "c172", "c173", "c174", "c175", "c176", "c177", "c178", "c179", "c180", "c181", "c182", "c183", "c184", "c185", "c186", "c187", "c188", "c189", "c190", "c191", "c192", "c193", "c195", "c196", "c038"], "bin": [], "w01-mon": [], "w01-wed": ["c048", "c049", "c050", "c051", "c052", "c116"], "w01-fri": ["c114", "c113", "c115", "c039"], "w02-mon": ["c058", "c199", "c055", "c054"], "w02-wed": ["c197", "c056", "c057"], "w02-fri": ["c001", "c040"], "w03-mon": ["c060", "c061", "c062", "c002", "c063", "c059"], "w03-wed": ["c003"], "w03-fri": ["c004", "c041"], "w04-mon": ["c064", "c065", "c067", "c066", "c005"], "w04-wed": ["c068", "c069", "c070", "c006"], "w04-fri": ["c007", "c042"], "w05-mon": ["c071", "c072", "c008", "c198"], "w05-wed": ["c075", "c073", "c009"], "w05-fri": ["c010", "c043"], "w06-mon": ["c078", "c011"], "w06-wed": ["c076", "c077", "c012"], "w06-fri": ["c013", "c044"], "w07-mon": ["c080", "c014", "c079"], "w07-wed": ["c015"], "w07-fri": ["c016", "c045"], "w08-mon": [], "w08-wed": [], "w08-fri": [], "w09-mon": ["c083", "c084", "c081", "c017", "c082"], "w09-wed": ["c018", "c200", "c201"], "w09-fri": ["c019", "c194"], "w10-mon": ["c085", "c020"], "w10-wed": ["c021"], "w10-fri": ["c022", "c046"], "w11-mon": ["c086", "c087", "c023"], "w11-wed": ["c024"], "w11-fri": ["c025", "c047"], "w12-mon": ["c089", "c088", "c090", "c091", "c026", "c092"], "w12-wed": ["c027", "c093"], "w12-fri": ["c028"], "w13-mon": ["c029"], "w13-wed": ["c030"], "w13-fri": ["c031"], "w14-mon": ["c032"], "w14-wed": ["c033"], "w14-fri": ["c034"], "w15-mon": ["c035"], "w15-wed": ["c036"], "w15-fri": ["c037"]}, "cellLabels": {"w01-wed": "Introduction", "w01-fri": "Getting Started", "w02-mon": "Text Models: Ricoeur", "w02-wed": "Text Models: OHCO", "w02-fri": "Lab: Text into Tidy Data", "w03-mon": "Language Models", "w04-mon": "Forms of Data", "w04-wed": "Annotation", "w04-fri": "Lab", "w03-fri": "Lab: NGram Models", "w03-wed": "NGram Models"}, "cellNotes": {"w01-wed": "Introduce the course and the field of ETA.", "w01-fri": "Ensure students have the right environment set up while giving them a taste of what is to come.", "w02-mon": "Introduce concepts of discourse and text.", "w02-wed": "Introduce concept of textual embodiment and hierarchical document structure.", "w02-fri": "Students convert a text into Tidy form.", "w03-mon": "Introduce information theory as analytical framework.", "w03-wed": "Focus on unigram, bigram, and trigram models."}, "weekNotes": {"w01": "Introduction", "w02": "Text Models", "w03": "Language Models", "w04": "The Data Model and NLP", "w05": "From Frequency to Meaning", "w06": "Distance and Clustering", "w07": "Components", "w09": "Topic Models"}, "nextId": 202};
+  cards = _seed.cards;
+  containers = _seed.containers;
+  cellLabels = _seed.cellLabels || {};
+  cellNotes  = _seed.cellNotes  || {};
+  weekNotes  = _seed.weekNotes  || {};
+  nextId = _seed.nextId;
+}
+
+// ── Render: Legend ────────────────────────────────────────────────────────────
+
+function renderLegend() {
+  document.getElementById('legend').innerHTML =
+    Object.entries(TYPES).map(([t, cfg]) =>
+      `<div class="legend-item">
+        <div class="legend-swatch" style="background:${cfg.color}"></div>
+        <span>${cfg.short}</span>
+      </div>`
+    ).join('');
+}
+
+// ── Render: Card element ──────────────────────────────────────────────────────
+
+function cardEl(id) {
+  const c = cards[id];
+  const cfg = TYPES[c.type] || TYPES.lecture;
+  const div = document.createElement('div');
+  div.className = 'card';
+  div.dataset.cardId = id;
+  div.dataset.type = c.type;
+  div.draggable = true;
+  const dp = descPlain(c.description);
+  div.innerHTML = `
+    <div class="card-header">
+      <span class="card-badge ${cfg.bg}">${cfg.short}</span>
+      <span class="card-title">${c.title}</span>
+      ${c.module ? `<span class="card-module">${c.module}</span>` : ''}
+    </div>
+    ${dp  ? `<div class="card-desc">${dp}</div>` : ''}
+    ${c.url ? `<div class="card-url">↗ ${c.urlLabel || 'link'}</div>` : ''}`;
+  div.addEventListener('dragstart',  onDragStart);
+  div.addEventListener('dragend',    onDragEnd);
+  div.addEventListener('dragover',   onCardDragOver);
+  div.addEventListener('dragleave',  onCardDragLeave);
+  div.addEventListener('drop',       onCardDrop);
+  div.addEventListener('dblclick',   e => { e.stopPropagation(); openModal(id); });
+  return div;
+}
+
+// ── Render: Container ─────────────────────────────────────────────────────────
+
+function renderContainer(id) {
+  let el;
+  if (id === 'palette') el = document.getElementById('palette-cards');
+  else if (id === 'bin') el = document.getElementById('bin-drop');
+  else el = document.querySelector(`[data-container="${id}"]`);
+  if (!el) return;
+  el.innerHTML = '';
+  for (const cid of containers[id] || []) el.appendChild(cardEl(cid));
+}
+
+// ── Render: Matrix ────────────────────────────────────────────────────────────
+
+function renderMatrix() {
+  const tbody = document.getElementById('sched-body');
+  tbody.innerHTML = '';
+  for (const w of WEEKS) {
+    const tr = document.createElement('tr');
+    const th = document.createElement('td');
+    th.className = 'week-label';
+    const wCode = document.createElement('div');
+    wCode.className = 'week-code';
+    wCode.textContent = w.id.toUpperCase();
+    th.appendChild(wCode);
+    const wLabelText = document.createElement('div');
+    wLabelText.textContent = w.label;
+    th.appendChild(wLabelText);
+    const wNoteDiv = document.createElement('div');
+    wNoteDiv.className = 'week-note';
+    wNoteDiv.textContent = weekNotes[w.id] || '';
+    wNoteDiv.addEventListener('click', () => editWeekNote(wNoteDiv, w.id));
+    th.appendChild(wNoteDiv);
+    tr.appendChild(th);
+
+    if (w.recess) {
+      const td = document.createElement('td');
+      td.className = 'recess-cell';
+      td.colSpan = MEETING_DAYS.length;
+      td.textContent = w.recessLabel || 'No Classes';
+      tr.appendChild(td);
+    } else {
+      for (const col of MEETING_DAYS) {
+        const td = document.createElement('td');
+        if (!w[col]) {
+          td.className = 'cell no-class';
+        } else {
+          const cid = `${w.id}-${col}`;
+          td.className = 'cell';
+
+          const header = document.createElement('div');
+          header.className = 'cell-header';
+
+          const dateSpan = document.createElement('span');
+          dateSpan.className = 'cell-date';
+          dateSpan.textContent = w[col];
+          header.appendChild(dateSpan);
+
+          const pipe = document.createElement('span');
+          pipe.className = 'cell-pipe';
+          pipe.textContent = '|';
+          header.appendChild(pipe);
+
+          const labelSpan = document.createElement('span');
+          labelSpan.className = 'cell-label';
+          labelSpan.textContent = cellLabels[cid] || '';
+          labelSpan.addEventListener('click', () => editCellLabel(labelSpan, cid));
+          header.appendChild(labelSpan);
+
+          td.appendChild(header);
+
+          const noteDiv = document.createElement('div');
+          noteDiv.className = 'cell-annotation';
+          noteDiv.textContent = cellNotes[cid] || '';
+          noteDiv.addEventListener('click', () => editCellNote(noteDiv, cid));
+          td.appendChild(noteDiv);
+
+          const cardsDiv = document.createElement('div');
+          cardsDiv.className = 'cell-cards';
+          cardsDiv.dataset.container = cid;
+          cardsDiv.addEventListener('dragover',  onDragOver);
+          cardsDiv.addEventListener('drop',      onDrop);
+          cardsDiv.addEventListener('dragenter', onContainerEnter);
+          cardsDiv.addEventListener('dragleave', onContainerLeave);
+          for (const cardId of containers[cid] || []) cardsDiv.appendChild(cardEl(cardId));
+          td.appendChild(cardsDiv);
+
+          const addBtn = document.createElement('button');
+          addBtn.className = 'cell-add-btn';
+          addBtn.textContent = '+';
+          addBtn.title = 'Add card to this cell';
+          addBtn.addEventListener('click', () => addCardToCell(cid));
+          td.appendChild(addBtn);
+        }
+        tr.appendChild(td);
+      }
+    }
+    tbody.appendChild(tr);
+  }
+}
+
+// ── Drag & Drop ───────────────────────────────────────────────────────────────
+
+function onDragStart(e) {
+  if (modalCardId) return;
+  dragId  = e.currentTarget.dataset.cardId;
+  dragSrc = e.currentTarget.closest('[data-container]')?.dataset.container ?? null;
+  e.currentTarget.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+  e.dataTransfer.setData('text/plain', dragId);
+}
+
+function onDragEnd(e) {
+  e.currentTarget.classList.remove('dragging');
+  clearDropIndicator();
+}
+function onDragOver(e) { e.preventDefault(); e.dataTransfer.dropEffect = 'move'; }
+
+function clearDropIndicator() {
+  if (dragOverCard) {
+    dragOverCard.classList.remove('drop-before', 'drop-after');
+    dragOverCard = null;
+  }
+}
+
+function onCardDragOver(e) {
+  e.preventDefault();
+  const card = e.currentTarget;
+  if (card.dataset.cardId === dragId) return;
+  const rect = card.getBoundingClientRect();
+  const cls = e.clientY < rect.top + rect.height / 2 ? 'drop-before' : 'drop-after';
+  if (dragOverCard !== card || !card.classList.contains(cls)) {
+    clearDropIndicator();
+    dragOverCard = card;
+    card.classList.add(cls);
+  }
+  e.dataTransfer.dropEffect = 'move';
+}
+
+function onCardDragLeave(e) {
+  if (e.currentTarget === dragOverCard && !e.currentTarget.contains(e.relatedTarget)) {
+    clearDropIndicator();
+  }
+}
+
+function onCardDrop(e) {
+  e.preventDefault();
+  e.stopPropagation();
+  const targetCard = e.currentTarget;
+  const targetId = targetCard.dataset.cardId;
+  const dest = targetCard.closest('[data-container]')?.dataset.container;
+  if (!dragId || !dest) { clearDropIndicator(); return; }
+
+  const rect = targetCard.getBoundingClientRect();
+  const pos = e.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+  clearDropIndicator();
+
+  containers[dragSrc] = containers[dragSrc].filter(id => id !== dragId);
+  if (!containers[dest]) containers[dest] = [];
+  const targetIdx = containers[dest].indexOf(targetId);
+  const insertIdx = pos === 'before' ? targetIdx : targetIdx + 1;
+  containers[dest].splice(insertIdx < 0 ? containers[dest].length : insertIdx, 0, dragId);
+
+  document.querySelectorAll('.cell.drag-over, .cell-cards.drag-over, #palette-cards.drag-over, #bin-drop.drag-over')
+    .forEach(el => el.classList.remove('drag-over'));
+  renderContainer(dragSrc);
+  if (dest !== dragSrc) renderContainer(dest);
+  saveState();
+  dragId = null; dragSrc = null;
+}
+
+function onContainerEnter(e) {
+  if (e.currentTarget.dataset.container) {
+    e.currentTarget.classList.add('drag-over');
+    e.currentTarget.closest?.('.cell')?.classList.add('drag-over');
+  }
+}
+function onContainerLeave(e) {
+  if (!e.currentTarget.contains(e.relatedTarget)) {
+    e.currentTarget.classList.remove('drag-over');
+    e.currentTarget.closest?.('.cell')?.classList.remove('drag-over');
+  }
+}
+
+function onDrop(e) {
+  e.preventDefault();
+  const target = e.currentTarget;
+  target.classList.remove('drag-over');
+  target.closest?.('.cell')?.classList.remove('drag-over');
+  if (!dragId || !dragSrc) return;
+  const dest = target.dataset.container;
+  if (!dest || dest === dragSrc) return;
+
+  containers[dragSrc] = containers[dragSrc].filter(id => id !== dragId);
+  if (!containers[dest]) containers[dest] = [];
+  containers[dest].push(dragId);
+
+  renderContainer(dragSrc);
+  renderContainer(dest);
+  saveState();
+  dragId = null; dragSrc = null;
+}
+
+// ── Cell labels ───────────────────────────────────────────────────────────────
+
+function editCellLabel(span, cid) {
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'cell-label-input';
+  input.value = cellLabels[cid] || '';
+  input.placeholder = 'add topic…';
+  span.replaceWith(input);
+  input.focus();
+  input.select();
+
+  function commit() {
+    const val = input.value.trim();
+    cellLabels[cid] = val;
+    const newSpan = document.createElement('span');
+    newSpan.className = 'cell-label';
+    newSpan.textContent = val;
+    newSpan.addEventListener('click', () => editCellLabel(newSpan, cid));
+    input.replaceWith(newSpan);
+    saveState();
+  }
+
+  input.addEventListener('blur', commit);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter')  { e.preventDefault(); input.blur(); }
+    if (e.key === 'Escape') { input.value = cellLabels[cid] || ''; input.blur(); }
+  });
+}
+
+function editCellNote(div, cid) {
+  const ta = document.createElement('textarea');
+  ta.className = 'cell-annotation-input';
+  ta.value = cellNotes[cid] || '';
+  ta.placeholder = 'Add overview…';
+  ta.rows = 3;
+  div.replaceWith(ta);
+  ta.focus();
+  ta.style.height = ta.scrollHeight + 'px';
+  ta.addEventListener('input', () => { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; });
+
+  function commit() {
+    const val = ta.value.trim();
+    cellNotes[cid] = val;
+    const newDiv = document.createElement('div');
+    newDiv.className = 'cell-annotation';
+    newDiv.textContent = val;
+    newDiv.addEventListener('click', () => editCellNote(newDiv, cid));
+    ta.replaceWith(newDiv);
+    saveState();
+  }
+
+  ta.addEventListener('blur', commit);
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { ta.value = cellNotes[cid] || ''; ta.blur(); }
+  });
+}
+
+function editWeekNote(div, wid) {
+  const ta = document.createElement('textarea');
+  ta.className = 'week-note-input';
+  ta.value = weekNotes[wid] || '';
+  ta.placeholder = 'Week note…';
+  ta.rows = 3;
+  div.replaceWith(ta);
+  ta.focus();
+
+  function commit() {
+    const val = ta.value.trim();
+    weekNotes[wid] = val;
+    const newDiv = document.createElement('div');
+    newDiv.className = 'week-note';
+    newDiv.textContent = val;
+    newDiv.addEventListener('click', () => editWeekNote(newDiv, wid));
+    ta.replaceWith(newDiv);
+    saveState();
+  }
+
+  ta.addEventListener('blur', commit);
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { ta.value = weekNotes[wid] || ''; ta.blur(); }
+  });
+}
+
+// ── New card form ─────────────────────────────────────────────────────────────
+
+function toggleForm() {
+  const f = document.getElementById('new-card-form');
+  f.style.display = f.style.display === 'block' ? 'none' : 'block';
+  if (f.style.display === 'block') document.getElementById('f-title').focus();
+}
+
+function addCard() {
+  const title = document.getElementById('f-title').value.trim();
+  if (!title) return;
+  const id = mk(
+    title,
+    document.getElementById('f-type').value,
+    document.getElementById('f-module').value,
+    document.getElementById('f-desc').value.trim(),
+    document.getElementById('f-url').value.trim(),
+    document.getElementById('f-url-label').value.trim()
+  );
+  put(id, 'palette');
+  renderContainer('palette');
+  ['f-title','f-desc','f-url','f-url-label'].forEach(i => document.getElementById(i).value = '');
+  document.getElementById('f-module').value = '';
+  saveState();
+  toggleForm();
+}
+
+// ── Markdown ──────────────────────────────────────────────────────────────────
+
+function mdInline(t) {
+  return t
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,     '<em>$1</em>')
+    .replace(/`(.+?)`/g,       '<code>$1</code>')
+    .replace(/\[(.+?)\]\((.+?)\)/g, '<a href="$2" target="_blank">$1</a>');
+}
+
+function renderMarkdown(text) {
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const lines = text.split('\n');
+  let html = '', inList = false;
+  for (const line of lines) {
+    const hm = line.match(/^(#{1,3})\s+(.+)/);
+    if (hm) {
+      if (inList) { html += '</ul>'; inList = false; }
+      html += `<h${hm[1].length}>${mdInline(esc(hm[2]))}</h${hm[1].length}>`;
+      continue;
+    }
+    const lm = line.match(/^\s*[-*]\s+(.+)/);
+    if (lm) {
+      if (!inList) { html += '<ul>'; inList = true; }
+      html += `<li>${mdInline(esc(lm[1]))}</li>`;
+      continue;
+    }
+    if (inList) { html += '</ul>'; inList = false; }
+    if (!line.trim()) { html += ''; continue; }
+    html += `<p>${mdInline(esc(line))}</p>`;
+  }
+  if (inList) html += '</ul>';
+  return html;
+}
+
+function updateDescPreview() {
+  const text = document.getElementById('m-desc').value.trim();
+  document.getElementById('m-desc-preview').innerHTML = text ? renderMarkdown(text) : '';
+}
+
+// ── Modal ─────────────────────────────────────────────────────────────────────
+
+function openModal(id) {
+  const c = cards[id];
+  const cfg = TYPES[c.type] || TYPES.lecture;
+  modalCardId = id;
+
+  const badge = document.getElementById('modal-header-badge');
+  badge.textContent = cfg.short;
+  badge.className = `card-badge ${cfg.bg}`;
+  document.getElementById('modal-header-title').textContent = c.title;
+
+  document.getElementById('m-title').value  = c.title;
+  document.getElementById('m-type').value   = c.type;
+  document.getElementById('m-module').value = c.module || '';
+  document.getElementById('m-desc').value   = c.description;
+  document.getElementById('m-url').value       = c.url;
+  document.getElementById('m-url-label').value = c.urlLabel;
+  syncUrlLink();
+
+  updateDescPreview();
+  document.getElementById('modal-overlay').classList.add('open');
+  document.getElementById('m-title').focus();
+}
+
+function syncUrlLink() {
+  const val = document.getElementById('m-url').value.trim();
+  const link = document.getElementById('m-url-open');
+  if (val) {
+    link.href = val;
+    link.style.display = 'block';
+  } else {
+    link.style.display = 'none';
+  }
+}
+
+function saveModal() {
+  if (!modalCardId) return;
+  const c = cards[modalCardId];
+  c.title       = document.getElementById('m-title').value.trim() || c.title;
+  c.type        = document.getElementById('m-type').value;
+  c.module      = document.getElementById('m-module').value;
+  c.description = document.getElementById('m-desc').value.trim();
+  c.url         = document.getElementById('m-url').value.trim();
+  c.urlLabel    = document.getElementById('m-url-label').value.trim();
+
+  const containerId = findContainer(modalCardId);
+  if (containerId) renderContainer(containerId);
+  saveState();
+  closeModal();
+}
+
+function saveModalAndNew() {
+  if (!modalCardId) return;
+  const prevId = modalCardId;
+  const type = document.getElementById('m-type').value;
+  const module = document.getElementById('m-module').value;
+  const containerId = findContainer(prevId);
+  saveModal();
+  const newId = mk('', type, module, '', '', '');
+  if (containerId && containers[containerId]) {
+    const idx = containers[containerId].indexOf(prevId);
+    containers[containerId].splice(idx < 0 ? containers[containerId].length : idx + 1, 0, newId);
+    renderContainer(containerId);
+  } else {
+    put(newId, 'palette');
+    renderContainer('palette');
+  }
+  saveState();
+  openModal(newId);
+}
+
+function addCardToCell(cid) {
+  const newId = mk('', 'lecture', '', '', '', '');
+  if (!containers[cid]) containers[cid] = [];
+  containers[cid].push(newId);
+  renderContainer(cid);
+  saveState();
+  openModal(newId);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+  modalCardId = null;
+}
+
+function overlayClick(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+function openHelp()  { document.getElementById('help-overlay').classList.add('open'); }
+function closeHelp() { document.getElementById('help-overlay').classList.remove('open'); }
+function helpOverlayClick(e) { if (e.target === document.getElementById('help-overlay')) closeHelp(); }
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal(); closeHelp(); } });
+
+// ── Bin ───────────────────────────────────────────────────────────────────────
+
+function emptyBin() {
+  for (const id of containers.bin) delete cards[id];
+  containers.bin = [];
+  renderContainer('bin');
+  saveState();
+}
+
+// ── Export ────────────────────────────────────────────────────────────────────
+
+function cardHTMLStr(id) {
+  const c = cards[id];
+  const cfg = TYPES[c.type] || TYPES.lecture;
+  let html = `<div style="border-left:4px solid ${cfg.color};padding:4px 7px;margin:2px 0;background:#fff;font-size:12px;font-family:sans-serif;">`;
+  html += `<strong>${c.title}</strong>${c.module ? ` <span style="font-size:10px;color:#999;background:#f0f0f0;padding:1px 4px;border-radius:2px;">${c.module}</span>` : ''}`;
+  if (c.description) html += `<div style="color:#444;font-size:11px;margin-top:3px;">${renderMarkdown(c.description)}</div>`;
+  if (c.url)         html += `<br><a href="${c.url}" style="font-size:11px;color:#2B7EC1;">${c.urlLabel || c.url}</a>`;
+  html += `</div>`;
+  return html;
+}
+
+function cellHTMLStr(id) {
+  return (containers[id] || []).map(cardHTMLStr).join('');
+}
+
+function exportHTML() {
+  const dayHeaders = MEETING_DAYS.map(d => `<th>${DAY_LABELS[d]}</th>`).join('');
+  let out = `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"><title>DS 5001 Schedule</title>
+<style>
+body{font-family:sans-serif;font-size:13px;margin:24px;}
+h2{margin-bottom:14px;color:#1a3a5c;}
+table{border-collapse:collapse;width:100%;}
+th{background:#1a3a5c;color:white;padding:8px 10px;text-align:left;font-size:11px;}
+td{border:1px solid #ccc;padding:5px;vertical-align:top;min-width:140px;}
+.wk{background:#f0f2f5;font-weight:600;font-size:11px;white-space:nowrap;}
+.rc{background:#fffbf0;text-align:center;color:#aaa;font-style:italic;padding:10px;}
+</style></head><body>
+<h2>DS 5001: Text as Data — Course Schedule, Fall 2027</h2>
+<table>
+<tr><th>Week</th>${dayHeaders}</tr>\n`;
+
+  for (const w of WEEKS) {
+    if (w.recess) {
+      out += `<tr><td class="wk">${w.label}</td><td colspan="${MEETING_DAYS.length}" class="rc">${w.recessLabel || 'No Classes'}</td></tr>\n`;
+    } else {
+      const cols = MEETING_DAYS.map(d => `  <td>${w[d] ? cellHTMLStr(`${w.id}-${d}`) : ''}</td>`).join('\n');
+      out += `<tr>\n  <td class="wk">${w.label}</td>\n${cols}\n</tr>\n`;
+    }
+  }
+  out += '</table></body></html>';
+  download(out, 'DS5001-2027-08-schedule.html', 'text/html');
+}
+
+function exportJSON() {
+  download(JSON.stringify({ version: 1, cards, containers, cellLabels, cellNotes, weekNotes, modules, nextId }, null, 2),
+    'DS5001-2027-08-schedule.json', 'application/json');
+}
+
+function download(content, filename, mime) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+  a.download = filename;
+  a.click();
+}
+
+// ── CSV import ────────────────────────────────────────────────────────────────
+
+function triggerImportCSV() { document.getElementById('import-csv-input').click(); }
+
+function importFromCSV(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = evt => {
+    const rows = parseCSV(evt.target.result);
+    const existingUrls   = new Set(Object.values(cards).map(c => c.url.trim()).filter(Boolean));
+    const existingTitles = new Set(Object.values(cards).map(c => c.title.trim().toLowerCase()));
+    let imported = 0, skipped = 0;
+    for (const row of rows) {
+      const title    = (row.title || '').trim();
+      const url      = (row.url || '').trim();
+      if (!title) continue;
+      if (url && existingUrls.has(url))               { skipped++; continue; }
+      if (!url && existingTitles.has(title.toLowerCase())) { skipped++; continue; }
+      const id = mk(
+        title,
+        (row.type || 'lecture').trim(),
+        (row.module || '').trim(),
+        (row.description || '').trim(),
+        url,
+        (row.url_label || row.urlLabel || '').trim()
+      );
+      put(id, 'palette');
+      if (url) existingUrls.add(url);
+      existingTitles.add(title.toLowerCase());
+      imported++;
+    }
+    renderContainer('palette');
+    saveState();
+    alert(`Imported ${imported} card${imported !== 1 ? 's' : ''}` +
+      (skipped ? `, skipped ${skipped} duplicate${skipped !== 1 ? 's' : ''}.` : '.'));
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+
+function parseCSV(text) {
+  const lines = text.split(/\r?\n/);
+  const nonEmpty = lines.filter(l => l.trim());
+  if (nonEmpty.length < 2) return [];
+  const headers = parseCSVRow(nonEmpty[0]).map(h => h.trim().toLowerCase());
+  return nonEmpty.slice(1).map(line => {
+    const vals = parseCSVRow(line);
+    const row = {};
+    headers.forEach((h, i) => { row[h] = vals[i] !== undefined ? vals[i] : ''; });
+    return row;
+  });
+}
+
+function parseCSVRow(line) {
+  const result = [];
+  let cur = '', inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      if (inQ && line[i + 1] === '"') { cur += '"'; i++; }
+      else inQ = !inQ;
+    } else if (ch === ',' && !inQ) {
+      result.push(cur); cur = '';
+    } else {
+      cur += ch;
+    }
+  }
+  result.push(cur);
+  return result;
+}
+
+// ── Init ──────────────────────────────────────────────────────────────────────
+
+function togglePalette() {
+  document.getElementById('palette').classList.toggle('collapsed');
+}
+
+const DENSITY_MODES = ['expanded', 'condensed', 'synopsis'];
+let densityMode = 'expanded';
+
+function cycleDensity() {
+  const matrix = document.getElementById('matrix-wrap');
+  matrix.classList.remove(densityMode);
+  densityMode = DENSITY_MODES[(DENSITY_MODES.indexOf(densityMode) + 1) % DENSITY_MODES.length];
+  if (densityMode !== 'expanded') matrix.classList.add(densityMode);
+  document.getElementById('density-btn').textContent =
+    densityMode.charAt(0).toUpperCase() + densityMode.slice(1);
+}
+
+function toggleActionsMenu() {
+  document.getElementById('actions-dropdown').classList.toggle('open');
+}
+function closeActionsMenu() {
+  document.getElementById('actions-dropdown').classList.remove('open');
+}
+document.addEventListener('click', e => {
+  if (!document.getElementById('actions-wrap').contains(e.target)) closeActionsMenu();
+});
+
+populateModuleSelects();
+renderLegend();
+renderMatrix();
+renderContainer('palette');
+</script>
+</body>
+</html>

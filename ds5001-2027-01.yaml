@@ -1,0 +1,20 @@
+course:
+  id: DS5001-2027-01         # used for output filename and localStorage key
+  title: "Text as Data"
+  code: "DS 5001"
+  semester: "Spring 2027"
+
+schedule:
+  meeting_days: [mon, wed, fri]   # valid values: mon tue wed thu fri
+  start_date: 2027-01-20          # ISO 8601
+  end_date: 2027-05-04
+  recesses:
+    - start: 2027-03-06
+      end:   2027-03-14
+      label: "Spring Recess"
+#  holidays:
+#    - date:  2027-09-01
+#      label: "Labor Day"
+
+output:
+  filename: ds5001-2027-01.html   # optional; defaults to {course.id}.html
