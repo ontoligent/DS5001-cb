@@ -478,22 +478,13 @@
       "url": "",
       "urlLabel": ""
     },
-    "c054": {
-      "id": "c054",
-      "title": "From Discourse to Text",
-      "type": "lecture",
-      "module": "m02",
-      "description": "Text as fixed and distantiated discourse.",
-      "url": "",
-      "urlLabel": ""
-    },
     "c055": {
       "id": "c055",
       "title": "The Linguistics of Discourse",
       "type": "lecture",
       "module": "m02",
-      "description": "Linguistics as langue and parole. Concept of discourse.",
-      "url": "",
+      "description": "Linguistics as langue and parole. Concept of discourse. From discourse to text.",
+      "url": "https://docs.google.com/presentation/d/1Zsyc-KhHHHPio9QQ2s-LgqlCQVzCdfBD3Zjwvu6Cd7U/edit?usp=drive_link",
       "urlLabel": ""
     },
     "c056": {
@@ -502,7 +493,7 @@
       "type": "lecture",
       "module": "m02",
       "description": "Introduce OHCO model of text.",
-      "url": "",
+      "url": "https://docs.google.com/presentation/d/1dGKzJg_pVDazIbyUiMqeR2WznltV1y9Z_4ZRVevIFVg/edit?usp=sharing",
       "urlLabel": ""
     },
     "c057": {
@@ -1828,15 +1819,6 @@
       "url": "https://www.jstor.org/stable/40970936",
       "urlLabel": ""
     },
-    "c208": {
-      "id": "c208",
-      "title": "Course Policies",
-      "type": "lecture",
-      "module": "m01",
-      "description": "Discuss attendance and syllabus.",
-      "url": "",
-      "urlLabel": ""
-    },
     "c209": {
       "id": "c209",
       "title": "Hermeneutics",
@@ -1846,13 +1828,391 @@
       "url": "https://docs.google.com/presentation/d/1pcKLQhMdhRogZA_docG9s2uaMo-qC0DTGRV_B3BMoQ0/edit?usp=sharing",
       "urlLabel": ""
     },
-    "c210": {
-      "id": "c210",
-      "title": "SEP, \"Hermeneutics\"",
+    "c212": {
+      "id": "c212",
+      "title": "Previous Repos",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://github.com/ontoligent?tab=repositories&q=5001&type=&language=&sort=name",
+      "urlLabel": ""
+    },
+    "c213": {
+      "id": "c213",
+      "title": "Kaggle Notebooks",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://www.kaggle.com/work/collections/17260924",
+      "urlLabel": ""
+    },
+    "c214": {
+      "id": "c214",
+      "title": "Google Drive Slides",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://drive.google.com/drive/folders/1pbLo9lf6R2StPCqKCCjOw8qAxm3TGzNl",
+      "urlLabel": ""
+    },
+    "c215": {
+      "id": "c215",
+      "title": "UVA Box Folders",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://virginia.app.box.com/folder/269822841069",
+      "urlLabel": ""
+    },
+    "c216": {
+      "id": "c216",
+      "title": "Grading",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c217": {
+      "id": "c217",
+      "title": "Attendance",
+      "type": "info",
+      "module": "",
+      "description": "Absences\nLateness",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c218": {
+      "id": "c218",
+      "title": "AI Use",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c219": {
+      "id": "c219",
+      "title": "Description",
+      "type": "lecture",
+      "module": "",
+      "description": "",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c220": {
+      "id": "c220",
+      "title": "Learning Objectives",
+      "type": "lecture",
+      "module": "",
+      "description": "",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c221": {
+      "id": "c221",
+      "title": "Final Project",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c222": {
+      "id": "c222",
+      "title": "Canvas Site",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://canvas.its.virginia.edu/courses/202450",
+      "urlLabel": ""
+    },
+    "c223": {
+      "id": "c223",
+      "title": "Jupyter Book Textbook",
+      "type": "info",
+      "module": "",
+      "description": "TBA [local](http://localhost:3000)",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c224": {
+      "id": "c224",
+      "title": "New assessment design",
+      "type": "note",
+      "module": "",
+      "description": "I want to center the assessment process.",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c225": {
+      "id": "c225",
+      "title": "Claude Project",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://claude.ai/project/01a1f443-6374-75a1-b27d-89441085d881",
+      "urlLabel": ""
+    },
+    "c226": {
+      "id": "c226",
+      "title": "Andre Piper's work",
+      "type": "note",
+      "module": "",
+      "description": "",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c227": {
+      "id": "c227",
+      "title": "Cultural Analytics",
+      "type": "info",
+      "module": "",
+      "description": "Include more of this.",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c228": {
+      "id": "c228",
+      "title": "Transactions of the ACL",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://transacl.org/index.php/tacl",
+      "urlLabel": ""
+    },
+    "c229": {
+      "id": "c229",
+      "title": "Computational Linguistics",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://cljournal.org/index.php/cljournal",
+      "urlLabel": ""
+    },
+    "c230": {
+      "id": "c230",
+      "title": "Raindrop Bookmarks",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://app.raindrop.io/my/64334646",
+      "urlLabel": ""
+    },
+    "c231": {
+      "id": "c231",
+      "title": "Assessments",
+      "type": "info",
+      "module": "",
+      "description": "- Participation\n- Activities\n- Homework\n- Projects\n- Quizzes",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c232": {
+      "id": "c232",
+      "title": "Journal of Computational Social Science",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://link.springer.com/journal/42001",
+      "urlLabel": ""
+    },
+    "c233": {
+      "id": "c233",
+      "title": "EPJ Social Science",
+      "type": "info",
+      "module": "",
+      "description": "EPJ Data Science is an open access journal focusing on new scientific methods for analyzing and synthesizing massive data sets to achieve new insights into societal phenomena",
+      "url": "https://link.springer.com/journal/13688",
+      "urlLabel": ""
+    },
+    "c234": {
+      "id": "c234",
+      "title": "General Tasks of ETA",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c235": {
+      "id": "c235",
+      "title": "Journal of Cultural Analytics",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://culturalanalytics.org/",
+      "urlLabel": ""
+    },
+    "c236": {
+      "id": "c236",
+      "title": "Computational Humanities Research",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://www.cambridge.org/core/journals/computational-humanities-research",
+      "urlLabel": ""
+    },
+    "c237": {
+      "id": "c237",
+      "title": "Digital Scholarship in the Humanities",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://academic.oup.com/dsh",
+      "urlLabel": ""
+    },
+    "c238": {
+      "id": "c238",
+      "title": "Digital Humanities Quarterly",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://dhq.digitalhumanities.org/",
+      "urlLabel": ""
+    },
+    "c239": {
+      "id": "c239",
+      "title": "International Journal of Corpus Linguistics",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://benjamins.com/catalog/ijcl",
+      "urlLabel": ""
+    },
+    "c240": {
+      "id": "c240",
+      "title": "Corpus Linguistics and Linguistic Theory",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://www.degruyterbrill.com/journal/key/cllt/html",
+      "urlLabel": ""
+    },
+    "c241": {
+      "id": "c241",
+      "title": "Journal of Quantitative Linguistics",
+      "type": "info",
+      "module": "",
+      "description": "",
+      "url": "https://www.tandfonline.com/journals/njql20",
+      "urlLabel": ""
+    },
+    "c242": {
+      "id": "c242",
+      "title": "Speech and Language Processing",
+      "type": "reading",
+      "module": "",
+      "description": "",
+      "url": "https://web.stanford.edu/~jurafsky/slp3/",
+      "urlLabel": ""
+    },
+    "c244": {
+      "id": "c244",
+      "title": "Foundations of Statistical Natural Language Processing i",
+      "type": "reading",
+      "module": "",
+      "description": "",
+      "url": "file:///Users/rca2t/Downloads/Foundations%20of%20Statistical%20Natural%20Language%20Processing%20-%20Christopher%20D.%20Manning.pdf",
+      "urlLabel": ""
+    },
+    "c245": {
+      "id": "c245",
+      "title": "Reading: De Rose et al, 1990, What is Text Really?",
       "type": "reading",
       "module": "m02",
-      "description": "The Stanford Encyclopedia of Philosophy article on the topic of hermeneutics.",
-      "url": "https://plato.stanford.edu/entries/hermeneutics/",
+      "description": "",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c246": {
+      "id": "c246",
+      "title": "Introduce Culture and Artifact?",
+      "type": "note",
+      "module": "m02",
+      "description": "May want to replace hermeneutics with (1) Colby and (2) discourse theory of culture. In other words, ground in anthropological theories of text.",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c247": {
+      "id": "c247",
+      "title": "General Theory of Social Action",
+      "type": "lecture",
+      "module": "",
+      "description": "Provide your own overview of the role of text and social action.",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c248": {
+      "id": "c248",
+      "title": "Rockwell and Sinclair, 2016, Hermeneutica",
+      "type": "reading",
+      "module": "m02",
+      "description": "May want to break this out into chapters.",
+      "url": "https://ebookcentral.proquest.com/lib/uva/detail.action?docID=4503100",
+      "urlLabel": ""
+    },
+    "c249": {
+      "id": "c249",
+      "title": "Sinclair, The Art of Literary Text Analysis",
+      "type": "reading",
+      "module": "m01",
+      "description": "",
+      "url": "https://github.com/sgsinclair/alta/blob/master/ipynb/ArtOfLiteraryTextAnalysis.ipynb",
+      "urlLabel": ""
+    },
+    "c250": {
+      "id": "c250",
+      "title": "Sinclair, Getting NLTK for Text Processing",
+      "type": "reading",
+      "module": "m04",
+      "description": "",
+      "url": "https://github.com/sgsinclair/alta/blob/915579fc1c6926b8fcb2a38f95349a2d6cba00b5/ipynb/GettingNltk.ipynb",
+      "urlLabel": ""
+    },
+    "c251": {
+      "id": "c251",
+      "title": "Sinclair, Sentiment Analysis",
+      "type": "reading",
+      "module": "",
+      "description": "",
+      "url": "https://github.com/sgsinclair/alta/blob/915579fc1c6926b8fcb2a38f95349a2d6cba00b5/ipynb/SentimentAnalysis.ipynb",
+      "urlLabel": ""
+    },
+    "c252": {
+      "id": "c252",
+      "title": "LSI and LSA",
+      "type": "note",
+      "module": "",
+      "description": "",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c253": {
+      "id": "c253",
+      "title": "Krämer, 2023, Should we really ‘hermeneutise’ the Digital Humanities?",
+      "type": "reading",
+      "module": "m02",
+      "description": "A counterpoint.",
+      "url": "https://culturalanalytics.org/article/id/1292/",
+      "urlLabel": ""
+    },
+    "c254": {
+      "id": "c254",
+      "title": "",
+      "type": "lecture",
+      "module": "",
+      "description": "",
+      "url": "",
+      "urlLabel": ""
+    },
+    "c255": {
+      "id": "c255",
+      "title": "Muenchrath, 2025, The Signal in the Noise: Hermeneutics and/of Computational Literary Sociology",
+      "type": "reading",
+      "module": "m02",
+      "description": "",
+      "url": "https://www.degruyterbrill.com/document/doi/10.1515/jlt-2025-2007/html",
       "urlLabel": ""
     }
   },
@@ -1861,77 +2221,6 @@
       "c053",
       "c074",
       "c094",
-      "c095",
-      "c096",
-      "c097",
-      "c098",
-      "c099",
-      "c100",
-      "c210",
-      "c101",
-      "c102",
-      "c103",
-      "c104",
-      "c105",
-      "c106",
-      "c107",
-      "c108",
-      "c109",
-      "c110",
-      "c111",
-      "c112",
-      "c117",
-      "c118",
-      "c119",
-      "c120",
-      "c121",
-      "c122",
-      "c123",
-      "c124",
-      "c125",
-      "c126",
-      "c127",
-      "c128",
-      "c129",
-      "c130",
-      "c131",
-      "c132",
-      "c133",
-      "c134",
-      "c135",
-      "c136",
-      "c137",
-      "c138",
-      "c139",
-      "c140",
-      "c141",
-      "c142",
-      "c143",
-      "c144",
-      "c145",
-      "c146",
-      "c147",
-      "c148",
-      "c149",
-      "c150",
-      "c151",
-      "c152",
-      "c153",
-      "c154",
-      "c155",
-      "c156",
-      "c157",
-      "c158",
-      "c159",
-      "c160",
-      "c161",
-      "c162",
-      "c163",
-      "c164",
-      "c165",
-      "c166",
-      "c167",
-      "c168",
       "c169",
       "c170",
       "c171",
@@ -1958,10 +2247,12 @@
       "c192",
       "c193"
     ],
-    "bin": [],
+    "bin": [
+      "c221",
+      "c195"
+    ],
     "w01-mon": [],
     "w01-wed": [
-      "c208",
       "c048",
       "c049",
       "c050",
@@ -1972,6 +2263,7 @@
       "c116"
     ],
     "w01-fri": [
+      "c249",
       "c052",
       "c114",
       "c113",
@@ -1980,18 +2272,24 @@
     ],
     "w02-mon": [
       "c206",
-      "c058",
+      "c248",
+      "c253",
+      "c255",
       "c209",
       "c055",
-      "c054"
+      "c246"
     ],
     "w02-wed": [
+      "c245",
       "c197",
       "c056",
-      "c057"
+      "c058",
+      "c057",
+      "c118"
     ],
     "w02-fri": [
       "c001",
+      "c117",
       "c040"
     ],
     "w03-mon": [
@@ -2000,51 +2298,73 @@
       "c062",
       "c002",
       "c059",
-      "c063"
+      "c063",
+      "c119",
+      "c120",
+      "c121",
+      "c123"
     ],
     "w03-wed": [
-      "c003"
+      "c003",
+      "c122",
+      "c124"
     ],
     "w03-fri": [
       "c004",
       "c041"
     ],
     "w04-mon": [
+      "c250",
       "c064",
       "c065",
       "c067",
       "c066",
-      "c005"
+      "c005",
+      "c125",
+      "c126",
+      "c127"
     ],
     "w04-wed": [
       "c068",
       "c069",
       "c070",
-      "c006"
+      "c006",
+      "c130",
+      "c128",
+      "c129"
     ],
     "w04-fri": [
       "c007",
       "c042"
     ],
     "w05-mon": [
+      "c198",
       "c071",
       "c072",
       "c008",
-      "c195",
-      "c198"
+      "c131"
     ],
     "w05-wed": [
       "c075",
       "c073",
-      "c009"
+      "c009",
+      "c132",
+      "c133",
+      "c134",
+      "c010",
+      "c135"
     ],
     "w05-fri": [
-      "c010",
+      "c136",
+      "c137",
       "c043"
     ],
     "w06-mon": [
       "c078",
-      "c011"
+      "c011",
+      "c138",
+      "c139",
+      "c140"
     ],
     "w06-wed": [
       "c076",
@@ -2058,10 +2378,15 @@
     "w07-mon": [
       "c080",
       "c014",
-      "c079"
+      "c079",
+      "c252"
     ],
     "w07-wed": [
-      "c015"
+      "c015",
+      "c141",
+      "c144",
+      "c142",
+      "c143"
     ],
     "w07-fri": [
       "c016",
@@ -2071,11 +2396,20 @@
       "c083",
       "c084",
       "c081",
+      "c145",
       "c017",
-      "c082"
+      "c146",
+      "c155",
+      "c153",
+      "c152",
+      "c082",
+      "c254"
     ],
     "w09-wed": [
       "c018",
+      "c147",
+      "c148",
+      "c149",
       "c200",
       "c201"
     ],
@@ -2088,6 +2422,11 @@
       "c020"
     ],
     "w10-wed": [
+      "c157",
+      "c156",
+      "c154",
+      "c151",
+      "c150",
       "c021"
     ],
     "w10-fri": [
@@ -2097,16 +2436,24 @@
     "w11-mon": [
       "c086",
       "c087",
-      "c023"
+      "c161",
+      "c160",
+      "c023",
+      "c159"
     ],
     "w11-wed": [
-      "c024"
+      "c158",
+      "c024",
+      "c162",
+      "c163",
+      "c164"
     ],
     "w11-fri": [
       "c025",
       "c047"
     ],
     "w12-mon": [
+      "c251",
       "c089",
       "c088",
       "c090",
@@ -2116,43 +2463,107 @@
     ],
     "w12-wed": [
       "c027",
-      "c093"
+      "c093",
+      "c165",
+      "c166",
+      "c167",
+      "c168"
     ],
     "w12-fri": [
       "c028"
     ],
     "w13-mon": [
-      "c029"
+      "c097",
+      "c029",
+      "c096",
+      "c098"
     ],
     "w13-wed": [
+      "c095",
       "c030"
     ],
     "w13-fri": [
       "c031"
     ],
     "w14-mon": [
+      "c099",
+      "c100",
+      "c102",
       "c032"
     ],
     "w14-wed": [
-      "c033"
+      "c033",
+      "c101"
     ],
     "w14-fri": [
       "c034"
     ],
     "w15-mon": [
+      "c109",
+      "c110",
+      "c106",
+      "c105",
+      "c107",
+      "c108",
       "c035"
     ],
     "w15-wed": [
-      "c036"
+      "c036",
+      "c103"
     ],
     "w15-fri": [
       "c037"
     ],
     "w16-mon": [
-      "c038"
+      "c038",
+      "c112",
+      "c111"
     ],
     "w16-wed": [],
-    "w16-fri": []
+    "w16-fri": [],
+    "c-overview": [
+      "c219",
+      "c220"
+    ],
+    "c-resources": [
+      "c212",
+      "c214",
+      "c213",
+      "c215",
+      "c222",
+      "c223",
+      "c225",
+      "c230",
+      "c242",
+      "c244",
+      "c235",
+      "c233",
+      "c228",
+      "c229",
+      "c232",
+      "c236",
+      "c237",
+      "c238",
+      "c239",
+      "c240",
+      "c241"
+    ],
+    "c-policies": [
+      "c216",
+      "c217",
+      "c218",
+      "c231"
+    ],
+    "c-assignments": [
+      "c104"
+    ],
+    "c-notes": [
+      "c224",
+      "c226",
+      "c227",
+      "c234",
+      "c247"
+    ]
   },
   "cellLabels": {
     "w01-wed": "Introducing ETA",
@@ -2165,7 +2576,8 @@
     "w04-wed": "Annotation",
     "w04-fri": "Lab",
     "w03-fri": "Lab: NGram Models",
-    "w03-wed": "NGram Models"
+    "w03-wed": "NGram Models",
+    "w05-wed": ""
   },
   "cellNotes": {
     "w01-wed": "Introduce the course and the field of ETA.",
@@ -2175,17 +2587,25 @@
     "w02-fri": "Students convert a text into Tidy form.",
     "w03-mon": "Introduce information theory as analytical framework.",
     "w03-wed": "Focus on unigram, bigram, and trigram models.",
-    "w13-wed": ""
+    "w13-wed": "",
+    "w05-wed": ""
   },
   "weekNotes": {
-    "w01": "Introduction",
+    "w01": "Introduction to the course and overview of ETA",
     "w02": "Text Models",
     "w03": "Language Models",
     "w04": "The Data Model and NLP",
-    "w05": "From Frequency to Meaning",
+    "w05": "Significance",
     "w06": "Distance and Clustering",
-    "w07": "Components",
-    "w09": "Topic Models"
+    "w07": "Latent Semantics",
+    "w09": "Topic Models",
+    "w10": "More Topic Models",
+    "w11": "Embedding Spaces",
+    "w12": "Sentiment Analysis",
+    "w13": "Narrative",
+    "w14": "Classification",
+    "w15": "LLMs",
+    "w16": "Conclusion"
   },
   "modules": [
     {
@@ -2241,6 +2661,6 @@
       "label": "M13"
     }
   ],
-  "nextId": 211,
-  "_v": 43
+  "nextId": 256,
+  "_v": 324
 }

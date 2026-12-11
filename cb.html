@@ -131,7 +131,7 @@ body {
   border: 1px solid #ccc; border-radius: 3px;
   font-size: 12px; font-family: inherit; margin-bottom: 5px;
 }
-#new-card-form textarea { resize: none; }
+#new-card-form textarea { resize: vertical; max-height: 200px; overflow-y: auto; }
 #new-card-form .form-row { display: flex; gap: 5px; }
 #new-card-form .form-row button {
   flex: 1; padding: 5px; border-radius: 3px;
@@ -211,6 +211,18 @@ body {
 
 /* ── Matrix ── */
 #matrix-wrap { flex: 1; overflow: auto; padding: 12px; }
+#course-header { display: flex; gap: 8px; margin-bottom: 10px; min-width: 640px; }
+.course-header-col { flex: 1; border: 1px solid #c8cdd5; border-radius: 5px; overflow: hidden; }
+.course-header-col-title {
+  background: #1a3a5c; color: white;
+  padding: 5px 10px; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.5px;
+}
+.course-header-cards {
+  min-height: 48px; padding: 4px;
+  background: #f8f9fb;
+}
+.course-header-cards.drag-over { background: #e8f0fe; }
 table#schedule { border-collapse: collapse; min-width: 640px; width: 100%; table-layout: fixed; }
 table#schedule th:first-child { width: 92px; }
 table#schedule th:not(:first-child) { width: calc((100% - 92px) / 3); }
@@ -356,6 +368,7 @@ table#schedule th {
 .bg-project  { background: #0F9B9B; }
 .bg-reading  { background: #9B6240; }
 .bg-note     { background: #888ea8; }
+.bg-info     { background: #5b6a8a; }
 
 /* ── Bin ── */
 #bin {
@@ -464,12 +477,13 @@ table#schedule th {
 #modal-body select:focus,
 #modal-body textarea:focus { outline: none; border-color: #2B7EC1; box-shadow: 0 0 0 2px rgba(43,126,193,0.15); }
 #modal-body textarea { resize: vertical; }
-#m-notes    { height: 56px; }
-#m-desc     { height: 90px; }
+#m-notes    { height: 56px; max-height: 200px; overflow-y: auto; }
+#m-desc     { height: 90px; max-height: 300px; overflow-y: auto; }
 #m-desc-preview {
   display: none; margin-top: 6px; padding: 7px 9px;
   background: #f8f9fa; border: 1px solid #e8eaed; border-radius: 4px;
   font-size: 12px; color: #333; line-height: 1.5;
+  max-height: 260px; overflow-y: auto;
 }
 #m-desc-preview:not(:empty) { display: block; }
 #m-desc-preview p  { margin: 0 0 5px; }
@@ -575,6 +589,7 @@ table#schedule th {
         <option value="project">Project</option>
         <option value="reading">Reading</option>
         <option value="note">Note</option>
+        <option value="info">Info</option>
       </select>
       <select id="f-module"><option value="">— module —</option></select>
       <textarea id="f-desc" placeholder="Description — shown on card, markdown OK" style="height:52px;"></textarea>
@@ -624,6 +639,7 @@ table#schedule th {
           <option value="project">Project</option>
           <option value="reading">Reading</option>
           <option value="note">Note</option>
+          <option value="info">Info</option>
         </select>
       </div>
     </div>
@@ -638,6 +654,38 @@ table#schedule th {
   </div>
 
   <div id="matrix-wrap">
+    <div id="course-header">
+      <div class="course-header-col">
+        <div class="course-header-col-title">Overview</div>
+        <div class="course-header-cards" data-container="c-overview"
+          ondragover="onDragOver(event)" ondrop="onDrop(event)"
+          ondragenter="onContainerEnter(event)" ondragleave="onContainerLeave(event)"></div>
+      </div>
+      <div class="course-header-col">
+        <div class="course-header-col-title">Resources</div>
+        <div class="course-header-cards" data-container="c-resources"
+          ondragover="onDragOver(event)" ondrop="onDrop(event)"
+          ondragenter="onContainerEnter(event)" ondragleave="onContainerLeave(event)"></div>
+      </div>
+      <div class="course-header-col">
+        <div class="course-header-col-title">Policies</div>
+        <div class="course-header-cards" data-container="c-policies"
+          ondragover="onDragOver(event)" ondrop="onDrop(event)"
+          ondragenter="onContainerEnter(event)" ondragleave="onContainerLeave(event)"></div>
+      </div>
+      <div class="course-header-col">
+        <div class="course-header-col-title">Assignments</div>
+        <div class="course-header-cards" data-container="c-assignments"
+          ondragover="onDragOver(event)" ondrop="onDrop(event)"
+          ondragenter="onContainerEnter(event)" ondragleave="onContainerLeave(event)"></div>
+      </div>
+      <div class="course-header-col">
+        <div class="course-header-col-title">Notes</div>
+        <div class="course-header-cards" data-container="c-notes"
+          ondragover="onDragOver(event)" ondrop="onDrop(event)"
+          ondragenter="onContainerEnter(event)" ondragleave="onContainerLeave(event)"></div>
+      </div>
+    </div>
     <table id="schedule">
       <thead>
         <tr>
@@ -690,7 +738,7 @@ table#schedule th {
       </ul>
       <h3>Saving &amp; Importing</h3>
       <ul>
-        <li>If GitHub sync is configured (🔗 in the header), every change auto-commits to your repo within 2 seconds. State loads from GitHub on every page open — any browser, any device.</li>
+        <li>If GitHub sync is configured (🔗 in the header), every change auto-commits to your repo within 2 seconds. State loads from GitHub on every page open — any browser, any device. Connecting loads the schedule already on GitHub; if this browser has a different one, you're asked before it is replaced.</li>
         <li>Without GitHub sync, state saves to <strong>localStorage</strong> only — clearing your browser data will erase it.</li>
         <li>Use <strong>Save state (JSON)</strong> for a portable backup; <strong>Load state (JSON)</strong> to restore. When GitHub sync is active, loading a JSON also pushes it to GitHub.</li>
         <li><strong>Import Cards (CSV)</strong> adds cards to the palette. Expected columns: <code>title, type, module, description, url, url_label</code>. Duplicates are skipped.</li>
@@ -725,6 +773,7 @@ table#schedule th {
         <option value="project">Project</option>
         <option value="reading">Reading</option>
         <option value="note">Note</option>
+        <option value="info">Info</option>
       </select>
       <label>Module</label>
       <select id="m-module"><option value="">— no module —</option></select>
@@ -759,6 +808,7 @@ const TYPES = {
   project:  { short: 'Proj', bg: 'bg-project',  color: '#0F9B9B' },
   reading:  { short: 'Read', bg: 'bg-reading',  color: '#9B6240' },
   note:     { short: 'Note', bg: 'bg-note',     color: '#888ea8' },
+  info:     { short: 'Info', bg: 'bg-info',     color: '#5b6a8a' },
 };
 
 const DAY_LABELS = {
@@ -773,6 +823,7 @@ const GH_PATH      = 'cb-state.json';
 const GH_ENABLED   = !!(GH_OWNER && GH_REPO && GH_PATH);
 const PAT_KEY      = 'cb-gh-pat';
 const SERVED       = location.protocol.startsWith('http');
+const HEADER_CONTAINERS = ['c-overview','c-resources','c-policies','c-assignments','c-notes'];
 
 const MODULES = [];
 
@@ -936,34 +987,57 @@ function loadState() {
 
 function ghToken() { return localStorage.getItem(PAT_KEY) || ''; }
 
-let _ghSha = null;
+let _ghSha   = null;   // sha of the GitHub file this page last loaded or pushed
+let _ghReady = false;  // true once this page has read the GitHub file (or found none) with the current token
 
-async function ghLoad() {
-  if (!GH_ENABLED || !ghToken()) return false;
+// Read the state file from GitHub without changing anything here.
+// Returns {status: 'ok', sha, state}, {status: 'missing'} or {status: 'error', message}.
+async function ghFetch() {
   try {
     const r = await fetch(
       `https://api.github.com/repos/${GH_OWNER}/${GH_REPO}/contents/${GH_PATH}?ref=${GH_BRANCH}`,
-      { headers: { 'Authorization': `token ${ghToken()}`, 'Accept': 'application/vnd.github.v3+json' } }
+      { headers: { 'Authorization': `token ${ghToken()}`, 'Accept': 'application/vnd.github.v3+json' },
+        cache: 'no-store' }
     );
-    if (!r.ok) return false;
+    if (r.status === 404) return { status: 'missing' };
+    if (!r.ok) return { status: 'error', message: `GitHub returned HTTP ${r.status}` };
     const data = await r.json();
-    _ghSha = data.sha;
-    const s = JSON.parse(atob(data.content.replace(/\s/g, '')));
-    if (!s.cards || !s.containers) return false;
-    cards      = s.cards;
-    containers = s.containers;
-    cellLabels = s.cellLabels || {};
-    cellNotes  = s.cellNotes  || {};
-    weekNotes  = s.weekNotes  || {};
-    modules    = (s.modules && s.modules.length) ? s.modules : [...MODULES];
-    nextId     = s.nextId     || 1;
-    migrateCards();
-    return true;
-  } catch { return false; }
+    const bytes = Uint8Array.from(atob(data.content.replace(/\s/g, '')), c => c.charCodeAt(0));
+    const state = JSON.parse(new TextDecoder().decode(bytes));
+    if (!state.cards || !state.containers) {
+      return { status: 'error', message: `${GH_PATH} is not a course builder state file` };
+    }
+    return { status: 'ok', sha: data.sha, state };
+  } catch (e) { return { status: 'error', message: e.message || String(e) }; }
+}
+
+async function ghLoad() {
+  if (!GH_ENABLED || !ghToken()) return false;
+  const res = await ghFetch();
+  if (res.status === 'missing') _ghReady = true;   // no file yet: the first save creates it
+  if (res.status !== 'ok') return false;
+  _ghSha   = res.sha;
+  _ghReady = true;
+  _useGHState(res.state);
+  return true;
+}
+
+function _useGHState(s) {
+  cards      = s.cards;
+  containers = s.containers;
+  cellLabels = s.cellLabels || {};
+  cellNotes  = s.cellNotes  || {};
+  weekNotes  = s.weekNotes  || {};
+  modules    = (s.modules && s.modules.length) ? s.modules : [...MODULES];
+  nextId     = s.nextId     || 1;
+  migrateCards();
 }
 
 async function ghSave() {
   if (!GH_ENABLED || !ghToken()) return;
+  // Never push before this page has read what is on GitHub: an empty or stale
+  // schedule here could otherwise overwrite the one there.
+  if (!_ghReady) { showSaveStatus('⚠ GitHub not loaded'); return; }
   const content = btoa(unescape(encodeURIComponent(JSON.stringify(getState(), null, 2))));
   const body = { message: `Save ${GH_PATH}`, content, branch: GH_BRANCH };
   if (_ghSha) body.sha = _ghSha;
@@ -998,15 +1072,70 @@ function toggleGHPopover() {
   }
 }
 function closeGHPopover() { document.getElementById('gh-popover').classList.remove('open'); }
-function saveGHToken() {
+// True if this browser holds schedule work that loading from GitHub would replace:
+// a saved state (every edit saves one) with at least one card, label or note.
+function hasLocalWork() {
+  if (!localStorage.getItem(STORAGE_KEY)) return false;
+  const filled = o => Object.values(o || {}).some(v => String(v || '').trim());
+  return Object.keys(cards).length > 0 || filled(cellLabels) || filled(cellNotes) || filled(weekNotes);
+}
+
+// Connecting reads GitHub first and pushes only when that cannot replace a
+// schedule there with an empty or unrelated one.
+async function saveGHToken() {
   const t = document.getElementById('gh-token-input').value.trim();
-  if (t) localStorage.setItem(PAT_KEY, t); else localStorage.removeItem(PAT_KEY);
+  if (!t) { clearGHToken(); return; }
   closeGHPopover();
+  clearTimeout(_ghSaveTimer);
+  _ghReady = false;
+  localStorage.setItem(PAT_KEY, t);
   updateGHStatus();
-  if (t) ghSave();
+  showSaveStatus('↓ GitHub…');
+  const res = await ghFetch();
+
+  if (res.status === 'error') {
+    clearGHToken();
+    alert(`Could not read ${GH_PATH} from ${GH_OWNER}/${GH_REPO} (${res.message}). Not connected.`);
+    return;
+  }
+  if (res.status === 'missing') {
+    // Nothing on GitHub to overwrite: create the file if there is anything to save.
+    _ghSha = null;
+    _ghReady = true;
+    if (hasLocalWork()) ghSave(); else showSaveStatus('✓ GitHub connected');
+    return;
+  }
+  if (res.sha === _ghSha) {
+    // GitHub still has the version this page loaded or last pushed, so anything
+    // different here is a later edit (e.g. made while disconnected): push it.
+    _ghReady = true;
+    ghSave();
+    return;
+  }
+  const nRemote = Object.keys(res.state.cards).length;
+  const nLocal  = Object.keys(cards).length;
+  if (hasLocalWork() && !confirm(
+      `${GH_OWNER}/${GH_REPO} already has a schedule (${nRemote} cards).\n\n`
+    + `OK: load it here, replacing the schedule in this browser (${nLocal} cards).\n`
+    + `Cancel: stay disconnected and change nothing.`)) {
+    clearGHToken();
+    showSaveStatus('Not connected');
+    return;
+  }
+  _ghSha   = res.sha;
+  _ghReady = true;
+  _useGHState(res.state);
+  for (const cid of ['palette', 'bin', ...HEADER_CONTAINERS]) if (!containers[cid]) containers[cid] = [];
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(getState()));
+  populateModuleSelects();
+  renderMatrix();
+  for (const cid of ['palette', 'bin', ...HEADER_CONTAINERS]) renderContainer(cid);
+  showSaveStatus('✓ Loaded from GitHub');
 }
 function clearGHToken() {
   localStorage.removeItem(PAT_KEY);
+  clearTimeout(_ghSaveTimer);
+  _ghReady = false;
   closeGHPopover();
   updateGHStatus();
 }
@@ -1163,7 +1292,7 @@ function saveModules() {
 
 // ── Initial data ──────────────────────────────────────────────────────────────
 
-const INITIAL_STATE = {"cards": {}, "containers": {"palette": [], "bin": [], "w01-mon": [], "w01-wed": [], "w01-fri": [], "w02-mon": [], "w02-wed": [], "w02-fri": [], "w03-mon": [], "w03-wed": [], "w03-fri": [], "w04-mon": [], "w04-wed": [], "w04-fri": [], "w05-mon": [], "w05-wed": [], "w05-fri": [], "w06-mon": [], "w06-wed": [], "w06-fri": [], "w07-mon": [], "w07-wed": [], "w07-fri": [], "w09-mon": [], "w09-wed": [], "w09-fri": [], "w10-mon": [], "w10-wed": [], "w10-fri": [], "w11-mon": [], "w11-wed": [], "w11-fri": [], "w12-mon": [], "w12-wed": [], "w12-fri": [], "w13-mon": [], "w13-wed": [], "w13-fri": [], "w14-mon": [], "w14-wed": [], "w14-fri": [], "w15-mon": [], "w15-wed": [], "w15-fri": [], "w16-mon": [], "w16-wed": [], "w16-fri": []}, "nextId": 1};
+const INITIAL_STATE = {"cards": {}, "containers": {"palette": [], "bin": [], "c-overview": [], "c-resources": [], "c-policies": [], "c-assignments": [], "c-notes": [], "w01-mon": [], "w01-wed": [], "w01-fri": [], "w02-mon": [], "w02-wed": [], "w02-fri": [], "w03-mon": [], "w03-wed": [], "w03-fri": [], "w04-mon": [], "w04-wed": [], "w04-fri": [], "w05-mon": [], "w05-wed": [], "w05-fri": [], "w06-mon": [], "w06-wed": [], "w06-fri": [], "w07-mon": [], "w07-wed": [], "w07-fri": [], "w09-mon": [], "w09-wed": [], "w09-fri": [], "w10-mon": [], "w10-wed": [], "w10-fri": [], "w11-mon": [], "w11-wed": [], "w11-fri": [], "w12-mon": [], "w12-wed": [], "w12-fri": [], "w13-mon": [], "w13-wed": [], "w13-fri": [], "w14-mon": [], "w14-wed": [], "w14-fri": [], "w15-mon": [], "w15-wed": [], "w15-fri": [], "w16-mon": [], "w16-wed": [], "w16-fri": []}, "nextId": 1};
 
 async function initApp() {
   let loaded = false;
@@ -1202,6 +1331,19 @@ async function initApp() {
   populateModuleSelects();
   renderMatrix();
   renderContainer('palette');
+  for (const cid of HEADER_CONTAINERS) {
+    if (!containers[cid]) containers[cid] = [];
+    renderContainer(cid);
+    const col = document.querySelector(`[data-container="${cid}"]`)?.closest('.course-header-col');
+    if (col && !col.querySelector('.cell-add-btn')) {
+      const btn = document.createElement('button');
+      btn.className = 'cell-add-btn';
+      btn.textContent = '+';
+      btn.title = 'Add card to this section';
+      btn.addEventListener('click', () => addCardToCell(cid));
+      col.appendChild(btn);
+    }
+  }
   updateGHStatus();
   restoreSections();
 }
