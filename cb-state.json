@@ -430,7 +430,7 @@
       "type": "lecture",
       "module": "m01",
       "description": "General intro to the topic.",
-      "url": "",
+      "url": "https://docs.google.com/presentation/d/1xIWUCye5Pz46cWfDzulr7hqlW1CkNVPh77XEv8rLZVI/edit?usp=drive_link",
       "urlLabel": ""
     },
     "c049": {
@@ -439,7 +439,7 @@
       "type": "lecture",
       "module": "m01",
       "description": "Locates ETA among other data science adjacent fields and practices, such as NLP and digital humanities.",
-      "url": "",
+      "url": "https://docs.google.com/presentation/d/10gTSjfJhHnutqy5PCec1XFVsdsnVzmcijwk2-VrnM-0/edit?usp=drive_link",
       "urlLabel": ""
     },
     "c050": {
@@ -448,7 +448,7 @@
       "type": "lecture",
       "module": "m01",
       "description": "Focuses on fields external to data science, such literary criticism, hermeneutics, etc. DH is here, too.",
-      "url": "",
+      "url": "https://docs.google.com/presentation/d/1YAMJG70x7PQx9OVYuykd_efovIW5lmoxGcJf19RS8Io/edit?usp=drive_link",
       "urlLabel": ""
     },
     "c051": {
@@ -457,7 +457,7 @@
       "type": "lecture",
       "module": "m01",
       "description": "Motivate the field with an approach to it. Begin with Crane's \"What do you do with a million books?\"\n\nhttps://www.science.org/doi/10.1126/science.1199644",
-      "url": "",
+      "url": "https://docs.google.com/presentation/d/14bD20y5FWc0pByNRM7NjIMOCVvC-Ils4O5U98EdAHrs/edit?usp=drive_link",
       "urlLabel": ""
     },
     "c052": {
@@ -466,7 +466,7 @@
       "type": "lecture",
       "module": "m01",
       "description": "Response to culturomics. The importance of the text. Two levels of ETA.",
-      "url": "",
+      "url": "https://docs.google.com/presentation/d/1kJERhowA7FImSjs9P85JDpUL61lDghnTSOILHSFnZ8s/edit?usp=drive_link",
       "urlLabel": ""
     },
     "c053": {
@@ -2100,20 +2100,20 @@
     },
     "c242": {
       "id": "c242",
-      "title": "Speech and Language Processing",
+      "title": "Jurafsky and Martin, Speech and Language Processing",
       "type": "reading",
       "module": "",
-      "description": "",
+      "description": "- [2009 edition](https://home.cs.colorado.edu/~martin/slp.html)\n- [2009 edition repo](https://github.com/rain1024/slp2-pdf)\n- [2026 LLM edition](https://web.stanford.edu/~jurafsky/slp3/)",
       "url": "https://web.stanford.edu/~jurafsky/slp3/",
       "urlLabel": ""
     },
     "c244": {
       "id": "c244",
-      "title": "Foundations of Statistical Natural Language Processing i",
+      "title": "Manning and Schutz, Foundations of Statistical NLP",
       "type": "reading",
       "module": "",
       "description": "",
-      "url": "file:///Users/rca2t/Downloads/Foundations%20of%20Statistical%20Natural%20Language%20Processing%20-%20Christopher%20D.%20Manning.pdf",
+      "url": "https://bcmi.sjtu.edu.cn/home/zhaohai/lessons/nlp2011/textbooks/Foundations-of-Statistical-Natural-Language-Processing.pdf",
       "urlLabel": ""
     },
     "c245": {
@@ -2662,5 +2662,5 @@
     }
   ],
   "nextId": 256,
-  "_v": 324
+  "_v": 339
 }

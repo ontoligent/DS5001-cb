@@ -720,6 +720,7 @@ table#schedule th {
         <li><strong>Drag</strong> a card from the palette onto any day cell to schedule it.</li>
         <li><strong>Drag</strong> between cells to reschedule; drag within a cell to reorder.</li>
         <li><strong>Double-click</strong> a card to edit its title, type, module, description, and URL.</li>
+        <li><strong>Hover</strong> over a card's link to preview it: notebooks and Markdown files on GitHub, Google Slides, Docs, Sheets and Drive, and YouTube. Other sites can only be opened in a new tab.</li>
         <li>The description field supports basic markdown (<code>**bold**</code>, <code>*italic*</code>, <code>- lists</code>).</li>
         <li>Drag a card to the <strong>Holding Bin</strong> to remove it; use <em>Empty Bin</em> to delete permanently.</li>
       </ul>
@@ -2033,6 +2034,567 @@ document.addEventListener('click', e => {
 });
 
 initApp();
+</script>
+<style>
+#cb-preview {
+  position: fixed; z-index: 250; display: none; flex-direction: column;
+  background: white; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.22), 0 0 0 1px rgba(0,0,0,0.06);
+}
+#cb-preview.open { display: flex; }
+#cb-preview-head {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  padding: 7px 8px 7px 12px; background: #1a3a5c; color: white;
+}
+#cb-preview-titles { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#cb-preview-title {
+  font-size: 12px; font-weight: 600;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#cb-preview-host {
+  font-size: 10px; opacity: 0.6;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#cb-preview-open, #cb-preview-close {
+  flex-shrink: 0; color: white; font-size: 11px; text-decoration: none;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 4px; padding: 3px 9px; cursor: pointer; font-family: inherit;
+}
+#cb-preview-open:hover, #cb-preview-close:hover { background: rgba(255,255,255,0.28); }
+#cb-preview-body { position: relative; flex: 1; min-height: 0; background: white; }
+#cb-preview-msg {
+  position: absolute; inset: 0; padding: 40px 24px;
+  text-align: center; color: #999; font-size: 12px; line-height: 1.6;
+}
+#cb-preview-msg a { color: #2B7EC1; }
+#cb-preview-body iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
+}
+</style>
+
+<div id="cb-preview" role="dialog" aria-label="Link preview">
+  <div id="cb-preview-head">
+    <div id="cb-preview-titles">
+      <span id="cb-preview-title"></span>
+      <span id="cb-preview-host"></span>
+    </div>
+    <a id="cb-preview-open" href="#" target="_blank" rel="noopener">Open ↗</a>
+    <button id="cb-preview-close" type="button" title="Close (Esc)">✕</button>
+  </div>
+  <div id="cb-preview-body"><div id="cb-preview-msg"></div></div>
+</div>
+
+<script>
+(function () {
+  const SHOW_DELAY = 350;   // ms hovering a link before the preview opens
+  const HIDE_DELAY = 400;   // ms grace to move from the link into the preview
+
+  const panel   = document.getElementById('cb-preview');
+  const body    = document.getElementById('cb-preview-body');
+  const msg     = document.getElementById('cb-preview-msg');
+  const titleEl = document.getElementById('cb-preview-title');
+  const hostEl  = document.getElementById('cb-preview-host');
+  const openEl  = document.getElementById('cb-preview-open');
+
+  // ── Which links can be previewed, and how ──────────────────────────────────
+  // Returns { frame: url } for an embeddable viewer, { fetch: url, kind, base }
+  // for a file to render here, or null.
+
+  const TEXT_EXT = new Set(['py','r','jl','txt','csv','tsv','json','yml','yaml',
+                            'toml','sql','sh','tex','bib','js','css','xml']);
+
+  function previewTarget(href) {
+    let u;
+    try { u = new URL(href); } catch (e) { return null; }
+    if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+    const host = u.hostname.replace(/^www\./, '');
+    const path = u.pathname;
+    let m;
+
+    if (host === 'docs.google.com') {
+      m = path.match(/^\/(document|presentation|spreadsheets)\/d\/e\/([\w-]+)\/pub/);   // published to web
+      if (m) {
+        const base = `https://docs.google.com/${m[1]}/d/e/${m[2]}`;
+        return { frame: m[1] === 'presentation' ? `${base}/embed`
+                      : m[1] === 'spreadsheets' ? `${base}/pubhtml?widget=true&headers=false`
+                      : `${base}/pub?embedded=true` };
+      }
+      m = path.match(/^\/(document|presentation|spreadsheets)\/(?:u\/\d+\/)?d\/([\w-]+)/);
+      if (m) return { frame: `https://docs.google.com/${m[1]}/d/${m[2]}/preview` };
+      return null;
+    }
+    if (host === 'drive.google.com') {
+      m = path.match(/\/file\/(?:u\/\d+\/)?d\/([\w-]+)/);
+      if (m) return { frame: `https://drive.google.com/file/d/${m[1]}/preview` };
+      m = path.match(/\/folders\/([\w-]+)/);
+      if (m) return { frame: `https://drive.google.com/embeddedfolderview?id=${m[1]}#list` };
+      return null;
+    }
+    if (host === 'youtube.com' || host === 'm.youtube.com' || host === 'youtu.be') {
+      const id = host === 'youtu.be' ? path.slice(1) : u.searchParams.get('v');
+      if (id && /^[\w-]{6,}$/.test(id)) return { frame: `https://www.youtube-nocookie.com/embed/${id}` };
+      return null;
+    }
+
+    // Files: GitHub "blob" pages are fetched from raw.githubusercontent.com.
+    let raw = href;
+    m = host === 'github.com' && path.match(/^\/([^/]+)\/([^/]+)\/blob\/(.+)$/);
+    if (m) raw = `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}`;
+    else if (host === 'github.com') return null;
+    const fromGitHub = !!m || /(^|\.)githubusercontent\.com$/.test(host);
+    // A running Jupyter server's pages need its login token: can't be fetched.
+    if (!fromGitHub && /^\/(lab|notebooks|tree|doc|edit|view)\//.test(path) &&
+        /^(localhost|127\.0\.0\.1|\[::1\])$/.test(u.hostname)) return null;
+    const ext = (path.split('/').pop().match(/\.([a-z0-9]+)$/i) || [])[1];
+    const kind = !ext ? null
+      : ext.toLowerCase() === 'ipynb' ? 'notebook'
+      : /^(md|markdown)$/i.test(ext) ? 'markdown'
+      : TEXT_EXT.has(ext.toLowerCase()) ? 'text' : null;
+    if (!kind) return null;
+    if (kind === 'text' && !fromGitHub) return null;   // plain text only from GitHub
+    return { fetch: raw, kind, base: href, lang: ext.toLowerCase() };
+  }
+
+  // ── Rendering helpers ──────────────────────────────────────────────────────
+
+  const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const attr = s => esc(s).replace(/"/g, '&quot;');
+  const joinSrc = s => Array.isArray(s) ? s.join('') : (s || '');
+
+  function safeUrl(url, base) {
+    try {
+      const u = new URL(url, base);
+      return /^(https?|mailto|data):$/.test(u.protocol) ? u.href : '#';
+    } catch (e) { return '#'; }
+  }
+
+  const PY_KW = /^(False|None|True|and|as|assert|async|await|break|class|continue|def|del|elif|else|except|finally|for|from|global|if|import|in|is|lambda|nonlocal|not|or|pass|raise|return|try|while|with|yield)$/;
+  const R_KW  = /^(if|else|repeat|while|function|for|in|next|break|TRUE|FALSE|NULL|Inf|NaN|NA|library|return)$/;
+
+  // Light highlighting: comments, strings, numbers, keywords (Python, R, Julia).
+  function highlight(src, lang) {
+    lang = (lang || '').toLowerCase();
+    if (!/^(py|python\d?|ipython\d?|r|julia|jl)$/.test(lang)) return esc(src);
+    const kw = /^(py|ipy)/.test(lang) ? PY_KW : lang === 'r' ? R_KW : null;
+    const re = /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|\b(\d+(?:\.\d+)?(?:e[+-]?\d+)?)\b|([A-Za-z_]\w*)/g;
+    let out = '', last = 0, m;
+    while ((m = re.exec(src))) {
+      out += esc(src.slice(last, m.index));
+      last = re.lastIndex;
+      if (m[1])      out += `<span class="c">${esc(m[1])}</span>`;
+      else if (m[2]) out += `<span class="s">${esc(m[2])}</span>`;
+      else if (m[3]) out += `<span class="n">${m[3]}</span>`;
+      else           out += kw && kw.test(m[4]) ? `<span class="k">${m[4]}</span>` : m[4];
+    }
+    return out + esc(src.slice(last));
+  }
+
+  // MyST constructs → plain Markdown (directives become labelled callouts).
+  function preprocessMyst(src) {
+    src = src.replace(/^%[^\n]*/gm, '');
+    const callout = (type, body) => {
+      const label = type.trim().replace(/^./, c => c.toUpperCase());
+      return `\n> **${label}**\n>\n${body.trimEnd().replace(/^/gm, '> ')}\n`;
+    };
+    src = src.replace(/^(`{3,})\{([^}]+)\}[^\n]*\n([\s\S]*?)^\1\s*$/gm, (_, f, t, b) => callout(t, b));
+    src = src.replace(/^(:{3,})\{([^}]+)\}[^\n]*\n([\s\S]*?)^\1\s*$/gm, (_, f, t, b) => callout(t, b));
+    src = src.replace(/^(> )?:[a-z_-]+:[^\n]*\n/gm, '');
+    src = src.replace(/\{[a-z][\w:-]*\}`([^`]*)`/g, '$1');
+    return src;
+  }
+
+  // Inline Markdown. Raw inline HTML is kept (the preview is sandboxed);
+  // a stray "<" that doesn't start a tag is escaped. Finished pieces are
+  // stashed behind \u0000n\u0000 markers so later rules can't touch them.
+  function inline(text, ctx) {
+    const keep = [];
+    let s = inl(text, ctx, keep, true), prev;
+    do { prev = s; s = s.replace(/\u0000(\d+)\u0000/g, (_, i) => keep[i]); } while (s !== prev);
+    return s;
+  }
+
+  function inl(text, ctx, keep, links) {
+    const stash = html => `\u0000${keep.push(html) - 1}\u0000`;
+    let t = text
+      .replace(/(`+)([\s\S]*?[^`])\1(?!`)/g, (_, f, c) => stash(`<code>${esc(c.trim())}</code>`))
+      .replace(/\$\$[^$]+\$\$|\$(?=\S)[^$\n]*?[^\s$]\$(?!\d)/g, s => stash(`<span class="math">${esc(s)}</span>`));
+    if (links) t = t.replace(/<(https?:\/\/[^>\s]+)>/g, (_, u) => stash(`<a href="${attr(safeUrl(u))}">${esc(u)}</a>`));
+    t = t.replace(/<\/?[a-zA-Z][\w-]*(?:\s[^<>]*)?\/?>|<!--[\s\S]*?-->/g, s => stash(s));
+    if (links) {
+      t = t
+        .replace(/!\[([^\]]*)\]\(\s*<?((?:[^()\s<>]|\([^()\s]*\))+)>?(?:\s+"([^"]*)")?\s*\)/g, (_, alt, src, title) =>
+          stash(`<img src="${attr(safeUrl(src, ctx.imgBase))}" alt="${attr(alt)}"${title ? ` title="${attr(title)}"` : ''}>`))
+        .replace(/\[((?:[^\[\]]|\[[^\]]*\])+)\]\(\s*<?((?:[^()\s<>]|\([^()\s]*\))+)>?(?:\s+"([^"]*)")?\s*\)/g, (_, label, href, title) =>
+          stash(`<a href="${attr(safeUrl(href, ctx.linkBase))}"${title ? ` title="${attr(title)}"` : ''}>` +
+                inl(label, ctx, keep, false) + '</a>'))
+        .replace(/\bhttps?:\/\/[^\s<>()\u0000]+[^\s<>().,;:!?'"\u0000]/g, u => stash(`<a href="${attr(safeUrl(u))}">${esc(u)}</a>`));
+    }
+    return t
+      .replace(/&(?!#?\w+;)/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/(\*\*|__)(\S(?:[\s\S]*?\S)??)\1/g, '<strong>$2</strong>')
+      .replace(/\*([^\s*](?:[^*]*?[^\s*])??)\*/g, '<em>$1</em>')
+      .replace(/(^|[^\w])_([^\s_](?:[^_]*?[^\s_])??)_(?!\w)/g, '$1<em>$2</em>')
+      .replace(/~~(\S(?:[\s\S]*?\S)??)~~/g, '<del>$1</del>')
+      .replace(/( {2,}|\\)\n/g, '<br>\n');
+  }
+
+  const RE_FENCE = /^ {0,3}(`{3,}|~{3,})\s*([\w+#.-]*)/;
+  const RE_HEAD  = /^ {0,3}(#{1,6})\s+(.*?)(?:\s+#+)?\s*$/;
+  const RE_HR    = /^ {0,3}([-*_])(\s*\1){2,}\s*$/;
+  const RE_ITEM  = /^( {0,3})([-*+]|\d{1,9}[.)])(\s+|$)/;
+  const RE_QUOTE = /^ {0,3}>/;
+  const RE_HTML  = /^ {0,3}<(\/?[a-zA-Z][\w-]*[\s>\/]|!--)/;
+  const RE_TSEP  = /^\s*\|?\s*:?-+:?\s*(\|\s*:?-+:?\s*)*\|?\s*$/;
+
+  function splitRow(line) {
+    return line.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim());
+  }
+
+  // Block Markdown → HTML. Handles headings, paragraphs, fenced code, lists
+  // (nested), blockquotes, tables, rules, $$ math and raw HTML blocks.
+  function markdown(src, ctx) {
+    const lines = src.replace(/\r\n?/g, '\n').replace(/\t/g, '    ').split('\n');
+    let html = '', i = 0;
+    const isBlank = l => !l || !l.trim();
+    const startsBlock = l => RE_FENCE.test(l) || RE_HEAD.test(l) || RE_HR.test(l) ||
+      RE_QUOTE.test(l) || RE_ITEM.test(l) || RE_HTML.test(l) || /^\s*\$\$/.test(l);
+
+    while (i < lines.length) {
+      const line = lines[i];
+      let m;
+      if (isBlank(line)) { i++; continue; }
+
+      if ((m = line.match(RE_FENCE))) {
+        const fence = m[1], lang = m[2];
+        const code = [];
+        for (i++; i < lines.length && !lines[i].trim().startsWith(fence); i++) code.push(lines[i]);
+        i++;
+        html += `<pre><code>${highlight(code.join('\n'), lang)}</code></pre>`;
+        continue;
+      }
+      if (/^\s*\$\$/.test(line)) {
+        const math = [line], t = line.trim();
+        const oneLine = t.length > 4 && t.endsWith('$$');
+        if (!oneLine) {
+          for (i++; i < lines.length; i++) { math.push(lines[i]); if (/\$\$\s*$/.test(lines[i])) break; }
+        }
+        i++;
+        html += `<div class="math display">${esc(math.join('\n'))}</div>`;
+        continue;
+      }
+      if ((m = line.match(RE_HEAD))) {
+        const n = m[1].length;
+        html += `<h${n}>${inline(m[2], ctx)}</h${n}>`;
+        i++; continue;
+      }
+      if (RE_HR.test(line)) { html += '<hr>'; i++; continue; }
+      if (RE_HTML.test(line)) {
+        const block = [];
+        for (; i < lines.length && !isBlank(lines[i]); i++) block.push(lines[i]);
+        html += block.join('\n');
+        continue;
+      }
+      if (RE_QUOTE.test(line)) {
+        const q = [];
+        for (; i < lines.length && !isBlank(lines[i]); i++) q.push(lines[i].replace(/^ {0,3}> ?/, ''));
+        html += `<blockquote>${markdown(q.join('\n'), ctx)}</blockquote>`;
+        continue;
+      }
+      if ((m = line.match(RE_ITEM))) {
+        const ordered = /\d/.test(m[2]);
+        const start = ordered ? parseInt(m[2], 10) : 1;
+        const items = [];
+        let cur = null, loose = false, sawBlank = false;
+        while (i < lines.length) {
+          const l = lines[i];
+          const im = l.match(RE_ITEM);
+          if (im && im[1].length <= (cur ? cur.indent - 2 : 3) && /\d/.test(im[2]) === ordered) {
+            if (sawBlank && cur) loose = true;
+            cur = { indent: im[0].length || im[1].length + im[2].length + 1, lines: [l.slice(im[0].length)] };
+            items.push(cur); sawBlank = false; i++; continue;
+          }
+          if (isBlank(l)) {
+            sawBlank = true; i++; continue;
+          }
+          const indent = l.match(/^ */)[0].length;
+          if (indent >= Math.min(cur.indent, 4) || (im && indent >= 2) || (!sawBlank && !startsBlock(l))) {
+            if (sawBlank) { cur.lines.push(''); loose = true; }
+            cur.lines.push(indent >= cur.indent ? l.slice(cur.indent) : l.trimStart());
+            sawBlank = false; i++; continue;
+          }
+          break;
+        }
+        const tag = ordered ? 'ol' : 'ul';
+        html += `<${tag}${ordered && start !== 1 ? ` start="${start}"` : ''}>`;
+        for (const it of items) {
+          let inner = markdown(it.lines.join('\n'), ctx);
+          if (!loose) inner = inner.replace(/^<p>([\s\S]*?)<\/p>/, '$1');
+          html += `<li>${inner}</li>`;
+        }
+        html += `</${tag}>`;
+        continue;
+      }
+      if (line.includes('|') && i + 1 < lines.length && RE_TSEP.test(lines[i + 1]) && lines[i + 1].includes('-')) {
+        const head = splitRow(line);
+        const aligns = splitRow(lines[i + 1]).map(c =>
+          /^:-+:$/.test(c) ? 'center' : /-:$/.test(c) ? 'right' : /^:-/.test(c) ? 'left' : '');
+        const al = k => aligns[k] ? ` style="text-align:${aligns[k]}"` : '';
+        html += '<table><thead><tr>' + head.map((c, k) => `<th${al(k)}>${inline(c, ctx)}</th>`).join('') + '</tr></thead><tbody>';
+        for (i += 2; i < lines.length && !isBlank(lines[i]) && lines[i].includes('|'); i++) {
+          html += '<tr>' + splitRow(lines[i]).map((c, k) => `<td${al(k)}>${inline(c, ctx)}</td>`).join('') + '</tr>';
+        }
+        html += '</tbody></table>';
+        continue;
+      }
+      // Paragraph (a following "===" or "---" line makes it a heading).
+      const para = [line];
+      for (i++; i < lines.length && !isBlank(lines[i]) && !startsBlock(lines[i]); i++) {
+        if (/^ {0,3}=+\s*$/.test(lines[i])) break;
+        para.push(lines[i]);
+      }
+      if (i < lines.length && /^ {0,3}(=+|-+)\s*$/.test(lines[i])) {
+        const n = lines[i].trim()[0] === '=' ? 1 : 2;
+        html += `<h${n}>${inline(para.join('\n'), ctx)}</h${n}>`;
+        i++; continue;
+      }
+      html += `<p>${inline(para.join('\n'), ctx)}</p>`;
+    }
+    return html;
+  }
+
+  const MAX_OUT = 3000;   // characters of text output shown per output
+  const clip = s => s.length > MAX_OUT ? s.slice(0, MAX_OUT) + '\n…' : s;
+  const stripAnsi = s => s.replace(/\u001b\[[0-9;]*m/g, '');
+
+  function outputHtml(o, ctx) {
+    if (o.output_type === 'stream') {
+      return `<pre class="out${o.name === 'stderr' ? ' err' : ''}">${esc(clip(stripAnsi(joinSrc(o.text))))}</pre>`;
+    }
+    if (o.output_type === 'error') {
+      return `<pre class="out err">${esc(`${o.ename}: ${stripAnsi(o.evalue || '')}`)}</pre>`;
+    }
+    const d = o.data || {};
+    const h = d['text/html'] && joinSrc(d['text/html']);
+    if (h && !/<script/i.test(h))  return `<div class="out html">${h}</div>`;
+    if (d['image/png'])            return `<img class="out" src="data:image/png;base64,${joinSrc(d['image/png']).replace(/\s/g, '')}">`;
+    if (d['image/jpeg'])           return `<img class="out" src="data:image/jpeg;base64,${joinSrc(d['image/jpeg']).replace(/\s/g, '')}">`;
+    if (d['image/svg+xml'])        return `<div class="out">${joinSrc(d['image/svg+xml'])}</div>`;
+    if (d['text/markdown'])        return `<div class="out">${markdown(joinSrc(d['text/markdown']), ctx)}</div>`;
+    if (d['text/plain'])           return `<pre class="out">${esc(clip(joinSrc(d['text/plain'])))}</pre>`;
+    return '';
+  }
+
+  function notebookHtml(nb, ctx) {
+    const lang = nb.metadata?.kernelspec?.language || nb.metadata?.language_info?.name || 'python';
+    const cells = nb.cells || nb.worksheets?.[0]?.cells || [];   // nbformat 4 or 3
+    let out = '';
+    for (const cell of cells) {
+      const src = joinSrc(cell.source ?? cell.input);
+      if (cell.cell_type === 'markdown') {
+        if (src.trim()) out += `<div class="cell md">${markdown(preprocessMyst(src), ctx)}</div>`;
+      } else if (cell.cell_type === 'code') {
+        const n = cell.execution_count ?? cell.prompt_number ?? ' ';
+        out += '<div class="cell code">';
+        if (src.trim()) out += `<div class="prompt">In [${n}]:</div><pre class="in"><code>${highlight(src, lang)}</code></pre>`;
+        for (const o of cell.outputs || []) out += outputHtml(o, ctx);
+        out += '</div>';
+      } else if (src.trim()) {
+        out += `<pre class="cell">${esc(src)}</pre>`;
+      }
+    }
+    return out || '<p class="empty">This notebook has no cells.</p>';
+  }
+
+  const DOC_CSS = `
+    body { margin: 0; padding: 18px 22px 40px; color: #222; background: white;
+      font: 13.5px/1.6 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+    body > :first-child, .cell:first-child > :first-child { margin-top: 0; }
+    h1 { font-size: 1.6em; margin: .2em 0 .6em; padding-bottom: .3em; border-bottom: 2px solid #eaecf0; line-height: 1.25; }
+    h2 { font-size: 1.28em; margin: 1.4em 0 .5em; padding-bottom: .25em; border-bottom: 1px solid #eaecf0; }
+    h3 { font-size: 1.1em; margin: 1.2em 0 .4em; }
+    h4, h5, h6 { font-size: 1em; margin: 1em 0 .35em; color: #444; }
+    h1, h2, h3, h4, h5, h6 { color: #1a3a5c; font-weight: 650; }
+    p { margin: .6em 0; }
+    ul, ol { margin: .5em 0; padding-left: 1.7em; }
+    li { margin: .2em 0; }
+    li > p { margin: .2em 0; }
+    a { color: #2B7EC1; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code { font: .87em/1.5 'SFMono-Regular', Menlo, Consolas, monospace; background: #f3f4f6;
+      padding: 1px 5px; border-radius: 3px; color: #b5304f; }
+    pre { margin: .7em 0; padding: 9px 12px; background: #f6f8fa; border-radius: 5px;
+      overflow-x: auto; font: 12.5px/1.5 'SFMono-Regular', Menlo, Consolas, monospace;
+      white-space: pre-wrap; overflow-wrap: anywhere; }
+    pre code { background: none; padding: 0; color: inherit; font: inherit; }
+    blockquote { margin: .8em 0; padding: .4em .9em; border-left: 4px solid #2B7EC1;
+      background: #f5f8fc; color: #555; border-radius: 0 4px 4px 0; }
+    blockquote > :first-child { margin-top: 0; } blockquote > :last-child { margin-bottom: 0; }
+    table { border-collapse: collapse; margin: .8em 0; font-size: .92em; }
+    th, td { border: 1px solid #d0d7de; padding: 4px 10px; text-align: left; vertical-align: top; }
+    thead th { background: #f6f8fa; font-weight: 600; }
+    tbody tr:nth-child(even) { background: #fafbfc; }
+    hr { border: none; border-top: 2px solid #eaecf0; margin: 1.4em 0; }
+    img { max-width: 100%; }
+    .math { font-family: 'Times New Roman', serif; font-style: italic; color: #333; }
+    .math.display { text-align: center; margin: .8em 0; white-space: pre-wrap; }
+    .cell { margin: 0 0 1em; }
+    .prompt { font: 10px 'SFMono-Regular', Menlo, monospace; color: #aaa; margin-bottom: 1px; }
+    pre.in { margin: 0; border-left: 3px solid #cfd8e3; }
+    .out { margin: 4px 0 0; }
+    pre.out { background: none; border-left: 3px solid transparent; color: #333; padding: 2px 12px;
+      white-space: pre; overflow-wrap: normal; }
+    pre.out.err { background: #fff5f5; color: #a33; }
+    .out.html { overflow-x: auto; font-size: 12px; }
+    .out.html table { font-size: 12px; }
+    .empty { color: #999; text-align: center; margin-top: 3em; }
+    .c { color: #6a737d; font-style: italic; } .s { color: #22863a; }
+    .k { color: #d73a49; font-weight: 600; } .n { color: #005cc5; }
+  `;
+
+  function docHtml(content, baseHref) {
+    return `<!DOCTYPE html><html><head><meta charset="utf-8">` +
+      `<base href="${attr(baseHref)}" target="_blank"><style>${DOC_CSS}</style></head>` +
+      `<body>${content}</body></html>`;
+  }
+
+  // ── Fetching (cached per URL) ──────────────────────────────────────────────
+
+  const cache = new Map();
+
+  function loadDoc(t) {
+    if (!cache.has(t.fetch)) {
+      const ctx = { imgBase: t.fetch, linkBase: t.base };
+      const p = fetch(t.fetch)
+        .then(r => { if (!r.ok) throw new Error(`${r.status} ${r.statusText || 'error'}`); return r.text(); })
+        .then(text => {
+          let content;
+          if (t.kind === 'notebook') {
+            let nb;
+            try { nb = JSON.parse(text); } catch (e) { throw new Error('not a valid notebook file'); }
+            content = notebookHtml(nb, ctx);
+          } else if (t.kind === 'markdown') {
+            content = markdown(preprocessMyst(text), ctx);
+          } else {
+            content = `<pre><code>${highlight(text.slice(0, 200000), t.lang)}</code></pre>`;
+          }
+          return docHtml(content, t.fetch);
+        });
+      p.catch(() => cache.delete(t.fetch));   // let a later hover retry
+      cache.set(t.fetch, p);
+    }
+    return cache.get(t.fetch);
+  }
+
+  // ── Panel ──────────────────────────────────────────────────────────────────
+
+  let showTimer = null, hideTimer = null, lastOver = null, seq = 0;
+  let curLink = null, curCard = null, curUrl = null;
+  const isOpen = () => panel.classList.contains('open');
+
+  function setMessage(html) { msg.innerHTML = html; msg.style.display = html ? '' : 'none'; }
+
+  function position(anchor) {
+    const r = anchor.getBoundingClientRect();
+    const vw = window.innerWidth, vh = window.innerHeight, gap = 10;
+    const w = Math.min(640, vw - 16);
+    const h = Math.min(Math.round(vh * 0.78), 760);
+    let left;
+    if (r.right + gap + w <= vw - 8)  left = r.right + gap;
+    else if (r.left - gap - w >= 8)   left = r.left - gap - w;
+    else                              left = Math.max(8, (vw - w) / 2);
+    const top = Math.max(8, Math.min(r.top - 40, vh - h - 8));
+    Object.assign(panel.style, { left: left + 'px', top: top + 'px', width: w + 'px', height: h + 'px' });
+  }
+
+  function show(link) {
+    const t = previewTarget(link.href);
+    if (!t) return;
+    curLink = link;
+    curCard = link.closest('.card') || link;
+    const card = curCard;
+    titleEl.textContent = card.querySelector('.card-title')?.textContent || link.textContent;
+    let host = '';
+    try { host = new URL(link.href).hostname.replace(/^www\./, ''); } catch (e) {}
+    hostEl.textContent = host;
+    openEl.href = link.href;
+    position(card);
+    panel.classList.add('open');
+
+    if (curUrl === link.href && body.querySelector('iframe')) return;   // already loaded
+    curUrl = link.href;
+    const req = ++seq;
+    body.querySelector('iframe')?.remove();
+    const open = `<a href="${attr(link.href)}" target="_blank" rel="noopener">Open it in a new tab ↗</a>`;
+    setMessage('Loading preview…');
+
+    const frame = document.createElement('iframe');
+    frame.setAttribute('referrerpolicy', 'no-referrer');
+    if (t.frame) {
+      frame.src = t.frame;
+      frame.setAttribute('allow', 'fullscreen; encrypted-media; picture-in-picture');
+      frame.addEventListener('load', () => setMessage(''));
+      body.appendChild(frame);
+      return;
+    }
+    // Rendered here: sandboxed, so nothing in the document can run script or
+    // reach this page. Links open in a new tab.
+    frame.setAttribute('sandbox', 'allow-popups allow-popups-to-escape-sandbox');
+    loadDoc(t).then(html => {
+      if (req !== seq) return;
+      frame.srcdoc = html;
+      body.appendChild(frame);
+      setMessage('');
+    }).catch(err => {
+      if (req !== seq) return;
+      curUrl = null;
+      setMessage(`Couldn't load a preview (${esc(err.message)}).<br>` +
+        `The file may be private or the site may not allow it.<br>${open}`);
+    });
+  }
+
+  function hide() {
+    clearTimeout(showTimer); clearTimeout(hideTimer);
+    showTimer = hideTimer = null;
+    panel.classList.remove('open');
+    curLink = curCard = null;
+    const f = body.querySelector('iframe');
+    if (f && /youtube/.test(f.src)) { f.remove(); curUrl = null; }   // stop playback
+  }
+
+  function scheduleHide() {
+    if (!hideTimer) hideTimer = setTimeout(hide, HIDE_DELAY);
+  }
+
+  function cancelHide() { clearTimeout(hideTimer); hideTimer = null; }
+
+  const dragging = () => typeof dragId !== 'undefined' && !!dragId;
+
+  document.addEventListener('mouseover', e => {
+    const target = lastOver = e.target;
+    const link = target.closest && target.closest('a.card-url');
+    if (link) {
+      cancelHide();
+      if (link === curLink && isOpen()) return;
+      clearTimeout(showTimer);
+      if (dragging() || !previewTarget(link.href)) return;
+      showTimer = setTimeout(() => show(link), isOpen() ? 120 : SHOW_DELAY);
+      return;
+    }
+    clearTimeout(showTimer);
+    if (!isOpen()) return;
+    if (panel.contains(target) || (curCard && curCard.contains(target))) cancelHide();
+    else scheduleHide();
+  });
+  document.documentElement.addEventListener('mouseleave', () => {
+    clearTimeout(showTimer);
+    if (isOpen() && !(lastOver && panel.contains(lastOver))) scheduleHide();
+  });
+  document.addEventListener('dragstart', hide, true);
+  document.addEventListener('scroll', e => { if (!panel.contains(e.target)) hide(); }, true);
+  window.addEventListener('resize', hide);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && isOpen()) hide(); });
+  document.getElementById('cb-preview-close').addEventListener('click', hide);
+})();
 </script>
 </body>
 </html>
